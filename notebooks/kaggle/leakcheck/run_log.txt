@@ -1,0 +1,46 @@
+device: cuda  backbone: resgru
+============================================================ 
+STEP A: STL on training and validation hours separately (before CUDA starts)
+ ============================================================
+  APRIL_16: STL on 587 train + 128 val hours  (733 s)
+  JULY_16: STL on 606 train + 133 val hours  (752 s)
+  OCT_16: STL on 606 train + 133 val hours  (750 s)
+  DEC_16: STL on 606 train + 133 val hours  (762 s)
+GPU: Tesla T4  sm_75  15.6 GB  torch 2.11.0+cu130
+  APRIL_16: T=715  ep_ratio=0.0208
+  JULY_16: T=739  ep_ratio=0.0197
+  OCT_16: T=739  ep_ratio=0.0170
+  DEC_16: T=739  ep_ratio=0.0217
+  APRIL_16: {'vb': 587, 'T': 715, 'train_all': {'cells_changed': 0.006914, 'old_rate': 0.022003, 'new_rate': 0.020609}, 'train_last48h': {'cells_changed': 0.024257, 'old_rate': 0.030846, 'new_rate': 0.018102}, 'val': {'cells_changed': 0.019638, 'old_rate': 0.015198, 'new_rate': 0.0159}}
+  JULY_16: {'vb': 606, 'T': 739, 'train_all': {'cells_changed': 0.005429, 'old_rate': 0.021902, 'new_rate': 0.020268}, 'train_last48h': {'cells_changed': 0.007965, 'old_rate': 0.011103, 'new_rate': 0.009074}, 'val': {'cells_changed': 0.017088, 'old_rate': 0.009832, 'new_rate': 0.015488}}
+  OCT_16: {'vb': 606, 'T': 739, 'train_all': {'cells_changed': 0.007839, 'old_rate': 0.014939, 'new_rate': 0.017581}, 'train_last48h': {'cells_changed': 0.020327, 'old_rate': 0.021621, 'new_rate': 0.017166}, 'val': {'cells_changed': 0.026527, 'old_rate': 0.026606, 'new_rate': 0.01516}}
+  DEC_16: {'vb': 606, 'T': 739, 'train_all': {'cells_changed': 0.007801, 'old_rate': 0.0215, 'new_rate': 0.022806}, 'train_last48h': {'cells_changed': 0.030043, 'old_rate': 0.036858, 'new_rate': 0.033073}, 'val': {'cells_changed': 0.026131, 'old_rate': 0.022802, 'new_rate': 0.018088}}
+  spread channel old vs clean: {'corr': 0.990175, 'max_abs_diff': 2.50157, 'mean_abs_diff': 0.09599}
+  val hour estimation: <=1h 0.977
+  val: 214 windows  ep_density mean=0.0182
+============================================================ 
+STEP B: 17 models, original vs clean static
+ ============================================================
+  afnov4 s42: logged 0.91103  old 0.91103  clean 0.91058  diff -0.00045  (val-only masks: 0.91225 -> 0.91183)
+  afnov4 s1337: logged 0.91141  old 0.91141  clean 0.91096  diff -0.00045  (val-only masks: 0.91187 -> 0.91148)
+  afnov4 s1: logged 0.91178  old 0.91178  clean 0.91143  diff -0.00035  (val-only masks: 0.91182 -> 0.91149)
+  afnov4 s2: logged 0.91227  old 0.91227  clean 0.91181  diff -0.00046  (val-only masks: 0.91238 -> 0.91202)
+  afnov4 s3: logged 0.91080  old 0.91080  clean 0.91029  diff -0.00051  (val-only masks: 0.91255 -> 0.91211)
+  resgru s42: logged 0.91579  old 0.91579  clean 0.91482  diff -0.00097  (val-only masks: 0.91616 -> 0.91534)
+  resgru s1337: logged 0.91523  old 0.91523  clean 0.91444  diff -0.00079  (val-only masks: 0.91610 -> 0.91532)
+  resgru s1: logged 0.91687  old 0.91687  clean 0.91586  diff -0.00101  (val-only masks: 0.91724 -> 0.91643)
+  resgru s2: logged 0.91784  old 0.91784  clean 0.91696  diff -0.00088  (val-only masks: 0.91805 -> 0.91725)
+  resgru s3: logged 0.91578  old 0.91579  clean 0.91480  diff -0.00099  (val-only masks: 0.91640 -> 0.91557)
+  fmgwaclu s42: logged 0.90992  old 0.90992  clean 0.90924  diff -0.00068  (val-only masks: 0.91096 -> 0.91048)
+  convlstm s42: logged 0.89448  old 0.89448  clean 0.89419  diff -0.00029  (val-only masks: 0.89732 -> 0.89713)
+  patchafno s42: logged 0.90312  old 0.90312  clean 0.90279  diff -0.00033  (val-only masks: 0.90460 -> 0.90408)
+  afnov4_allskip s42: logged 0.91259  old 0.91259  clean 0.91191  diff -0.00068  (val-only masks: 0.91305 -> 0.91255)
+  afnov4_pad s42: logged 0.91062  old 0.91062  clean 0.91011  diff -0.00051  (val-only masks: 0.91258 -> 0.91213)
+  afnov4_nosparse s42: logged 0.91094  old 0.91094  clean 0.91052  diff -0.00042  (val-only masks: 0.91214 -> 0.91176)
+  resgru_norec s42: logged 0.91456  old 0.91456  clean 0.91393  diff -0.00063  (val-only masks: 0.91567 -> 0.91496)
+============================================================ 
+STEP C: 5-seed means, calibration, gap
+ ============================================================
+  old:  {'afnov4_5seed_old': {'score': 0.91454, 'cal_lomo': 0.91492, 'valmask': 0.9153}, 'resgru_5seed_old': {'score': 0.91933, 'cal_lomo': 0.92097, 'valmask': 0.91983}} {'gap': 0.00479, 'ci95': [0.00383, 0.00578], 'share_above_0': 1.0}
+  new:  {'afnov4_5seed_new': {'score': 0.91408, 'cal_lomo': 0.91453, 'valmask': 0.91493}, 'resgru_5seed_new': {'score': 0.91835, 'cal_lomo': 0.92025, 'valmask': 0.91901}} {'gap': 0.00427, 'ci95': [0.00343, 0.00511], 'share_above_0': 1.0}
+  leakcheck.json written; {'max_abs_diff_single': 0.00101, 'mean_abs_diff_single': 0.00061, 'ranking_unchanged': True} checks: all pass
