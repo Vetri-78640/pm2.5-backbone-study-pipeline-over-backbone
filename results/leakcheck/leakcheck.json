@@ -1,0 +1,326 @@
+{
+ "months": [
+  "APRIL_16",
+  "JULY_16",
+  "OCT_16",
+  "DEC_16"
+ ],
+ "stl": {
+  "APRIL_16": {
+   "vb": 587,
+   "T": 715,
+   "train_all": {
+    "cells_changed": 0.006914,
+    "old_rate": 0.022003,
+    "new_rate": 0.020609
+   },
+   "train_last48h": {
+    "cells_changed": 0.024257,
+    "old_rate": 0.030846,
+    "new_rate": 0.018102
+   },
+   "val": {
+    "cells_changed": 0.019638,
+    "old_rate": 0.015198,
+    "new_rate": 0.0159
+   }
+  },
+  "JULY_16": {
+   "vb": 606,
+   "T": 739,
+   "train_all": {
+    "cells_changed": 0.005429,
+    "old_rate": 0.021902,
+    "new_rate": 0.020268
+   },
+   "train_last48h": {
+    "cells_changed": 0.007965,
+    "old_rate": 0.011103,
+    "new_rate": 0.009074
+   },
+   "val": {
+    "cells_changed": 0.017088,
+    "old_rate": 0.009832,
+    "new_rate": 0.015488
+   }
+  },
+  "OCT_16": {
+   "vb": 606,
+   "T": 739,
+   "train_all": {
+    "cells_changed": 0.007839,
+    "old_rate": 0.014939,
+    "new_rate": 0.017581
+   },
+   "train_last48h": {
+    "cells_changed": 0.020327,
+    "old_rate": 0.021621,
+    "new_rate": 0.017166
+   },
+   "val": {
+    "cells_changed": 0.026527,
+    "old_rate": 0.026606,
+    "new_rate": 0.01516
+   }
+  },
+  "DEC_16": {
+   "vb": 606,
+   "T": 739,
+   "train_all": {
+    "cells_changed": 0.007801,
+    "old_rate": 0.0215,
+    "new_rate": 0.022806
+   },
+   "train_last48h": {
+    "cells_changed": 0.030043,
+    "old_rate": 0.036858,
+    "new_rate": 0.033073
+   },
+   "val": {
+    "cells_changed": 0.026131,
+    "old_rate": 0.022802,
+    "new_rate": 0.018088
+   }
+  }
+ },
+ "checks": {
+  "afnov4 s42 original static equals logged": true,
+  "afnov4 s1337 original static equals logged": true,
+  "afnov4 s1 original static equals logged": true,
+  "afnov4 s2 original static equals logged": true,
+  "afnov4 s3 original static equals logged": true,
+  "resgru s42 original static equals logged": true,
+  "resgru s1337 original static equals logged": true,
+  "resgru s1 original static equals logged": true,
+  "resgru s2 original static equals logged": true,
+  "resgru s3 original static equals logged": true,
+  "fmgwaclu s42 original static equals logged": true,
+  "convlstm s42 original static equals logged": true,
+  "patchafno s42 original static equals logged": true,
+  "afnov4_allskip s42 original static equals logged": true,
+  "afnov4_pad s42 original static equals logged": true,
+  "afnov4_nosparse s42 original static equals logged": true,
+  "resgru_norec s42 original static equals logged": true,
+  "afnov4 5-seed old equals regression run": true,
+  "resgru 5-seed old equals regression run": true
+ },
+ "spread_channel": {
+  "corr": 0.990175,
+  "max_abs_diff": 2.50157,
+  "mean_abs_diff": 0.09599
+ },
+ "models": {
+  "afnov4_s42": {
+   "logged": 0.91103,
+   "old": 0.91103,
+   "old_valmask": 0.91225,
+   "new": 0.91058,
+   "new_valmask": 0.91183,
+   "diff": -0.00045,
+   "diff_valmask": -0.00042
+  },
+  "afnov4_s1337": {
+   "logged": 0.91141,
+   "old": 0.91141,
+   "old_valmask": 0.91187,
+   "new": 0.91096,
+   "new_valmask": 0.91148,
+   "diff": -0.00045,
+   "diff_valmask": -0.00039
+  },
+  "afnov4_s1": {
+   "logged": 0.91178,
+   "old": 0.91178,
+   "old_valmask": 0.91182,
+   "new": 0.91143,
+   "new_valmask": 0.91149,
+   "diff": -0.00035,
+   "diff_valmask": -0.00033
+  },
+  "afnov4_s2": {
+   "logged": 0.91227,
+   "old": 0.91227,
+   "old_valmask": 0.91238,
+   "new": 0.91181,
+   "new_valmask": 0.91202,
+   "diff": -0.00046,
+   "diff_valmask": -0.00036
+  },
+  "afnov4_s3": {
+   "logged": 0.9108,
+   "old": 0.9108,
+   "old_valmask": 0.91255,
+   "new": 0.91029,
+   "new_valmask": 0.91211,
+   "diff": -0.00051,
+   "diff_valmask": -0.00044
+  },
+  "resgru_s42": {
+   "logged": 0.91579,
+   "old": 0.91579,
+   "old_valmask": 0.91616,
+   "new": 0.91482,
+   "new_valmask": 0.91534,
+   "diff": -0.00097,
+   "diff_valmask": -0.00082
+  },
+  "resgru_s1337": {
+   "logged": 0.91523,
+   "old": 0.91523,
+   "old_valmask": 0.9161,
+   "new": 0.91444,
+   "new_valmask": 0.91532,
+   "diff": -0.00079,
+   "diff_valmask": -0.00078
+  },
+  "resgru_s1": {
+   "logged": 0.91687,
+   "old": 0.91687,
+   "old_valmask": 0.91724,
+   "new": 0.91586,
+   "new_valmask": 0.91643,
+   "diff": -0.00101,
+   "diff_valmask": -0.00081
+  },
+  "resgru_s2": {
+   "logged": 0.91784,
+   "old": 0.91784,
+   "old_valmask": 0.91805,
+   "new": 0.91696,
+   "new_valmask": 0.91725,
+   "diff": -0.00088,
+   "diff_valmask": -0.0008
+  },
+  "resgru_s3": {
+   "logged": 0.91578,
+   "old": 0.91579,
+   "old_valmask": 0.9164,
+   "new": 0.9148,
+   "new_valmask": 0.91557,
+   "diff": -0.00099,
+   "diff_valmask": -0.00083
+  },
+  "fmgwaclu_s42": {
+   "logged": 0.90992,
+   "old": 0.90992,
+   "old_valmask": 0.91096,
+   "new": 0.90924,
+   "new_valmask": 0.91048,
+   "diff": -0.00068,
+   "diff_valmask": -0.00048
+  },
+  "convlstm_s42": {
+   "logged": 0.89448,
+   "old": 0.89448,
+   "old_valmask": 0.89732,
+   "new": 0.89419,
+   "new_valmask": 0.89713,
+   "diff": -0.00029,
+   "diff_valmask": -0.00019
+  },
+  "patchafno_s42": {
+   "logged": 0.90312,
+   "old": 0.90312,
+   "old_valmask": 0.9046,
+   "new": 0.90279,
+   "new_valmask": 0.90408,
+   "diff": -0.00033,
+   "diff_valmask": -0.00052
+  },
+  "afnov4_allskip_s42": {
+   "logged": 0.91259,
+   "old": 0.91259,
+   "old_valmask": 0.91305,
+   "new": 0.91191,
+   "new_valmask": 0.91255,
+   "diff": -0.00068,
+   "diff_valmask": -0.0005
+  },
+  "afnov4_pad_s42": {
+   "logged": 0.91062,
+   "old": 0.91062,
+   "old_valmask": 0.91258,
+   "new": 0.91011,
+   "new_valmask": 0.91213,
+   "diff": -0.00051,
+   "diff_valmask": -0.00045
+  },
+  "afnov4_nosparse_s42": {
+   "logged": 0.91094,
+   "old": 0.91094,
+   "old_valmask": 0.91214,
+   "new": 0.91052,
+   "new_valmask": 0.91176,
+   "diff": -0.00042,
+   "diff_valmask": -0.00038
+  },
+  "resgru_norec_s42": {
+   "logged": 0.91456,
+   "old": 0.91456,
+   "old_valmask": 0.91567,
+   "new": 0.91393,
+   "new_valmask": 0.91496,
+   "diff": -0.00063,
+   "diff_valmask": -0.00071
+  }
+ },
+ "ensembles": {
+  "afnov4_5seed_old": {
+   "score": 0.91454,
+   "cal_lomo": 0.91492,
+   "valmask": 0.9153
+  },
+  "resgru_5seed_old": {
+   "score": 0.91933,
+   "cal_lomo": 0.92097,
+   "valmask": 0.91983
+  },
+  "afnov4_5seed_new": {
+   "score": 0.91408,
+   "cal_lomo": 0.91453,
+   "valmask": 0.91493
+  },
+  "resgru_5seed_new": {
+   "score": 0.91835,
+   "cal_lomo": 0.92025,
+   "valmask": 0.91901
+  }
+ },
+ "gap_old": {
+  "gap": 0.00479,
+  "ci95": [
+   0.00383,
+   0.00578
+  ],
+  "share_above_0": 1.0
+ },
+ "gap_new": {
+  "gap": 0.00427,
+  "ci95": [
+   0.00343,
+   0.00511
+  ],
+  "share_above_0": 1.0
+ },
+ "ranking_old": [
+  "resgru",
+  "afnov4",
+  "fmgwaclu",
+  "patchafno",
+  "convlstm"
+ ],
+ "ranking_new": [
+  "resgru",
+  "afnov4",
+  "fmgwaclu",
+  "patchafno",
+  "convlstm"
+ ],
+ "summary": {
+  "max_abs_diff_single": 0.00101,
+  "mean_abs_diff_single": 0.00061,
+  "ranking_unchanged": true
+ },
+ "all_checks_pass": true,
+ "minutes": 62.4
+}
