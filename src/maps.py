@@ -47,9 +47,13 @@ def maps():
         for k, v in pixel_maps(pred, tgt).items():
             out[f'{key}_{k}'] = v
     out = {k: np.asarray(v, np.float32) for k, v in out.items()}
+    ref = (6.3238, 6.9877)
+    if C.CLEAN_STL:
+        R = json.load(open(find_ref('regression_metrics.json')))['models']
+        ref = (R['resgru_5seed']['mae'], R['afnov4_5seed']['mae'])
     ck = {'every map is 140 x 124 and finite': all(v.shape == (C.H, C.W) and np.isfinite(v).all() for v in out.values()),
-          'ensemble MAE map averages to the regression run (6.32 / 6.99 within 0.01)':
-              abs(float(out['resgru_mae'].mean()) - 6.3238) < 0.01 and abs(float(out['afnov4_mae'].mean()) - 6.9877) < 0.01}
+          f'ensemble MAE map averages to the regression run ({ref[0]:.2f} / {ref[1]:.2f} within 0.01)':
+              abs(float(out['resgru_mae'].mean()) - ref[0]) < 0.01 and abs(float(out['afnov4_mae'].mean()) - ref[1]) < 0.01}
     np.savez_compressed(os.path.join(C.WORK, 'maps.npz'), **out)
     json.dump(dict(checks=ck, all_checks_pass=all(ck.values()), keys=sorted(out), minutes=round((time.time() - t0) / 60, 1)),
               open(os.path.join(C.WORK, 'maps.json'), 'w'), indent=1)

@@ -1,0 +1,29 @@
+{
+  "id": "imvetri0/code4cleanair-leak-free-re-analysis",
+  "title": "Code4CleanAir Leak-Free Re-Analysis",
+  "code_file": "code4cleanair-leak-free-re-analysis.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "machine_shape": "NvidiaTeslaT4",
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [],
+  "competition_sources": [
+    "anrf-aise-hack-phase-2-theme-2-pollution-forecasting-iitd"
+  ],
+  "kernel_sources": [
+    "imvetri0/afno-v4",
+    "imvetri0/code4cleanair-backbone-study-leak-check",
+    "imvetri0/code4cleanair-leak-free-resgru-seeds-42-1337-1-2-3",
+    "imvetri0/code4cleanair-leak-free-afno-v4-seeds-42-1337-1",
+    "imvetri0/code4cleanair-leak-free-afno-v4-seeds-2-3",
+    "imvetri0/code4cleanair-backbone-study-fmg-waclu",
+    "imvetri0/code4cleanair-backbone-study-convlstm",
+    "imvetri0/code4cleanair-backbone-study-patch-afno",
+    "imvetri0/code4cleanair-backbone-study-ablations-a",
+    "imvetri0/code4cleanair-backbone-study-ablations-b"
+  ],
+  "model_sources": []
+}

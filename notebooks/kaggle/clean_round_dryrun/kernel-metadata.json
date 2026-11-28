@@ -1,0 +1,15 @@
+{
+  "id": "imvetri0/code4cleanair-leak-free-re-analysis-dry-run",
+  "title": "Code4CleanAir Leak-Free Re-Analysis Dry Run",
+  "code_file": "clean_round_dryrun.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

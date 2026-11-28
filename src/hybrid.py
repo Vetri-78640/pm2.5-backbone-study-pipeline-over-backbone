@@ -152,8 +152,8 @@ def hybrid():
                                                                          and sum(f['n_test_windows'] for f in folds.values()) == len(val_ds)),
           'hybrid predictions finite and non-negative': bool(np.isfinite(oof).all() and oof.min() >= 0)}
     if C.IS_KAGGLE:
-        ck['ensemble score equals the 5-seed analysis (0.9193 within 1e-4)'] = abs(pe['score'] - HYB_ENSEMBLE_REF) < 1e-4
-        if HYB_TEST_POST_HOC:
+        ck[f'ensemble score equals the 5-seed analysis ({HYB_ENSEMBLE_REF} within 1e-4)'] = abs(pe['score'] - HYB_ENSEMBLE_REF) < 1e-4
+        if HYB_TEST_POST_HOC and HYB_FIRST_RUN_OOF is not None:
             ck['out-of-fold hybrid score equals the first run (0.9051 within 1e-4)'] = abs(ph['score'] - HYB_FIRST_RUN_OOF) < 1e-4
     res = dict(rule='better only if the pooled out-of-fold score is higher and the hybrid wins in at least 3 of 4 held-out months',
                rule_date='2026-11-10', verdict='better' if better else 'no gain', months_won=int(wins),
@@ -175,7 +175,8 @@ def hybrid():
         tp = tp.transpose(0, 2, 3, 1)
         ck['test predictions (218, 140, 124, 16), finite, non-negative'] = bool(
             tp.shape == (C.N_TEST, C.H, C.W, C.T_OUT) and np.isfinite(tp).all() and tp.min() >= 0)
-        d = find_dir(INPUT_ROOT, ['preds_resgru_5seed.npy']) if INPUT_ROOT else None
+        root = C.WORK if C.CLEAN_STL else INPUT_ROOT
+        d = find_dir(root, ['preds_resgru_5seed.npy']) if root else None
         if d:
             ref = np.load(os.path.join(d, 'preds_resgru_5seed.npy'))
             tz = np.stack([hybrid_apply(None, None, None, tl[i], None) for i in range(len(test_ds))]).transpose(0, 2, 3, 1)

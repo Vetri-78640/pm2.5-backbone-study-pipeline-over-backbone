@@ -138,7 +138,7 @@ def regression():
     print('=' * 60, f'\nPRE-CHECK: {len(need)} checkpoints, analysis.json, final-round summary\n', '=' * 60)
     for b, s in need:
         print(f'  {"MISSING" if (b, s) in miss else "ok     "} {b} seed {s}')
-    if miss or not ana or not fin:
+    if miss or not ana or (not fin and not C.CLEAN_STL):
         raise RuntimeError(f'missing: checkpoints {miss}, analysis.json {bool(ana)}, final summary {bool(fin)}')
     stats = build_stats()
     months, static = load_months(stats)
@@ -209,7 +209,7 @@ def regression():
                                                  sd=round(float(np.std([r[k] for r in rows], ddof=1)), 5))
                                          for k in ('mae', 'rmse', 'r2', 'r2_log1p', 'score')}
     A = json.load(open(ana))
-    FR = json.load(open(fin))['final_round']
+    FR = json.load(open(fin))['final_round'] if fin else None
     ck = res['checks']
     for f in FAMS:
         ck[f'{f} 5-seed mean score equals analysis.json'] = abs(M[f'{f}_5seed']['score'] - A['ensemble_val'][f]['score']) < 1e-4
@@ -217,9 +217,10 @@ def regression():
             M[f'{f}_5seed_cal_in']['score'] - A['calibration'][f]['score_in_sample']['score']) < 1e-4
         ck[f'{f} 5-seed calibrated leave-one-month-out equals analysis.json'] = abs(
             M[f'{f}_5seed_cal_lomo']['score'] - A['calibration'][f]['score_lomo']['score']) < 1e-4
-        ck[f'{f} 2-seed mean score equals the final round'] = abs(M[f'{f}_2seed']['score'] - FR[f]['two_seed']['score']) < 1e-4
-        ck[f'{f} 2-seed calibrated equals the final round'] = abs(
-            M[f'{f}_2seed_cal_in']['score'] - FR[f]['two_seed_cal_in_sample']['score']) < 1e-4
+        if FR:
+            ck[f'{f} 2-seed mean score equals the final round'] = abs(M[f'{f}_2seed']['score'] - FR[f]['two_seed']['score']) < 1e-4
+            ck[f'{f} 2-seed calibrated equals the final round'] = abs(
+                M[f'{f}_2seed_cal_in']['score'] - FR[f]['two_seed_cal_in_sample']['score']) < 1e-4
     if PERSIST_REF is not None:
         ck['persistence score equals 0.8515 (t8) within 0.001'] = abs(M['persistence']['score'] - PERSIST_REF) < 1e-3
     self_fit = reg_metrics(tgt, tgt, msk, ts)
