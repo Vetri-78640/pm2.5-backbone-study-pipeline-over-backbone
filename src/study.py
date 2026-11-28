@@ -104,6 +104,9 @@ class C:
     VAL_STRIDE = 2
     STL_ROBUST = True
     STL_PROCS = 4
+    # leak-free STL inputs (results/leakcheck): spread channel and training masks from training hours only
+    CLEAN_STL = False
+    CLEAN_DIR = (find_dir('/kaggle/input', ['ep_mask_clean_APRIL_16.npz']) if IS_KAGGLE else None)
 
     # AFNO V4 network (used for the pipeline check)
     ENC = [64, 128, 256]
@@ -357,6 +360,12 @@ def load_months(stats):
     sigmas = []
     for month in C.MONTHS:
         mask, sigma = episode_masks(month)
+        if C.CLEAN_STL:
+            cl = np.load(os.path.join(C.CLEAN_DIR or C.WORK, f'ep_mask_clean_{month}.npz'))
+            vb = month_val_start(mask.shape[0])
+            assert cl['mask_tr'].shape[0] == vb
+            mask = np.concatenate([cl['mask_tr'], mask[vb:]])
+            sigma = cl['sigma_tr']
         sigmas.append(sigma)
         arrs = {f: np.load(os.path.join(C.RAW, month, f'{f}.npy')).astype(np.float32)
                 for f in C.FEATS}
