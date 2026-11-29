@@ -1,0 +1,46 @@
+# Live data: does the model work on real 2026 inputs?
+
+The networks were trained on WRF-Chem simulation fields from 2016. This folder feeds them real, recent data instead and measures the 16-hour forecasts. No network is retrained.
+
+## Inputs
+
+| Field | Source | Notes |
+|:--|:--|:--|
+| q2, t2, u10, v10, pblh, psfc, swdown, rain | NOAA GFS 0.25 deg, hourly, from the public AWS archive (`gfs_fetch.py`) | the 1- to 6-hour forecasts of each 6-hourly cycle give a continuous hourly series; only the 8 records are downloaded; sunlight and rain are turned from averages and totals since the cycle start into hourly values |
+| PM2.5 | CAMS global atmospheric composition forecasts (Copernicus), served by Open-Meteo on a 0.5 deg grid (`pm_fetch.py`) | about 0.4 deg native; the free tier allows the whole grid about once a day |
+
+Both are interpolated bilinearly to the model's 140 x 124 grid. The training hours are UTC (shortwave radiation in the training statistics peaks at hour 6, local noon in India), so the true UTC start hour is passed to the model.
+
+## Test: 14 days of November 2026
+
+`evaluate.py` runs the five leak-free networks (Hugging Face `imvetri/resgru-unet-pm25`) every 6 hours from 14 to 27 November 2026 (52 forecasts) and scores each 16-hour forecast against the CAMS PM2.5 that followed. Episodes are defined as in the benchmark (robust STL per cell over the period).
+
+| | Persistence | ResGRU-UNet | ResGRU-UNet + calibration |
+|:--|--:|--:|--:|
+| Benchmark score | 0.849 | 0.879 | 0.883 |
+| MAE (µg/m³) | 7.75 | 5.91 | 6.26 |
+| RMSE (µg/m³) | 15.64 | 11.45 | 12.21 |
+| R² | 0.731 | 0.856 | 0.836 |
+| RMSE lower than persistence | | 26.8% | 21.9% |
+
+- The network beats persistence in 45 of the 52 forecasts and has lower MAE in 81% of cells; at lead hour 16 its RMSE is 13.8 against 18.7.
+- On the study's validation data the same model was 31.2% below persistence in RMSE, so most of the skill carries over to real inputs.
+- Inputs: every field stays near the training distribution except surface pressure, whose per-cell z-scores spread 3.7 times wider (GFS and WRF-Chem use different terrain). Shifting each cell's pressure to its training mean (`PS_FIX=1`) changed little (score 0.881, RMSE 11.61), so it is optional.
+
+Full numbers: `results/eval_nov2026.json` and `results/eval_nov2026_psfc_shift.json`.
+
+## Limits
+
+- The truth here is CAMS, a model, not station measurements, and past CAMS hours from Open-Meteo are its forecasts joined in time. The test shows that the network forecasts the CAMS field better than persistence; a check against monitoring stations (OpenAQ or CPCB, which need a free API key) is still to do.
+- There is no comparison with the CAMS forecast itself, which is not available here as it was issued.
+- One period of 14 days in one season.
+
+## Run
+
+```bash
+python gfs_fetch.py data/gfs 2026111318 2026112718
+python pm_fetch.py data/pm.npz 2026-11-14 2026-11-27
+python evaluate.py data <folder of imvetri/resgru-unet-pm25> <that folder>/stats.npz
+```
+
+Data attribution: CAMS global forecasts (Copernicus Atmosphere Monitoring Service) via Open-Meteo; GFS from NOAA.

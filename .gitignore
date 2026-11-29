@@ -15,3 +15,6 @@ data/raw/*
 data/interim/*
 data/processed/*
 !data/*/.gitkeep
+
+# live data downloads
+live/data/
