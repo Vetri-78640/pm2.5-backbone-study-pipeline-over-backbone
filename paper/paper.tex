@@ -68,7 +68,7 @@ Newton School of Technology, Rishihood University\\
 \maketitle
 
 \begin{abstract}
-Deep networks for gridded air quality forecasting are often compared with their inputs, validation, loss and post-processing changed along with the architecture, so a gain cannot be credited to the network. We separate the two for 16-hour \PM{} forecasting over India on a $140\times124$ grid of WRF-Chem fields. We build one physics-informed, leak-free pipeline, with ventilation and advection channels, a log-space persistence residual and a loss matched to the evaluation metric, and train five networks inside it, with decision rules fixed before each stage and up to five seeds. Moving a network from its earlier pipeline into this one raised its held-out test score by 0.025 to 0.031 (for two of the three networks this includes a bug fix), several times the 0.0036 to 0.0045 gap between the two best networks at one seed, although the five networks still span 0.035. Inside the fixed pipeline, a U-Net with a convolutional GRU over lead time (ResGRU-UNet) beat an adaptive Fourier neural operator (AFNO V4) on all 25 seed pairs and on both parts of the test set, and on validation at every lead hour and in every month, with 31.8\% lower RMSE than persistence ($R^2$ 0.892 against 0.874 for AFNO V4). Single-change ablations did not explain the gap, the ranking of the weaker networks changed with the metric, and a gradient-boosted correction lowered RMSE but not the benchmark score. Networks of similar quality should therefore be compared only after the pipeline is fixed.
+Deep networks for gridded air quality forecasting are often compared with their inputs, validation, loss and post-processing changed along with the architecture, so a gain cannot be credited to the network. We separate the two for 16-hour \PM{} forecasting over India on a $140\times124$ grid of WRF-Chem fields. We build one physics-informed pipeline, with a temporal hold-out that no training input reads, ventilation and advection channels, a log-space persistence residual and a loss matched to the evaluation metric, and train five networks inside it, with decision rules fixed before each stage and up to five seeds. Moving a network from its earlier pipeline into this one raised its held-out test score by 0.025 to 0.031 (for two of the three networks this includes a bug fix), several times the 0.0042 to 0.0047 gap between the two best networks at one seed, although the five networks still span 0.035. Inside the fixed pipeline, a U-Net with a convolutional GRU over lead time (ResGRU-UNet) beat an adaptive Fourier neural operator (AFNO V4) on all 25 seed pairs and on both parts of the test set, and on validation at every lead hour and in every month, with 31.2\% lower RMSE than persistence ($R^2$ 0.890 against 0.872 for AFNO V4). Single-change ablations did not explain the gap, the ranking of the weaker networks changed with the metric, and a gradient-boosted correction lowered RMSE but not the benchmark score. Networks of similar quality should therefore be compared only after the pipeline is fixed.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -83,7 +83,7 @@ Forecasting \PM{} over a whole country is a large spatio-temporal problem: here 
 
 The two effects are hard to separate in practice. A network is usually developed together with its pipeline, and each new pipeline is tuned around the network it was built for, so a comparison with a network trained in an older pipeline mixes the two. Our own development followed this path (Appendix~\ref{sec:history}): over seven iterations the split, the episode masks, the inputs, the loss, the hour handling and the post-processing all changed together with the network, and at the end the question ``which network is better?'' could not be answered fairly.
 
-In this paper we test the question directly. We fixed the pipeline that the seven iterations produced and trained five networks inside it, two Fourier neural operators and three convolutional-recurrent networks, changing nothing but the network. Decision rules were written down before each stage, and the finalists were run with 1, 2 and 5 seeds. Fig.~\ref{fig:teaser} shows the main result: moving a network into the improved pipeline raised its held-out test score by 0.025 to 0.031, while the best network beat the second best by 0.0036 at one seed and 0.0066 with the full recipe. Across all five networks, the round-one test scores still span 0.035.
+In this paper we test the question directly. We fixed the pipeline that the seven iterations produced and trained five networks inside it, two Fourier neural operators and three convolutional-recurrent networks, changing nothing but the network. Decision rules were written down before each stage, and the finalists were run with 1, 2 and 5 seeds. Fig.~\ref{fig:teaser} shows the main result: moving a network into the improved pipeline raised its held-out test score by 0.025 to 0.031, while the best network beat the second best by 0.0047 at one seed and 0.0063 with the full recipe. Across all five networks, the round-one test scores still span 0.035.
 
 \begin{figure}[!t]
 \centering
@@ -92,13 +92,13 @@ In this paper we test the question directly. We fixed the pipeline that the seve
 \label{fig:teaser}
 \end{figure}
 
-The study gives three findings. First, for networks of similar quality the pipeline matters more than the network: moving a network into the shared pipeline raised its test score about 4 to 9 times more than the choice between the two best networks, although the five networks together still span more than any single pipeline gain. Second, inside one pipeline the convolutional-recurrent U-Net beats the neural operator on every seed pair and both parts of the test set, and on validation at every lead hour, in every month and on every regression metric; it is also cheaper to run. Third, rankings and post-processing depend on the metric: the weaker networks reorder when the metric changes, and per-hour calibration raises the benchmark score while it worsens MAE, RMSE and $R^2$.
+The study gives three findings. First, for networks of similar quality the pipeline matters more than the network: moving a network into the shared pipeline raised its test score about 4 to 7 times more than the choice between the two best networks, although the five networks together still span more than any single pipeline gain. Second, inside one pipeline the convolutional-recurrent U-Net beats the neural operator on every seed pair and both parts of the test set, and on validation at every lead hour, in every month and on every regression metric; it is also cheaper to run. Third, rankings and post-processing depend on the metric: the weaker networks reorder when the metric changes, and per-hour calibration raises the benchmark score while it worsens MAE, RMSE and $R^2$.
 
 Our contributions are:
 \begin{itemize}
 \item a controlled comparison of five deep networks inside one fixed pipeline, with decision rules fixed before each stage, up to five seeds, a block bootstrap and a check that validation predicts the held-out test (Sections~\ref{sec:setup} and~\ref{sec:results});
 \item evidence for the three findings, with ablations, training curves and breakdowns by lead hour, month, concentration and grid cell that test why the winner wins (Sections~\ref{sec:results} and~\ref{sec:analysis});
-\item a physics-informed, leak-free pipeline with the reasoning behind each choice, regression metrics against three baselines, an out-of-fold test of a hybrid that corrects the network with gradient boosting, and the code and run records behind every number (Sections~\ref{sec:method}, \ref{sec:setup} and~\ref{sec:hybrid}).
+\item a physics-informed pipeline with the reasoning behind each choice, a leak audit of its inputs with leak-free retraining of the finalists, regression metrics against three baselines, an out-of-fold test of a hybrid that corrects the network with gradient boosting, and the code and run records behind every number (Sections~\ref{sec:method}, \ref{sec:setup} and~\ref{sec:hybrid}).
 \end{itemize}
 
 Section~\ref{sec:related} reviews related work and Section~\ref{sec:data} the task, data and metric. Section~\ref{sec:method} describes the shared pipeline and the five networks, and Section~\ref{sec:setup} the validation, baselines, statistics and decision rules. Section~\ref{sec:results} reports the three findings and Section~\ref{sec:analysis} analyzes where and why the winner wins, the hybrid, the linear baseline and the cost. Section~\ref{sec:discussion} discusses what the results mean, Section~\ref{sec:threats} the threats to validity, and Section~\ref{sec:conclusion} concludes. The appendices hold the data exploration, the development history, the architecture and run details, and the full tables.
@@ -208,7 +208,7 @@ Fig.~\ref{fig:overview} shows the pipeline. Each part below was added to fix a p
 \node[b, right=of res] (post) {\textbf{Post-processing}\\ seed ensemble,\\ per-hour factor $c_h$\\ (finalists)};
 \node[b, right=of post, text width=16mm] (out) {\textbf{Forecast}\\ 16 maps of\\ $140\times124$};
 \foreach \i/\j in {in/ph,ph/bb,bb/res,res/post,post/out} \draw[arr] (\i)--(\j);
-\node[draw=cgray, dashed, rounded corners=2pt, anchor=north, align=center, text width=160mm, inner sep=4pt] at ($(in.west)!0.5!(out.east)+(0,-14mm)$) {\textbf{Fixed for every network:} leak-free split (last 18\% of each month, 12-h gap) $\cdot$ loss $0.40\,\mathcal{H}_{\log}+0.25\,G+0.15\,E+0.20\,(1-\rho)$ $\cdot$ one recipe (AdamW, one-cycle, 16 epochs, EMA) $\cdot$ the same 214 validation windows and decision rules};
+\node[draw=cgray, dashed, rounded corners=2pt, anchor=north, align=center, text width=160mm, inner sep=4pt] at ($(in.west)!0.5!(out.east)+(0,-14mm)$) {\textbf{Fixed for every network:} temporal split (last 18\% of each month, 12-h gap) $\cdot$ loss $0.40\,\mathcal{H}_{\log}+0.25\,G+0.15\,E+0.20\,(1-\rho)$ $\cdot$ one recipe (AdamW, one-cycle, 16 epochs, EMA) $\cdot$ the same 214 validation windows and decision rules};
 \end{tikzpicture}
 \caption{One pipeline for every network. Everything except the backbone (dashed blue) is fixed: inputs and physics channels, the residual output, the split, the loss, the training recipe and the evaluation. The study swaps only $f_\theta$. Seed ensembles and calibration are applied to the two finalists only.}
 \label{fig:overview}
@@ -248,7 +248,7 @@ from centered differences. Earlier models used the same physics in other forms: 
 
 \textbf{Time.} A window-local tendency $\Delta_t\log(1+C)$, divided by its per-cell spread, separates building from clearing episodes. The test windows carry no clock, so each window's start hour is estimated by matching its mean sunlight and temperature to hourly templates from training; this is exact for 60.7\% of validation windows and right within one hour for 97.7\%, and validation uses the estimate exactly as the test does. The hour enters as $(\sin,\cos)$, with the departure of $\log(1+C)$ from the cell's usual value at that hour, which mirrors the STL residual that defines an episode.
 
-\textbf{Normalization.} \PM{} and rain are log-transformed; every channel is standardized per cell with training-period statistics, with a floor on the standard deviation and clipping at $\pm10$.
+\textbf{Normalization.} \PM{} and rain are log-transformed; every channel is standardized per cell with training-period statistics, with a floor on the standard deviation and clipping at $\pm10$. The static climatology and STL residual spread are also computed from training hours only (Section~\ref{sec:setup}).
 
 \begin{table}[!htb]
 \centering
@@ -340,7 +340,7 @@ starting from $\mathbf{h}_0=\mathbf{x}$, with GroupNorm inside each gate. The re
 \end{equation}
 where $\mathcal{H}_{\log}$ is the Huber loss on $\log(1+y)$ with episode cells weighted by 6. Lead hours are weighted linearly from 0.7 to 1.3 in $\mathcal{H}_{\log}$ and $G$, because errors grow with lead time while the score weights all hours equally. In the loss, $G$ and $E$ add 0.1 to the SMAPE denominator for stable gradients.
 
-\textbf{Optimization.} AdamW \cite{loshchilov2019} with learning rate $2.5\times10^{-4}$ and weight decay $10^{-4}$, a one-cycle schedule \cite{smith2019}, 16 epochs, effective batch 4, mixed precision and gradient clipping at 1.0. One run takes about 51 minutes (ResGRU-UNet) or 90 minutes (AFNO V4) on one NVIDIA T4; Appendix~\ref{app:runs} lists every run.
+\textbf{Optimization.} AdamW \cite{loshchilov2019} with learning rate $2.5\times10^{-4}$ and weight decay $10^{-4}$, a one-cycle schedule \cite{smith2019}, 16 epochs, effective batch 4, mixed precision and gradient clipping at 1.0. One run takes about 53 minutes (ResGRU-UNet) or 96 minutes (AFNO V4) on one NVIDIA T4; Appendix~\ref{app:runs} lists every run.
 
 \textbf{Regularization.} The networks have 3 to 19 million parameters but see only 2{,}257 training windows from four months, so we regularize them in several ways:
 \begin{itemize}
@@ -357,12 +357,14 @@ Even so, the training curves in Section~\ref{sec:ablation} show AFNO V4 fitting 
 \begin{equation}
 c_h = \arg\max_{c\,\in\,\{0.90,\,0.91,\,\dots,\,1.10\}} \tfrac12\Bigl[\bigl(1-\tfrac{G_h(c)}{2}\bigr) + \bigl(1-\tfrac{E_h(c)}{2}\bigr)\Bigr],
 \end{equation}
-where $G_h(c)$ and $E_h(c)$ are the SMAPE terms of hour $h$ after scaling by $c$. The fitted factors rise with lead time from 1.00 or 1.01 to between 1.08 and 1.10, as the episode argument in Section~\ref{sec:theory} predicts. We also fit them on three months and test on the fourth (leave one month out), to report calibration without using the scored month. For ResGRU-UNet the last hours reach 1.10, the top of the grid, so its best factors may be slightly larger.
+where $G_h(c)$ and $E_h(c)$ are the SMAPE terms of hour $h$ after scaling by $c$. The fitted factors rise with lead time from 1.00 or 1.01 to between 1.08 and 1.10, as the episode argument in Section~\ref{sec:theory} predicts. We also fit them on three months and test on the fourth (leave one month out), to report calibration without using the scored month. For ResGRU-UNet the last hour reaches 1.10, the top of the grid, so its best factor there may be slightly larger.
 
 \section{Experimental Protocol}
 \label{sec:setup}
 \subsection{Validation without Leaks}
-A window spans 26 hours (10 in, 16 out). Two windows whose starts differ by $s$ hours share $(26-s)/26$ of their hours, so with a random split almost every validation window has a training neighbor that shares 24 or 25 of its hours, including most of its answers \cite{roberts2017}. Our early iterations used such a split and their validation scores were inflated. We hold out the last 18\% of every month, leave a 12-hour gap between the end of the last training window and the first validation hour, so that no validation window shares an hour with a training window, and validate on 214 windows (stride 2: 52 from April and 54 from each other month); training uses the 2{,}257 earlier windows. Every model is scored on the same 214 windows.
+A window spans 26 hours (10 in, 16 out). Two windows whose starts differ by $s$ hours share $(26-s)/26$ of their hours, so with a random split almost every validation window has a training neighbor that shares 24 or 25 of its hours, including most of its answers \cite{roberts2017}. Our early iterations used such a split and their validation scores were inflated. We hold out the last 18\% of every month, leave a 12-hour gap between the end of the last training window and the first validation hour, so that no validation window shares an hour with a training window, and validate on 214 windows (stride 2: 52 from April and 54 from each other month); training uses the 2{,}257 earlier windows. The last training window starts 38 hours before the first validation hour. Every model is scored on the same 214 windows.
+
+\textbf{Leak audit.} Separating the windows is not enough: every statistic that enters the inputs or the training loss must also come from training hours. Normalization, climatology and the hour templates did. Two inputs did not: the static STL residual spread and the episode masks that weight the training loss came from a robust STL of each whole month, validation hours included. We reran STL on the training hours of each month alone and retrained both finalists, all five seeds each; every finalist number in this paper comes from these leak-free runs. Swapping in the corrected input without retraining moved each model's validation score by 0.0003 to 0.0010 and changed no ranking, and retrained, the finalists scored slightly higher than before (five-seed ensembles 0.9200 against 0.9193 and 0.9149 against 0.9145), so the leak gave them no advantage. The other three networks and the four ablations were not retrained; their validation scores may be optimistic by up to 0.0007, the change the corrected input caused for them. The test set is unaffected: it comes from 2017, and every statistic applied to it comes from the 2016 training months. Validation episodes are still the official STL episodes of the whole month; they enter only the score.
 
 \subsection{Regression Metrics}
 With errors $e_i=\hat{y}_i-y_i$ over all $n = 5.9\times10^7$ validation values,
@@ -389,29 +391,29 @@ The study fixes everything in Section~\ref{sec:method} and changes only the netw
 
 \subsection{Verification}
 \label{sec:verify}
-Every training run and every main analysis was first run on synthetic data on a CPU. Each round-one run also re-evaluated the original AFNO V4 checkpoint inside the shared code and had to reproduce its logged validation score of 0.9110 before training; all 15 training runs reproduced it to five decimals. Every analysis recomputes the earlier numbers it depends on: for example, the regression metrics recompute each model's validation score and match its logged value within $10^{-4}$, and the hybrid with a zero correction reproduces the ensemble score within $10^{-5}$. In all, the analysis stages carry 68 automated checks, and all pass (Appendix~\ref{app:checks}).
+Every training run and every main analysis was first run on synthetic data on a CPU. Each round-one run also re-evaluated the original AFNO V4 checkpoint inside the shared code and had to reproduce its logged validation score of 0.9110 before training; the round-one and ablation runs reproduced it to five decimals, and the ten leak-free runs, whose spread channel differs, within the tolerance of 0.002 (0.91058). Every analysis recomputes the earlier numbers it depends on: for example, the regression metrics recompute each model's validation score and match its logged value within $10^{-4}$, and the hybrid with a zero correction reproduces the ensemble score within $10^{-5}$. In all, the leak audit and the analysis stages carry 79 automated checks (Appendix~\ref{app:checks}); 72 pass, and the other 7 fail by design and are replaced by a check against the leak audit.
 
 \section{Results}
 \label{sec:results}
 \subsection{Finding 1: The Pipeline Gain Exceeds the Gap Between the Best Networks}
-Table~\ref{tab:samepipe} shows the same network in its own earlier pipeline and in the shared pipeline: each of the three networks whose original runs are known gained 0.025 to 0.031 on the test set. Moving ResGRU-UNet from iteration 2 into the V4 pipeline raised its test score from 0.8506 to 0.8798 (+0.0292, one seed, no calibration). At the same setting the gap to AFNO V4 is +0.0036, or +0.0045 averaged over five seeds, so the pipeline moved the score 6.5 to 8.1 times more than the choice between the two best networks (4.4 times against the full-recipe gap of +0.0066). The ratio depends on the baseline and the network. From the fine-tuned ResGRU-UNet of iteration 3 (0.8594), the gain is +0.0204, or 4.5 to 5.7 times the gap; for FMG-WACLU and patch AFNO it is 5.4 to 6.8 and 6.9 to 8.7 times. The finding holds for networks of similar quality: across all five networks the round-one test scores span 0.0346 (Table~\ref{tab:round1}), more than any single pipeline gain.
+Table~\ref{tab:samepipe} shows the same network in its own earlier pipeline and in the shared pipeline: each of the three networks whose original runs are known gained 0.025 to 0.031 on the test set. Moving ResGRU-UNet from iteration 2 into the V4 pipeline raised its test score from 0.8506 to 0.8806 (+0.0300, one seed, no calibration). At the same setting the gap to AFNO V4 is +0.0047, or +0.0042 averaged over five seeds, so the pipeline moved the score 6.4 to 7.1 times more than the choice between the two best networks (4.8 times against the full-recipe gap of +0.0063). The ratio depends on the baseline and the network. From the fine-tuned ResGRU-UNet of iteration 3 (0.8594), the gain is +0.0212, or 4.5 to 5.0 times the gap; for FMG-WACLU and patch AFNO it is 5.2 to 5.8 and 6.6 to 7.4 times. The finding holds for networks of similar quality: across all five networks the round-one test scores span 0.0354 (Table~\ref{tab:round1}), more than any single pipeline gain.
 
 \begin{table}[!htb]
 \centering
-\caption{The same network in its own pipeline and in the V4 pipeline (held-out test; V4 pipeline: seed 42, no ensemble or calibration). Each gain bundles every pipeline change. For patch AFNO it also includes a bug fix, and for ResGRU-UNet the fix of an hour-of-day mismatch at test time (Appendix~\ref{sec:history})}
+\caption{The same network in its own pipeline and in the V4 pipeline (held-out test; V4 pipeline: seed 42, no ensemble or calibration). Each gain bundles every pipeline change. For patch AFNO it also includes a bug fix, and for ResGRU-UNet the fix of an hour-of-day mismatch at test time (Appendix~\ref{sec:history}). ResGRU-UNet: leak-free run}
 \label{tab:samepipe}
 \begin{tabular}{@{}lccc@{}}
 \toprule
 Network & Own pipeline & V4 pipeline & Gain \\
 \midrule
-ResGRU-UNet & 0.8506 & 0.8798 & +0.0292 \\
+ResGRU-UNet & 0.8506 & 0.8806 & +0.0300 \\
 FMG-WACLU & 0.8465 & 0.8710 & +0.0245 \\
 patch AFNO & 0.8218 & 0.8530 & +0.0312 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-The pipeline gain bundles several changes that we did not separate for these three networks. For AFNO V4 itself, the last pipeline step can be split, because its intermediate forecasts were scored (Table~\ref{tab:v4steps}). Its test gain over V3, the previous version of the pipeline (Appendix~\ref{sec:history}), is +0.0224. It splits into +0.0147 from the per-seed changes (physics channels and lead-hour weights, together with the multiscale block, which changes the network), +0.0024 from the two-seed ensemble and +0.0054 from calibration, or 65\%, 10\% and 24\%. Even the smallest of these steps, the two-seed ensemble, is two thirds of the one-seed gap between the two best networks.
+The pipeline gain bundles several changes that we did not separate for these three networks. For AFNO V4 itself, the last pipeline step can be split, because its intermediate forecasts were scored (Table~\ref{tab:v4steps}). Its test gain over V3, the previous version of the pipeline (Appendix~\ref{sec:history}), is +0.0224. It splits into +0.0147 from the per-seed changes (physics channels and lead-hour weights, together with the multiscale block, which changes the network), +0.0024 from the two-seed ensemble and +0.0054 from calibration, or 65\%, 10\% and 24\%. Even the smallest of these steps, the two-seed ensemble, is about half of the one-seed gap between the two best networks.
 
 \begin{table}[!htb]
 \centering
@@ -431,19 +433,19 @@ V3 (one model, no blend) & 0.8609 & \\
 
 \subsection{Finding 2: The Convolutional-Recurrent U-Net Wins in One Pipeline}
 \label{sec:finding2}
-Table~\ref{tab:round1} gives round one with the three terms of the score. ResGRU-UNet leads on all three terms, and validation and test order the five networks the same way. Under the rule, ResGRU-UNet is better than AFNO V4 (+0.0048 validation, +0.0036 test), FMG-WACLU ties with it, and patch AFNO and ConvLSTM are worse. The terms show where the weaker networks lose: patch AFNO's global SMAPE is better than AFNO V4's, but its episode terms are much worse, and ConvLSTM has the worst episode SMAPE of all.
+Table~\ref{tab:round1} gives round one with the three terms of the score. ResGRU-UNet leads on all three terms, and validation and test order the five networks the same way. Under the rule, ResGRU-UNet is better than AFNO V4 (+0.0065 validation, +0.0047 test), FMG-WACLU ties with it, and patch AFNO and ConvLSTM are worse. The terms show where the weaker networks lose: patch AFNO's global SMAPE is better than AFNO V4's, but its episode terms are much worse, and ConvLSTM has the worst episode SMAPE of all.
 
 \begin{table}[!htb]
 \centering
-\caption{Round one: seed 42, same pipeline, no ensemble or calibration. Ep.: best epoch; $G$, $E$, $\rho$ and $S$ on validation}
+\caption{Round one: seed 42, same pipeline, no ensemble or calibration (the two finalists: leak-free runs). Ep.: best epoch; $G$, $E$, $\rho$ and $S$ on validation}
 \label{tab:round1}
 \setlength{\tabcolsep}{3.2pt}
 \begin{tabular}{@{}lcccccc@{}}
 \toprule
 Network & Ep. & $G\downarrow$ & $E\downarrow$ & $\rho\uparrow$ & Val $S$ & Test $S$ \\
 \midrule
-ResGRU-UNet & 7 & 0.1960 & 0.2450 & 0.9357 & 0.9158 & 0.8798 \\
-AFNO V4 & 4 & 0.2124 & 0.2479 & 0.9264 & 0.9110 & 0.8762 \\
+ResGRU-UNet & 7 & 0.1963 & 0.2350 & 0.9381 & 0.9178 & 0.8806 \\
+AFNO V4 & 4 & 0.2118 & 0.2466 & 0.9262 & 0.9113 & 0.8759 \\
 FMG-WACLU & 7 & 0.2112 & 0.2583 & 0.9291 & 0.9099 & 0.8710 \\
 patch AFNO & 9 & 0.2099 & 0.2839 & 0.9126 & 0.9031 & 0.8530 \\
 ConvLSTM & 7 & 0.2169 & 0.3282 & 0.9120 & 0.8945 & 0.8452 \\
@@ -451,7 +453,7 @@ ConvLSTM & 7 & 0.2169 & 0.3282 & 0.9120 & 0.8945 & 0.8452 \\
 \end{tabular}
 \end{table}
 
-Table~\ref{tab:twoseed} gives the second stage. With two seeds ResGRU-UNet again leads: the two-seed ensembles score 0.9175 against 0.9131 on validation and 0.8817 against 0.8779 on test, and with calibration 0.9198 against 0.9143 on validation (in sample) and 0.8898 against 0.8833 on test.
+Table~\ref{tab:twoseed} gives the second stage. With two seeds ResGRU-UNet again leads: the two-seed ensembles score 0.9186 against 0.9134 on validation and 0.8827 against 0.8782 on test, and with calibration 0.9207 against 0.9146 on validation (in sample) and 0.8902 against 0.8832 on test.
 
 \begin{table}[!htb]
 \centering
@@ -464,32 +466,32 @@ Table~\ref{tab:twoseed} gives the second stage. With two seeds ResGRU-UNet again
 \cmidrule(lr){2-3}\cmidrule(l){4-5}
  & ens. & + cal. & ens. & + cal. \\
 \midrule
-AFNO V4 & 0.91311 & 0.91430 & 0.8779 & 0.8833 \\
-ResGRU-UNet & 0.91747 & 0.91982 & 0.8817 & 0.8898 \\
-Gap & +0.00436 & +0.00552 & +0.0038 & +0.0065 \\
+AFNO V4 & 0.91340 & 0.91459 & 0.8782 & 0.8832 \\
+ResGRU-UNet & 0.91861 & 0.92070 & 0.8827 & 0.8902 \\
+Gap & +0.00521 & +0.00611 & +0.0045 & +0.0070 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Five seeds give Table~\ref{tab:fiveseed} and Fig.~\ref{fig:seeds}; Table~\ref{tab:seeds} in Appendix~\ref{app:supp} lists every seed. The validation gap between the five-seed ensembles is $+0.00479$, with a 95\% block-bootstrap interval of $[+0.00383, +0.00578]$; every one of the 2{,}000 resamples favors ResGRU-UNet. The gap between the single-seed means is $+0.00484$ $[+0.00386, +0.00584]$. Every ResGRU-UNet seed beats every AFNO V4 seed on validation, on the private test and on the public test (25 of 25 pairs each); its worst seed (0.8788 test) beats AFNO V4's best (0.8767), and on the public part its worst (0.8924) beats AFNO V4's best (0.8882). The exact rank test of Section~\ref{sec:stats} gives $p\approx0.004$ on each of the three.
+Five seeds give Table~\ref{tab:fiveseed} and Fig.~\ref{fig:seeds}; Table~\ref{tab:seeds} in Appendix~\ref{app:supp} lists every seed. The validation gap between the five-seed ensembles is $+0.00504$, with a 95\% block-bootstrap interval of $[+0.00430, +0.00580]$; every one of the 2{,}000 resamples favors ResGRU-UNet. The gap between the single-seed means is $+0.00501$ $[+0.00425, +0.00581]$. Every ResGRU-UNet seed beats every AFNO V4 seed on validation, on the private test and on the public test (25 of 25 pairs each); its worst seed (0.8795 test) beats AFNO V4's best (0.8768), and on the public part its worst (0.8936) beats AFNO V4's best (0.8893). The exact rank test of Section~\ref{sec:stats} gives $p\approx0.004$ on each of the three.
 
 \begin{table}[!htb]
 \centering
-\caption{Five seeds per finalist. Calibration is fitted on validation}
+\caption{Five seeds per finalist (leak-free runs). Calibration is fitted on validation}
 \label{tab:fiveseed}
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}lccc@{}}
 \toprule
  & AFNO V4 & ResGRU-UNet & Gap \\
 \midrule
-Single seeds, val: mean & 0.91146 & 0.91630 & +0.00484 \\
-\quad standard deviation & 0.00059 & 0.00104 & \\
-Five-seed ensemble, val & 0.91454 & 0.91933 & +0.00479 \\
-\ + calibration (one month out) & 0.91492 & 0.92097 & +0.00605 \\
-Single seeds, test: mean & 0.87540 & 0.87994 & +0.00454 \\
-\quad standard deviation & 0.00130 & 0.00085 & \\
-Five-seed ensemble, test & 0.8793 & 0.8838 & +0.0045 \\
-\ + calibration, test & 0.8848 & \textbf{0.8914} & +0.0066 \\
+Single seeds, val: mean & 0.91198 & 0.91699 & +0.00501 \\
+\quad standard deviation & 0.00062 & 0.00094 & \\
+Five-seed ensemble, val & 0.91492 & 0.91996 & +0.00504 \\
+\ + calibration (one month out) & 0.91513 & 0.92144 & +0.00631 \\
+Single seeds, test: mean & 0.87608 & 0.88024 & +0.00416 \\
+\quad standard deviation & 0.00059 & 0.00062 & \\
+Five-seed ensemble, test & 0.8800 & 0.8840 & +0.0040 \\
+\ + calibration, test & 0.8852 & \textbf{0.8915} & +0.0063 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -501,7 +503,7 @@ Five-seed ensemble, test & 0.8793 & 0.8838 & +0.0045 \\
 \label{fig:seeds}
 \end{figure}
 
-\textbf{Agreement of validation and test.} Fig.~\ref{fig:valtest} plots validation against test for the 25 network forecasts that have both: the five round-one networks, the other eight single seeds, the eight ensembles with and without calibration, and the four ablations. With the calibrated ensembles scored in sample, the Pearson correlation is 0.96 and the Spearman rank correlation 0.93 (0.96 and 0.91 with the calibration month left out); with persistence and ridge added, the Pearson correlation is 0.99 over 27 forecasts. Validation is optimistic in level (it chose each run's best epoch and fitted the calibration) but it orders networks and ensembles much as the test does, which is what the decision rules require. It separates seeds of one network less reliably: over the five seeds of each finalist the Spearman correlation is 0.70 for AFNO V4 and 0.41 for ResGRU-UNet, and H1 (Section~\ref{sec:ablation}) raised validation but not the test score. On the test inputs, the two five-seed ensembles make similar forecasts: their log forecasts correlate at 0.996 and differ by 0.079 on average, about 8\%.
+\textbf{Agreement of validation and test.} Fig.~\ref{fig:valtest} plots validation against test for the 25 network forecasts that have both: the five round-one networks, the other eight single seeds, the eight ensembles with and without calibration, and the four ablations. With the calibrated ensembles scored in sample, the Pearson correlation is 0.96 and the Spearman rank correlation 0.91 (0.95 and 0.90 with the calibration month left out); with persistence and ridge added, the Pearson correlation is 0.99 over 27 forecasts. Validation is optimistic in level (it chose each run's best epoch and fitted the calibration) but it orders networks and ensembles much as the test does, which is what the decision rules require. It separates seeds of one network less reliably: over the five seeds of each finalist the Spearman correlation is $-0.50$ for AFNO V4 and 0.60 for ResGRU-UNet, and H1 (Section~\ref{sec:ablation}) raised validation but not the test score. On the test inputs, the two five-seed ensembles make similar forecasts: their log forecasts correlate at 0.996 and differ by 0.081 on average, about 8\%.
 
 \begin{figure}[!htb]
 \centering
@@ -518,11 +520,11 @@ Five-seed ensemble, test & 0.8793 & 0.8838 & +0.0045 \\
 \end{figure*}
 
 \subsection{Regression Metrics and Lead Time}
-Table~\ref{tab:regression} gives MAE, RMSE, $R^2$ and skill on validation for every model. Every network beats all three baselines on every metric. The ResGRU-UNet ensemble has 31.8\% lower RMSE and 39.4\% lower MAE than persistence. Ridge improves on persistence on validation (score 0.8637) but barely on the test set (0.7951 against 0.7910). Appendix~\ref{app:regfull} adds every seed, every ensemble, the ablations and the same metrics in log space.
+Table~\ref{tab:regression} gives MAE, RMSE, $R^2$ and skill on validation for every model. Every network beats all three baselines on every metric. The ResGRU-UNet ensemble has 31.2\% lower RMSE and 39.2\% lower MAE than persistence. Ridge improves on persistence on validation (score 0.8637) but barely on the test set (0.7951 against 0.7910). Appendix~\ref{app:regfull} adds every seed, every ensemble, the ablations and the same metrics in log space.
 
 \begin{table}[!htb]
 \centering
-\caption{Validation regression metrics (MAE, RMSE in \ugm) over all $5.9\times10^7$ values, with the benchmark score $S$. Skill: lower RMSE than persistence. Calibration rows: factors fitted with one month left out. The hybrid row is out of fold}
+\caption{Validation regression metrics (MAE, RMSE in \ugm) over all $5.9\times10^7$ values, with the benchmark score $S$. Skill: lower RMSE than persistence. Calibration rows: factors fitted with one month left out. The hybrid row is out of fold. AFNO V4 and ResGRU-UNet: leak-free runs}
 \label{tab:regression}
 \setlength{\tabcolsep}{2.6pt}
 \begin{tabular}{@{}lrrrrr@{}}
@@ -537,22 +539,22 @@ Ridge regression & 8.51 & 21.48 & 0.847 & 18.8\% & 0.8637 \\
 patch AFNO & 6.85 & 19.02 & 0.880 & 28.1\% & 0.9031 \\
 ConvLSTM & 7.05 & 18.93 & 0.881 & 28.5\% & 0.8945 \\
 FMG-WACLU & 7.14 & 19.32 & 0.876 & 27.0\% & 0.9099 \\
-AFNO V4 & 7.31 & 20.17 & 0.865 & 23.8\% & 0.9110 \\
-ResGRU-UNet & 6.57 & 18.57 & 0.885 & 29.8\% & 0.9158 \\
+AFNO V4 & 7.32 & 20.37 & 0.862 & 23.0\% & 0.9113 \\
+ResGRU-UNet & 6.65 & 18.84 & 0.882 & 28.8\% & 0.9178 \\
 \midrule
 \multicolumn{6}{@{}l}{\textit{Five-seed ensembles}} \\
-AFNO V4 & 6.99 & 19.45 & 0.874 & 26.5\% & 0.9145 \\
-\ + calibration & 7.76 & 20.90 & 0.855 & 21.0\% & 0.9149 \\
-ResGRU-UNet & \textbf{6.32} & 18.04 & 0.892 & 31.8\% & 0.9193 \\
-\ + calibration & 7.12 & 19.71 & 0.871 & 25.5\% & \textbf{0.9210} \\
-\ + LightGBM (hybrid) & 6.42 & \textbf{17.75} & \textbf{0.895} & \textbf{32.9\%} & 0.9051 \\
+AFNO V4 & 7.05 & 19.61 & 0.872 & 25.9\% & 0.9149 \\
+\ + calibration & 7.81 & 21.02 & 0.853 & 20.6\% & 0.9151 \\
+ResGRU-UNet & \textbf{6.34} & 18.20 & 0.890 & 31.2\% & 0.9200 \\
+\ + calibration & 7.14 & 19.86 & 0.869 & 24.9\% & \textbf{0.9214} \\
+\ + LightGBM (hybrid) & 6.39 & \textbf{17.83} & \textbf{0.894} & \textbf{32.6\%} & 0.9060 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Fig.~\ref{fig:lead} and Table~\ref{tab:lead} in Appendix~\ref{app:supp} show the error growing with lead time: ResGRU-UNet's $R^2$ falls from 0.992 at hour 1 to 0.830 at hour 16, and persistence's from 0.985 to 0.674. Seasonal naive is flat over the horizon and overtakes persistence on all three metrics from hour 8. Fig.~\ref{fig:terms} in Appendix~\ref{app:extra} splits the score into its three terms. ResGRU-UNet is better on all three at every hour; the score gap grows from $+0.0018$ at hour 1 to about $+0.006$ at hours 10 to 15. Of the five-seed gap, 56\% comes from global SMAPE, 23\% from episode SMAPE and 22\% from episode correlation.
+Fig.~\ref{fig:lead} and Table~\ref{tab:lead} in Appendix~\ref{app:supp} show the error growing with lead time: ResGRU-UNet's $R^2$ falls from 0.992 at hour 1 to 0.824 at hour 16, and persistence's from 0.985 to 0.674. Seasonal naive is flat over the horizon and overtakes persistence on all three metrics from hour 8. Fig.~\ref{fig:terms} in Appendix~\ref{app:extra} splits the score into its three terms. ResGRU-UNet is better on all three at every hour; the score gap grows from $+0.0017$ at hour 1 to about $+0.006$ at hours 9 to 15. Of the five-seed gap, 58\% comes from global SMAPE, 21\% from episode SMAPE and 20\% from episode correlation.
 
-\textbf{Episode cells.} Table~\ref{tab:episode} splits the errors between the 1.8\% of values that are episodes and the rest. On episode cells every network is far better than every baseline: the ResGRU-UNet ensemble has an episode MAE of 15.68 against 27.63 for persistence. Ridge, which beats persistence overall, is worse than persistence on episode cells (MAE 30.93, $R^2$ 0.589 against 0.640): a linear model shared by all cells pulls the forecast toward typical values. Calibration shows the trade-off of Section~\ref{sec:theory} directly. It lowers the episode MAE of the ResGRU-UNet ensemble by 6.6\% (15.68 to 14.65) and raises the MAE on the other cells by 13.6\% (6.15 to 6.98); for AFNO V4 the changes are $-2.9$\% and $+11.7$\%.
+\textbf{Episode cells.} Table~\ref{tab:episode} splits the errors between the 1.8\% of values that are episodes and the rest. On episode cells every network is far better than every baseline: the ResGRU-UNet ensemble has an episode MAE of 15.53 against 27.63 for persistence. Ridge, which beats persistence overall, is worse than persistence on episode cells (MAE 30.93, $R^2$ 0.589 against 0.640): a linear model shared by all cells pulls the forecast toward typical values. Calibration shows the trade-off of Section~\ref{sec:theory} directly. It lowers the episode MAE of the ResGRU-UNet ensemble by 6.1\% (15.53 to 14.59) and raises the MAE on the other cells by 13.4\% (6.17 to 7.00); for AFNO V4 the changes are $-2.3$\% and $+11.4$\%.
 
 \begin{table}[!htb]
 \centering
@@ -568,10 +570,10 @@ Model & MAE & RMSE & $R^2$ & MAE & RMSE & $R^2$ \\
 Persistence & 27.63 & 60.22 & 0.640 & 10.12 & 25.41 & 0.771 \\
 Seasonal naive & 46.15 & 84.61 & 0.289 & 10.89 & 24.47 & 0.787 \\
 Ridge & 30.93 & 64.35 & 0.589 & 8.09 & 19.83 & 0.860 \\
-AFNO V4, 5 seeds & 16.32 & 42.70 & 0.819 & 6.81 & 18.75 & 0.875 \\
-\ + calibration & 15.84 & 41.75 & 0.827 & 7.61 & 20.31 & 0.854 \\
-ResGRU-UNet, 5 seeds & 15.68 & 40.23 & 0.839 & 6.15 & 17.37 & 0.893 \\
-\ + calibration & 14.65 & 38.66 & 0.852 & 6.98 & 19.18 & 0.869 \\
+AFNO V4, 5 seeds & 16.32 & 42.81 & 0.818 & 6.88 & 18.91 & 0.873 \\
+\ + calibration & 15.95 & 41.98 & 0.825 & 7.66 & 20.43 & 0.852 \\
+ResGRU-UNet, 5 seeds & 15.53 & 40.53 & 0.837 & 6.17 & 17.52 & 0.891 \\
+\ + calibration & 14.59 & 39.12 & 0.848 & 7.00 & 19.32 & 0.867 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -587,7 +589,7 @@ ResGRU-UNet is first on all six measures in Fig.~\ref{fig:rank}, but the other f
 \label{fig:rank}
 \end{figure}
 
-Calibration raises the score but worsens MAE, RMSE and $R^2$ for both finalists (Fig.~\ref{fig:calib}): the ResGRU-UNet ensemble moves from MAE 6.32 to 7.12 while its score rises from 0.9193 to 0.9210. The factors push forecasts up, which the episode terms reward and absolute and squared errors penalize. The uncalibrated mean is the better model for MAE, RMSE and $R^2$; the calibrated one is better for the benchmark score. The hybrid of Section~\ref{sec:hybrid} shows the same trade-off in reverse.
+Calibration raises the score but worsens MAE, RMSE and $R^2$ for both finalists (Fig.~\ref{fig:calib}): the ResGRU-UNet ensemble moves from MAE 6.34 to 7.14 while its score rises from 0.9200 to 0.9214. The factors push forecasts up, which the episode terms reward and absolute and squared errors penalize. The uncalibrated mean is the better model for MAE, RMSE and $R^2$; the calibrated one is better for the benchmark score. The hybrid of Section~\ref{sec:hybrid} shows the same trade-off in reverse.
 
 \begin{figure}[!htb]
 \centering
@@ -596,7 +598,7 @@ Calibration raises the score but worsens MAE, RMSE and $R^2$ for both finalists 
 \label{fig:calib}
 \end{figure}
 
-Fig.~\ref{fig:calibscales} in Appendix~\ref{app:supp} shows the fitted factors. They rise with lead time for both finalists and for every choice of fitting months, and they are larger for ResGRU-UNet (1.01 at hour 1 to 1.10 from hour 14) than for AFNO V4 (1.00 to 1.08); 1.10 is the top of the grid. Leaving the scored month out costs little: 0.9210 against 0.9215 in sample for ResGRU-UNet and 0.9149 against 0.9158 for AFNO V4. The factors fitted without October are the largest, that is, October itself favors the smallest shift.
+Fig.~\ref{fig:calibscales} in Appendix~\ref{app:supp} shows the fitted factors. They rise with lead time for both finalists and for every choice of fitting months, and they are larger for ResGRU-UNet (1.01 at hour 1 to 1.10 at hour 16) than for AFNO V4 (1.00 to 1.08); 1.10 is the top of the grid. Leaving the scored month out costs little: 0.9214 against 0.9220 in sample for ResGRU-UNet and 0.9151 against 0.9161 for AFNO V4. The factors fitted without October are the largest, that is, October itself favors the smallest shift.
 
 \section{Analysis}
 \label{sec:analysis}
@@ -615,24 +617,24 @@ Fig.~\ref{fig:calibscales} in Appendix~\ref{app:supp} shows the fitted factors. 
 \end{figure*}
 
 \subsection{Where ResGRU-UNet Wins}
-It is ahead in all four validation months (Table~\ref{tab:months} in Appendix~\ref{app:supp}), lower in SMAPE in five of six concentration bins and equal in the highest (Table~\ref{tab:bins} in Appendix~\ref{app:supp}), and lower in every decile of cells ranked by their mean concentration (Table~\ref{tab:deciles} in Appendix~\ref{app:extra}). Both models under-predict episode cells (mean log bias $-0.160$ for AFNO V4 and $-0.157$ for ResGRU-UNet) and over-predict the other cells ($+0.084$ and $+0.062$), most of all in the cleanest bin (Fig.~\ref{fig:where}, middle). ResGRU-UNet's smaller over-prediction outside episodes is consistent with its larger gain in the global term.
+It is ahead in all four validation months (Table~\ref{tab:months} in Appendix~\ref{app:supp}), lower in SMAPE in all six concentration bins (by 0.001 in the highest) (Table~\ref{tab:bins} in Appendix~\ref{app:supp}), and lower in every decile of cells ranked by their mean concentration (Table~\ref{tab:deciles} in Appendix~\ref{app:extra}). Both models under-predict episode cells (mean log bias $-0.156$ for AFNO V4 and $-0.155$ for ResGRU-UNet) and over-predict the other cells ($+0.086$ and $+0.063$), most of all in the cleanest bin (Fig.~\ref{fig:where}, middle). ResGRU-UNet's smaller over-prediction outside episodes is consistent with its larger gain in the global term.
 
-Fig.~\ref{fig:maps} maps the time-averaged errors. \PM{} and the errors of persistence concentrate over the Indo-Gangetic Plain and the eastern coal belt; ResGRU-UNet removes much of that error. It has lower MAE than AFNO V4 in 90.5\% of cells and lower SMAPE in 94.7\% (Fig.~\ref{fig:smape} in Appendix~\ref{app:extra}), with the largest gains over the Indo-Gangetic Plain and central India. The median per-cell $R^2$ over time is 0.872 for ResGRU-UNet, 0.846 for AFNO V4 and 0.694 for persistence; it is lowest north of 32$^\circ$N (median 0.764), where the air is cleanest (13.8 against 42.3~\ugm{} south of it). Fig.~\ref{fig:case} in the same appendix shows the window with the most episode cells.
+Fig.~\ref{fig:maps} maps the time-averaged errors. \PM{} and the errors of persistence concentrate over the Indo-Gangetic Plain and the eastern coal belt; ResGRU-UNet removes much of that error. It has lower MAE than AFNO V4 in 91.4\% of cells and lower SMAPE in 96.0\% (Fig.~\ref{fig:smape} in Appendix~\ref{app:extra}), with the largest gains over the Indo-Gangetic Plain and central India. The median per-cell $R^2$ over time is 0.872 for ResGRU-UNet, 0.844 for AFNO V4 and 0.694 for persistence; it is lowest north of 32$^\circ$N (median 0.776), where the air is cleanest (13.8 against 42.3~\ugm{} south of it). Fig.~\ref{fig:case} in the same appendix shows the window with the most episode cells.
 
 \subsection{Why It Wins: Ablations and Training Curves}
 \label{sec:ablation}
-We tested four hypotheses, each with one change to one finalist and one seed (Table~\ref{tab:ablations}), with predictions written down first. A change counts only if it moves validation by more than $\max(2\,\mathrm{sd}, 0.002)$ from the mean of its family's five single seeds, which is 0.002 for AFNO V4 and 0.00208 for ResGRU-UNet:
+We tested four hypotheses, each with one change to one finalist and one seed (Table~\ref{tab:ablations}), with predictions written down first. The ablations were run before the leak audit, so they are compared with the original runs of the finalists (single-seed means 0.91146 for AFNO V4 and 0.91630 for ResGRU-UNet). A change counts only if it moves validation by more than $\max(2\,\mathrm{sd}, 0.002)$ from the mean of its family's five original single seeds, which is 0.002 for AFNO V4 and 0.00208 for ResGRU-UNet:
 \begin{itemize}
 \item H1: AFNO V4's skips keep only the last hour and the mean;
 \item H2: the FFT wraps opposite edges of a non-periodic map;
 \item H3: the soft threshold removes small details;
 \item H4: ResGRU-UNet wins because of its recurrence over lead time.
 \end{itemize}
-None passes the threshold at one seed. H1 (skips that fuse all 10 hours, initialized to reproduce V4's fusion) moves AFNO V4 about a quarter of the way toward ResGRU-UNet. Replacing ResGRU-UNet's ConvGRU with per-lead convolution blocks of the same size costs about a third of the gap, yet it still beats every AFNO V4 seed: the recurrence is therefore not required for the win, although its contribution remains unresolved. Padding also strengthens the soft threshold, because the orthonormal FFT spreads the same energy over four times as many coefficients; H3 suggests this matters little.
+None passes the threshold at one seed. H1 (skips that fuse all 10 hours, initialized to reproduce V4's fusion) moves AFNO V4 about a quarter of the way toward ResGRU-UNet. Replacing ResGRU-UNet's ConvGRU with per-lead convolution blocks of the same size costs about a third of the gap, yet it still beats every AFNO V4 seed, original or leak-free: the recurrence is therefore not required for the win, although its contribution remains unresolved. Padding also strengthens the soft threshold, because the orthonormal FFT spreads the same energy over four times as many coefficients; H3 suggests this matters little.
 
 \begin{table}[!htb]
 \centering
-\caption{Single-change ablations (seed 42). $d$: validation change from the mean of the family's five single seeds; $d/\Delta$: share of the gap $\Delta=0.00484$ between the two families. Threshold 0.002 (AFNO V4) and 0.00208 (ResGRU-UNet)}
+\caption{Single-change ablations (seed 42, original setting). $d$: validation change from the mean of the family's five original single seeds; $d/\Delta$: share of the gap $\Delta=0.00484$ between the two families. Threshold 0.002 (AFNO V4) and 0.00208 (ResGRU-UNet)}
 \label{tab:ablations}
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}lp{0.4\columnwidth}rrr@{}}
@@ -647,12 +649,12 @@ H4 & ResGRU-UNet, ConvGRU replaced & $-0.00174$ & $-0.36$ & 0.8798 \\
 \end{tabular}
 \end{table}
 
-\textbf{A generalization gap.} The training curves (Fig.~\ref{fig:curves}; Table~\ref{tab:curves} in Appendix~\ref{app:supp}) show a pattern none of the AFNO changes altered. Every AFNO V4 run reaches a lower training loss than ResGRU-UNet (0.053 to 0.054 against 0.064 to 0.068) but a higher validation loss: at a training loss of 0.09, its validation loss is 6.8\% higher on average. Its score peaks at epoch 4 or 5 and then falls by 0.009 to 0.010; ResGRU-UNet peaks at epoch 6 or 7 and falls by 0.003 to 0.005. Without its recurrence, ResGRU-UNet moves about 41\% of the way toward AFNO V4's validation loss. These observations are exploratory, but they suggest AFNO V4 fits the training hours more and transfers less well to the later, held-out hours of the same months. Its global, wrap-around spectral mixing, per-hour encoder and translator remain candidates for the cause.
+\textbf{A generalization gap.} The training curves (Fig.~\ref{fig:curves}; Table~\ref{tab:curves} in Appendix~\ref{app:supp}) show a pattern none of the AFNO changes altered. Every AFNO V4 run reaches a lower training loss than ResGRU-UNet (0.053 to 0.054 against 0.063 to 0.069) but a higher validation loss: at a training loss of 0.09, its validation loss is 7.3\% higher on average. Its score peaks at epoch 4 and then falls by 0.008 to 0.011; ResGRU-UNet peaks at epoch 6 to 8 and falls by 0.003 to 0.004. In the original runs, removing the recurrence moved ResGRU-UNet about 41\% of the way toward AFNO V4's validation loss. These observations are exploratory, but they suggest AFNO V4 fits the training hours more and transfers less well to the later, held-out hours of the same months. Its global, wrap-around spectral mixing, per-hour encoder and translator remain candidates for the cause.
 
 \begin{figure}[!htb]
 \centering
 \includegraphics[width=\columnwidth]{fig_training_curves.pdf}
-\caption{Training curves of the 12 ResGRU-UNet and AFNO V4 runs with per-epoch logs (AFNO V4 seeds 1 to 3, ResGRU-UNet seeds 42, 1337 and 1 to 3, and the four ablation variants): (a) validation score per epoch; (b) validation loss against training loss, with a dotted line at a training loss of 0.09.}
+\caption{Training curves of the 14 ResGRU-UNet and AFNO V4 runs with per-epoch logs (the ten leak-free runs and the four ablation variants): (a) validation score per epoch; (b) validation loss against training loss, with a dotted line at a training loss of 0.09.}
 \label{fig:curves}
 \end{figure}
 
@@ -667,12 +669,12 @@ H4 & ResGRU-UNet, ConvGRU replaced & $-0.00174$ & $-0.36$ & 0.8798 \\
 \cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}\cmidrule(l){11-12}
 Held-out month & Windows & Ens. & Hyb. & Ens. & Hyb. & Ens. & Hyb. & Ens. & Hyb. & Ens. & Hyb. \\
 \midrule
-April & 162/52 & 0.9162 & 0.8999 & 0.253 & 0.329 & 4.03 & 3.85 & 12.53 & 11.76 & 0.661 & 0.701 \\
-July & 160/54 & 0.9091 & 0.8940 & 0.283 & 0.357 & 3.06 & 3.07 & 10.43 & 10.91 & 0.824 & 0.808 \\
-October & 160/54 & 0.9271 & 0.9203 & 0.184 & 0.225 & 6.84 & 6.16 & 16.38 & 13.85 & 0.849 & 0.892 \\
-December & 160/54 & 0.9249 & 0.9061 & 0.221 & 0.310 & 11.28 & 12.52 & 27.60 & 28.38 & 0.897 & 0.891 \\
+April & 162/52 & 0.9160 & 0.9000 & 0.252 & 0.328 & 4.04 & 3.77 & 12.62 & 11.68 & 0.656 & 0.705 \\
+July & 160/54 & 0.9099 & 0.8950 & 0.280 & 0.355 & 3.04 & 3.05 & 10.49 & 10.81 & 0.822 & 0.811 \\
+October & 160/54 & 0.9279 & 0.9214 & 0.182 & 0.222 & 6.90 & 6.13 & 16.45 & 13.82 & 0.848 & 0.892 \\
+December & 160/54 & 0.9259 & 0.9073 & 0.218 & 0.306 & 11.30 & 12.52 & 27.90 & 28.65 & 0.895 & 0.889 \\
 \midrule
-Pooled & 214 & 0.9193 & 0.9051 & 0.235 & 0.305 & 6.32 & 6.42 & 18.04 & 17.75 & 0.892 & 0.895 \\
+Pooled & 214 & 0.9200 & 0.9060 & 0.233 & 0.303 & 6.34 & 6.39 & 18.20 & 17.83 & 0.890 & 0.894 \\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -681,27 +683,27 @@ Pooled & 214 & 0.9193 & 0.9051 & 0.235 & 0.305 & 6.32 & 6.42 & 18.04 & 17.75 & 0
 \label{sec:hybrid}
 We tested whether a classical model can correct the network. A LightGBM model \cite{ke2017lightgbm} predicts the error of the uncalibrated ResGRU-UNet five-seed ensemble in $\log(1+y)$, and the forecast is shifted by it. It uses 33 features per cell and lead hour: the 20 input channels at the last hour, $\log(1+y)$ at the nine earlier hours, the ensemble forecast, its change from the last hour, the spread of the five seeds, and the lead hour. One model serves all lead hours and is fitted on every fourth cell in each direction, about 2.8 million rows per fold. Its settings are fixed: Huber loss ($\alpha=0.5$), 300 trees, learning rate 0.05, 31 leaves, at least 500 rows per leaf, row and feature subsampling 0.8, and L2 penalty 10. The rule was written before the run: fit on the validation windows of three months and predict the fourth, for all four months, and call the hybrid better only if its pooled score is higher and it wins in at least three months; only then would it be fitted on all four months and scored on the test set.
 
-The hybrid does not improve the score. It scores lower in all four held-out months and 0.9051 against 0.9193 pooled (Table~\ref{tab:hybrid}; Fig.~\ref{fig:hybrid} in Appendix~\ref{app:supp}). RMSE and $R^2$ improve slightly pooled (17.75 against 18.04; 0.895 against 0.892) and MAE is slightly worse (6.42 against 6.32), but episode SMAPE rises from 0.235 to 0.305. The regression gains are not uniform: RMSE falls in April and October and rises in July and December. This is the calibration trade-off in reverse, and it fits the theory of Section~\ref{sec:theory}: a symmetric loss in log space pulls forecasts toward the typical value, which removes the upward shift that the episode terms reward. The mean correction is 0.072 in log, about 7\%. The model relied most on the forecast's change from the last hour and on the seed spread (15\% and 13\% of its split gain), then on location, the ensemble forecast itself and the cell's climatology. The rule allowed a test submission only after a win. After the verdict, the hybrid was fitted on all four months and scored on the test set once, for the record: 0.8608, against 0.8838 for the uncalibrated ensemble it corrects (public part: 0.8775 against 0.8975). The test result agrees with the validation verdict.
+The hybrid does not improve the score. It scores lower in all four held-out months and 0.9060 against 0.9200 pooled (Table~\ref{tab:hybrid}; Fig.~\ref{fig:hybrid} in Appendix~\ref{app:supp}). RMSE and $R^2$ improve slightly pooled (17.83 against 18.20; 0.894 against 0.890) and MAE is slightly worse (6.39 against 6.34), but episode SMAPE rises from 0.233 to 0.303. The regression gains are not uniform: RMSE falls in April and October and rises in July and December. This is the calibration trade-off in reverse, and it fits the theory of Section~\ref{sec:theory}: a symmetric loss in log space pulls forecasts toward the typical value, which removes the upward shift that the episode terms reward. The mean correction is 0.074 in log, about 7\%. The model relied most on the forecast's change from the last hour and on the seed spread (14\% and 13\% of its split gain), then on location, the ensemble forecast itself and the cell's climatology. The rule allowed a test submission only after a win. After the verdict, the hybrid was fitted on all four months and scored on the test set once, for the record: 0.8613, against 0.8840 for the uncalibrated ensemble it corrects (public part: 0.8773 against 0.8972). The test result agrees with the validation verdict.
 
 \subsection{What the Linear Model Learned}
 \label{sec:ridge}
-The ridge baseline is the classical reference, and its weights show what a linear forecaster takes from the same inputs. The penalty hardly matters up to $10^2$ (Table~\ref{tab:ridgegrid} in Appendix~\ref{app:supp}); the chosen $\lambda=10^{-2}$ scores 0.8637 and zero weights give persistence's 0.8515 exactly, as they must. The inputs are standardized per cell, so the weights are comparable (Fig.~\ref{fig:ridge} in Appendix~\ref{app:supp}). The weight on the last hour's \PM{} goes from $+0.09$ at hour 1 to $-1.72$ at hour 13, so the forecast relaxes from the last value as the lead grows. The next largest weights belong to the diurnal anomaly (up to $+0.82$) and to \PM{} one hour earlier ($-0.19$ to $+0.57$). \PM{} nine hours earlier reaches $+0.39$, \PM{} eight hours earlier $-0.20$ and the tendency $+0.13$; the other 23 weights stay within $\pm0.11$. The inputs are correlated, so single weights should not be read as causal effects. The linear model gains on persistence overall but loses on episode cells (Table~\ref{tab:episode}), and on the test set it barely improves on persistence; the gap from ridge (0.8637) to the networks (0.8945 to 0.9158) measures what nonlinear spatial modeling adds within the same pipeline.
+The ridge baseline is the classical reference, and its weights show what a linear forecaster takes from the same inputs. The penalty hardly matters up to $10^2$ (Table~\ref{tab:ridgegrid} in Appendix~\ref{app:supp}); the chosen $\lambda=10^{-2}$ scores 0.8637 and zero weights give persistence's 0.8515 exactly, as they must. The inputs are standardized per cell, so the weights are comparable (Fig.~\ref{fig:ridge} in Appendix~\ref{app:supp}). The weight on the last hour's \PM{} goes from $+0.09$ at hour 1 to $-1.72$ at hour 13, so the forecast relaxes from the last value as the lead grows. The next largest weights belong to the diurnal anomaly (up to $+0.82$) and to \PM{} one hour earlier ($-0.19$ to $+0.57$). \PM{} nine hours earlier reaches $+0.39$, \PM{} eight hours earlier $-0.20$ and the tendency $+0.13$; the other 23 weights stay within $\pm0.11$. The inputs are correlated, so single weights should not be read as causal effects. The linear model gains on persistence overall but loses on episode cells (Table~\ref{tab:episode}), and on the test set it barely improves on persistence; the gap from ridge (0.8637) to the networks (0.8945 to 0.9178) measures what nonlinear spatial modeling adds within the same pipeline.
 
 \subsection{Cost}
 \label{sec:cost}
-ResGRU-UNet is also cheaper (Table~\ref{tab:cost}): 25.8 against 48.6~ms per window at inference, 0.23 against 1.36~GB of peak inference memory at batch 4, and about 190 against 338~s per training epoch on a T4. Parameter count does not predict cost or accuracy here. ConvLSTM has the most parameters, almost all in two spectral blocks, yet it is the fastest to train after patch AFNO and the weakest on the score; FMG-WACLU has the fewest and is the slowest, probably because it runs three ConvLSTMs at full resolution.
+ResGRU-UNet is also cheaper (Table~\ref{tab:cost}): 25.7 against 47.2~ms per window at inference, 0.23 against 1.36~GB of peak inference memory at batch 4, and about 200 against 360~s per training epoch on a T4. Parameter count does not predict cost or accuracy here. ConvLSTM has the most parameters, almost all in two spectral blocks, yet it is the fastest to train after patch AFNO and the weakest on the score; FMG-WACLU has the fewest and is the slowest, probably because it runs three ConvLSTMs at full resolution.
 
 \begin{table}[!htb]
 \centering
-\caption{Cost on one NVIDIA T4. Training: seconds per epoch and minutes per run (mean over the round-one and seed runs). Inference was timed for the finalists only}
+\caption{Cost on one NVIDIA T4. Training: seconds per epoch and minutes per run (finalists: mean over the ten leak-free runs). Inference was timed for the finalists only}
 \label{tab:cost}
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}lrrrrr@{}}
 \toprule
 Network & Params & s/epoch & min/run & ms/window & GB \\
 \midrule
-ResGRU-UNet & 7.12M & 190 & 51 & 25.8 & 0.23 \\
-AFNO V4 & 6.98M & 338 & 90 & 48.6 & 1.36 \\
+ResGRU-UNet & 7.12M & 199 & 53 & 25.7 & 0.23 \\
+AFNO V4 & 6.98M & 359 & 96 & 47.2 & 1.36 \\
 FMG-WACLU & 3.45M & 530 & 141 & & \\
 patch AFNO & 5.71M & 56 & 15 & & \\
 ConvLSTM & 19.0M & 69 & 19 & & \\
@@ -712,7 +714,7 @@ ConvLSTM & 19.0M & 69 & 19 & & \\
 \section{Discussion}
 \label{sec:discussion}
 \subsection{Why the Pipeline Dominates}
-The pipeline determines the starting point of every network. With the persistence residual and a zero-initialized head, an untrained network already scores 0.8515 on validation, and the best single network adds 0.064 to that. The pipeline changes act on every network at once: a validation split that measures what the test measures, inputs that carry the transport and mixing physics, a loss that matches the score, and post-processing that the score rewards. The network then determines how much of the remaining error is learned. With 2{,}257 training windows from four months, the data limit how much any architecture can show; Table~\ref{tab:v4steps} shows that even the smallest pipeline step, a two-seed ensemble, moved the test score two thirds as much as the choice between the two best networks at one seed. The practical consequence is that networks should be compared only after the pipeline has been fixed.
+The pipeline determines the starting point of every network. With the persistence residual and a zero-initialized head, an untrained network already scores 0.8515 on validation, and the best single network adds 0.066 to that. The pipeline changes act on every network at once: a validation split that measures what the test measures, inputs that carry the transport and mixing physics, a loss that matches the score, and post-processing that the score rewards. The network then determines how much of the remaining error is learned. With 2{,}257 training windows from four months, the data limit how much any architecture can show; Table~\ref{tab:v4steps} shows that even the smallest pipeline step, a two-seed ensemble, moved the test score about half as much as the choice between the two best networks at one seed. The practical consequence is that networks should be compared only after the pipeline has been fixed.
 
 \subsection{Local Mixing: A Hypothesis}
 In 16 hours, \PM{} moves about 10 to 12 cells at the mean and RMS winds (Appendix~\ref{app:cost}). A convolutional encoder with a recurrent core covers that radius; ResGRU-UNet's encoder alone reaches about 14 cells. AFNO mixes the whole map in every block and treats opposite edges as neighbors, which a non-periodic map of India does not need. One hypothesis is therefore that a local inductive bias suits a local transport problem. The evidence for it is weak and partly against it. The training curves show AFNO V4 fitting the training hours more closely and doing worse on the later, held-out hours of the same months, and none of the three AFNO V4 changes we tested closed the gap. But removing the wrap-around (H2) did not help, FMG-WACLU, a local ConvLSTM U-Net, did not beat AFNO V4, and ResGRU-UNet's recurrent core, which adds about 8 cells of reach per lead hour, covers most of the map by the last lead hours. The ablations used one seed, and the candidate causes (global mixing, the per-hour encoder, the translator) were not all tested.
@@ -727,7 +729,7 @@ The benchmark score and the regression metrics disagree about the weaker network
 For controlled comparisons of spatio-temporal forecasters we suggest:
 \begin{itemize}
 \item fix the whole pipeline (inputs, split, loss, recipe, post-processing) and change only the network;
-\item validate on a temporal hold-out with a gap that keeps validation windows from sharing hours with training windows, and check that validation orders forecasts as an untouched test does;
+\item validate on a temporal hold-out with a gap that keeps validation windows from sharing hours with training windows, compute every input statistic, mask and static map from training hours only, and check that validation orders forecasts as an untouched test does;
 \item write the decision rule before each stage, run several seeds, and compare seeds pairwise and with a block bootstrap;
 \item report several metrics, including the raw-scale ones, and say which forecast is best for which;
 \item start every network at persistence with a residual output, so training only learns the departure from it.
@@ -741,11 +743,11 @@ For controlled comparisons of spatio-temporal forecasters we suggest:
 
 \textbf{Construct validity.} The score's weights are not disclosed; we assume equal weights on validation. The score is a composite of relative error and correlation focused on episodes, so it does not measure raw-scale accuracy, which is why we also report MAE, RMSE and $R^2$.
 
-\textbf{Statistical conclusion validity.} There is one validation period and one test set. Validation picked each run's best epoch and fitted the calibration, so validation scores are optimistic; the test set is the only untouched measure, and it reports only the benchmark score. Adjacent bootstrap blocks overlap in time, and the ablations use one seed each. The hybrid was tested in one fixed configuration, on the validation windows that also chose each network's best epoch; its test score was taken after the verdict and did not inform it.
+\textbf{Statistical conclusion validity.} There is one validation period and one test set. Validation picked each run's best epoch and fitted the calibration, so validation scores are optimistic; the test set is the only untouched measure, and it reports only the benchmark score. Adjacent bootstrap blocks overlap in time, and the ablations use one seed each. The three non-finalist networks and the ablations were not retrained after the leak audit (Section~\ref{sec:setup}); their validation scores may be optimistic by up to 0.0007. The hybrid was tested in one fixed configuration, on the validation windows that also chose each network's best epoch; its test score was taken after the verdict and did not inform it.
 
 \section{Conclusion}
 \label{sec:conclusion}
-For 16-hour \PM{} forecasting over India, the pipeline moved the score more than the choice between networks of similar quality. Physics channels for mixing and transport, a log-space persistence residual, validation that reproduces the test and a loss matched to the score raised the test score of each network by 0.025 to 0.031 at one seed (including two bug fixes), about 4 to 9 times the gap between the two best networks. Inside one fixed pipeline, a plain convolutional-recurrent U-Net beat the Fourier neural operator (AFNO V4) on every seed pair and both parts of the test set, and on validation at every lead hour, in every month and on every regression metric; it is also cheaper to run. No single component we tested explains the gap. A gradient-boosted correction of the ensemble lowered squared error but not the benchmark score.
+For 16-hour \PM{} forecasting over India, the pipeline moved the score more than the choice between networks of similar quality. Physics channels for mixing and transport, a log-space persistence residual, validation that reproduces the test and a loss matched to the score raised the test score of each network by 0.025 to 0.031 at one seed (including two bug fixes), about 4 to 7 times the gap between the two best networks. Inside one fixed pipeline, a plain convolutional-recurrent U-Net beat the Fourier neural operator (AFNO V4) on every seed pair and both parts of the test set, and on validation at every lead hour, in every month and on every regression metric; it is also cheaper to run. No single component we tested explains the gap. A gradient-boosted correction of the ensemble lowered squared error but not the benchmark score.
 
 Four extensions remain open: separating the pipeline gain into its parts for each network; testing the same comparison on monitored \PM{} and at longer horizons; repeating the ablations with several seeds; and training a hybrid correction on the score's own terms, as the networks are.
 
@@ -755,7 +757,7 @@ The code is at \url{https://github.com/Vetri-78640/pm2.5-backbone-study-pipeline
 \item the shared pipeline and every network (\texttt{src/});
 \item the notebook builders and Kaggle tools (\texttt{scripts/}) and the dry runs, port check and config test (\texttt{tests/});
 \item six notebooks with outputs (\texttt{notebooks/}), and the Kaggle notebooks exactly as they ran, with their run logs (\texttt{notebooks/kaggle/});
-\item the study settings (\texttt{configs/}) and the run records (\texttt{results/});
+\item the study settings (\texttt{configs/}) and the run records (\texttt{results/}), including the leak audit and the leak-free retraining;
 \item the AFNO V4 script and the original notebooks of the ported networks (\texttt{reference/}), and this paper with its figures (\texttt{paper/}).
 \end{itemize}
 The tables and figures of Sections~\ref{sec:results} and~\ref{sec:analysis} and Appendices~\ref{app:arch} and~\ref{app:supp} are built from the files in \texttt{results/}. The data exploration (Section~\ref{sec:eda} and Appendix~\ref{app:eda}) comes from notebooks 01 and 02, and the episode statistics of Section~\ref{sec:theory} from an earlier analysis of the training data that is not part of the repository. The data are not included; see \texttt{data/README.md}. The five ResGRU-UNet networks, with their calibration factors and normalization statistics, are at \url{https://www.kaggle.com/models/imvetri0/resgru-unet-pm25}.
@@ -852,7 +854,7 @@ The pipeline of Sections~\ref{sec:method} and~\ref{sec:setup} was not designed a
 5 & temporal hold-out; AFNO with a SimVP translator, blended with ResGRU-UNet & the random split leaked & 0.8561 \\
 6 & V3: official STL episodes, exact score for selection, 12-h gap, hour estimation & validation must measure what the test measures & 0.8609 \\
 7 & V4: physics channels, multiscale block, lead-hour weights, 2 seeds, calibration & V3's diagnosis: long-lead errors and a global-episode trade-off & 0.8833 \\
-8 & ResGRU-UNet in the V4 pipeline, 5 seeds, calibration & compare networks with the pipeline fixed & \textbf{0.8914} \\
+8 & ResGRU-UNet in the V4 pipeline, 5 seeds, calibration & compare networks with the pipeline fixed & \textbf{0.8915} \\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -860,7 +862,7 @@ The pipeline of Sections~\ref{sec:method} and~\ref{sec:setup} was not designed a
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{fig_pipeline_evolution.pdf}
-\caption{Held-out test score at each development iteration. The dashed line is persistence (0.7910). Iteration 5 rebuilt the pipeline on a leak-free split and scored below iteration 4; the rebuilt pipeline overtakes it from iteration 7.}
+\caption{Held-out test score at each development iteration. The dashed line is persistence (0.7910). Iteration 5 rebuilt the pipeline on a temporal split and scored below iteration 4; the rebuilt pipeline overtakes it from iteration 7.}
 \label{fig:evolution}
 \end{figure*}
 
@@ -868,7 +870,7 @@ The pipeline of Sections~\ref{sec:method} and~\ref{sec:setup} was not designed a
 
 \textbf{2 to 4: shifting forecasts up.} The base ResGRU-UNet under-predicted peaks. We attributed this to losses that pull forecasts toward the center and fine-tuned it in steps: a loss 20 times larger on under-predicted episode cells, then a pinball loss at the 0.75 quantile \cite{koenker1978}, then blends with models trained at the 0.85 and 0.90 quantiles. The test score rose at every step, from 0.8506 to 0.8648. This explanation was wrong, since SMAPE is symmetric in the log ratio (Section~\ref{sec:theory}), but the change helped for a different reason: episode cells are picked where the truth turned out high, so upward-shifted forecasts score better on the episode terms. Scaling forecasts by hand did not help. ``Physics multipliers'' that raised stagnant cells by 25\% and all other cells by 12\% lost 0.006, because the 98\% of background cells pay for the shift, and a geometric blend with an AFNO member lost 0.008. Grafting four physics channels onto trained weights failed with NaN values.
 
-\textbf{4 to 5: a leak-free split.} The random split gave an episode correlation near 0.98 for models that scored about 0.86 on the test set: with overlapping windows, it puts near-copies of every validation window into training. Iteration 5 held out the last 15 to 20\% of each month and rebuilt the model as AFNO with a SimVP-style temporal translator \cite{gao2022simvp}. Its best test score, 0.8561, came from a blend with ResGRU-UNet and was below iteration 4. The leak-free split did not raise the score, but it made model selection reliable. Selection still used the wrong target, however: a proxy episode mask that marked 0.30\% of validation cells against about 2\% for the official one, checkpoints chosen on the validation loss, and no gap between training and validation windows.
+\textbf{4 to 5: a temporal split.} The random split gave an episode correlation near 0.98 for models that scored about 0.86 on the test set: with overlapping windows, it puts near-copies of every validation window into training. Iteration 5 held out the last 15 to 20\% of each month and rebuilt the model as AFNO with a SimVP-style temporal translator \cite{gao2022simvp}. Its best test score, 0.8561, came from a blend with ResGRU-UNet and was below iteration 4. The temporal split did not raise the score, but it made model selection reliable. Selection still used the wrong target, however: a proxy episode mask that marked 0.30\% of validation cells against about 2\% for the official one, checkpoints chosen on the validation loss, and no gap between training and validation windows.
 
 \textbf{5 to 6: validation equal to the metric (V3).} V3 rewrote the pipeline so that validation measures exactly what the test measures: the official robust STL episodes, the exact score for choosing checkpoints, a 12-hour gap, per-cell normalization, a lead-hour embedding and weight averaging. It also fixed a hidden mismatch: the ResGRU-UNet models had been trained with the true hour of day but given hours 0 to 9 for every test window. In V3, training keeps the true hour, while validation and test windows get the estimated hour of Section~\ref{sec:physics}, so validation sees the same hour noise as the test. As one model with no blend, V3 reached 0.8609. Its validation also revealed a trade-off that the earlier pipelines could not show: global SMAPE kept improving after epoch 4 while episode SMAPE got worse.
 
@@ -904,28 +906,30 @@ patch AFNO & 10 hours stacked; $4\times4$ patch embedding to 256 dimensions; $35
 \end{table*}
 
 \subsection{Training Runs}
-Table~\ref{tab:runs} lists the 15 training runs of the study. AFNO V4 seeds 42 and 1337 come from the V4 run and were re-evaluated, not retrained. Every run first reproduced the V4 checkpoint's validation score (Section~\ref{sec:verify}), and every run completed all 16 epochs on one NVIDIA T4 with PyTorch 2.11.
+Table~\ref{tab:runs} lists the 17 training runs behind the reported numbers: the ten leak-free runs of the finalists, the other three round-one networks and the four ablations. Every run first reproduced the V4 checkpoint's validation score (Section~\ref{sec:verify}), and every run completed all 16 epochs on one NVIDIA T4 with PyTorch 2.11.
 
 \begin{table}[H]
 \centering
-\caption{The 15 training runs: parameters, best epoch, best validation score as logged during training (the analysis recomputation agrees within $10^{-5}$), seconds per epoch and minutes of training}
+\caption{The 17 training runs: parameters, best epoch, best validation score as logged during training (the analysis recomputation agrees within $10^{-5}$), seconds per epoch and minutes of training}
 \label{tab:runs}
 \setlength{\tabcolsep}{2.2pt}
 \begin{tabular}{@{}llrrcccc@{}}
 \toprule
 Network & Stage & Seed & Params & Ep. & Val $S$ & s/ep & min \\
 \midrule
-ResGRU-UNet & round 1 & 42 & 7{,}122{,}113 & 7 & 0.91579 & 189 & 51 \\
 FMG-WACLU & round 1 & 42 & 3{,}454{,}645 & 7 & 0.90992 & 530 & 141 \\
 patch AFNO & round 1 & 42 & 5{,}708{,}800 & 9 & 0.90312 & 56 & 15 \\
 ConvLSTM & round 1 & 42 & 19{,}001{,}840 & 7 & 0.89448 & 69 & 19 \\
-ResGRU-UNet & round 2 & 1337 & 7{,}122{,}113 & 6 & 0.91523 & 186 & 50 \\
-ResGRU-UNet & round 3 & 1 & 7{,}122{,}113 & 7 & 0.91687 & 191 & 51 \\
-ResGRU-UNet & round 3 & 2 & 7{,}122{,}113 & 6 & 0.91784 & 190 & 51 \\
-ResGRU-UNet & round 3 & 3 & 7{,}122{,}113 & 7 & 0.91578 & 190 & 51 \\
-AFNO V4 & round 3 & 1 & 6{,}980{,}033 & 4 & 0.91178 & 338 & 90 \\
-AFNO V4 & round 3 & 2 & 6{,}980{,}033 & 4 & 0.91227 & 338 & 90 \\
-AFNO V4 & round 3 & 3 & 6{,}980{,}033 & 5 & 0.91080 & 338 & 90 \\
+ResGRU-UNet & leak-free & 42 & 7{,}122{,}113 & 7 & 0.91780 & 200 & 54 \\
+ResGRU-UNet & leak-free & 1337 & 7{,}122{,}113 & 6 & 0.91548 & 199 & 53 \\
+ResGRU-UNet & leak-free & 1 & 7{,}122{,}113 & 7 & 0.91700 & 199 & 53 \\
+ResGRU-UNet & leak-free & 2 & 7{,}122{,}113 & 6 & 0.91774 & 199 & 53 \\
+ResGRU-UNet & leak-free & 3 & 7{,}122{,}113 & 8 & 0.91693 & 199 & 53 \\
+AFNO V4 & leak-free & 42 & 6{,}980{,}033 & 4 & 0.91131 & 353 & 94 \\
+AFNO V4 & leak-free & 1337 & 6{,}980{,}033 & 4 & 0.91172 & 353 & 94 \\
+AFNO V4 & leak-free & 1 & 6{,}980{,}033 & 4 & 0.91280 & 353 & 94 \\
+AFNO V4 & leak-free & 2 & 6{,}980{,}033 & 4 & 0.91244 & 368 & 98 \\
+AFNO V4 & leak-free & 3 & 6{,}980{,}033 & 4 & 0.91162 & 368 & 98 \\
 AFNO V4, H1 & ablation & 42 & 7{,}668{,}161 & 4 & 0.91259 & 344 & 92 \\
 AFNO V4, H2 & ablation & 42 & 6{,}980{,}033 & 4 & 0.91062 & 559 & 149 \\
 AFNO V4, H3 & ablation & 42 & 6{,}980{,}033 & 4 & 0.91094 & 346 & 92 \\
@@ -958,11 +962,11 @@ ConvLSTM step & $Nk^2(d_x+d_h)\,4d_h$ & $+(k-1)/2$ cells \\
 \section{Full Results}
 \label{app:regfull}\label{app:tests}\label{app:checks}\label{app:extra}\label{app:supp}
 
-This appendix collects the detailed results behind Sections~\ref{sec:results} and~\ref{sec:analysis}. Table~\ref{tab:seeds} lists every seed of each finalist on validation and on both parts of the test set. Tables~\ref{tab:months} and~\ref{tab:bins} split the five-seed ensembles by validation month and by concentration, Table~\ref{tab:curves} summarizes the training curves of the 12 logged runs, and Table~\ref{tab:ridgegrid} gives the ridge penalty search.
+This appendix collects the detailed results behind Sections~\ref{sec:results} and~\ref{sec:analysis}. Table~\ref{tab:seeds} lists every seed of each finalist on validation and on both parts of the test set. Tables~\ref{tab:months} and~\ref{tab:bins} split the five-seed ensembles by validation month and by concentration, Table~\ref{tab:curves} summarizes the training curves of the 14 logged runs, and Table~\ref{tab:ridgegrid} gives the ridge penalty search.
 
-Each analysis stage writes its checks into its run record, and the record is kept only if they pass. Table~\ref{tab:checks} counts them; all 68 pass. They fall into four kinds: recomputed scores equal the logged ones (for example, each seed's validation score, the five-seed ensembles and the two-seed calibration); test forecasts equal the training run's own output (relative difference below $10^{-3}$); identities that must hold (zero ridge weights give persistence; a zero hybrid correction gives the ensemble; the truth scored against itself gives MAE 0, RMSE 0 and $R^2$ 1); and data checks (shapes, finite and non-negative forecasts, no month fitted on itself).
+Each analysis stage writes its checks into its run record, and the record is kept only if they pass. Table~\ref{tab:checks} counts them. Seven regression checks compare a model's score with its training log; for the seven models that were not retrained the corrected input changes the score, so these checks fail by design, and a separate check confirms that each of the seven scores equals the leak audit's score with the corrected input. The other 72 pass. They fall into four kinds: recomputed scores equal the logged ones (for example, each seed's validation score, the five-seed ensembles and the two-seed calibration); test forecasts equal the training run's own output (relative difference below $10^{-3}$); identities that must hold (zero ridge weights give persistence; a zero hybrid correction gives the ensemble; the truth scored against itself gives MAE 0, RMSE 0 and $R^2$ 1); and data checks (shapes, finite and non-negative forecasts, no month fitted on itself).
 
-Table~\ref{tab:lead} gives the regression metrics at five lead hours, and Table~\ref{tab:deciles} splits the SMAPE of the two ensembles by how polluted a cell is. Table~\ref{tab:regfull} gives the validation metrics of every model on the raw scale and in $\log(1+y)$, with the Pearson correlation $r$ over all values; the log-space $R^2$ orders the finalists as the raw one does (0.952 against 0.944 for the five-seed ensembles). Table~\ref{tab:tests} lists every forecast of the study that was scored on the test set, with the scores of both parts. The first three rows score V4's own forecasts, so that the study's numbers for AFNO V4 come from the same server as the rest. Wherever both finalists have a score at the same setting, the public and private parts order them the same way.
+Table~\ref{tab:lead} gives the regression metrics at five lead hours, and Table~\ref{tab:deciles} splits the SMAPE of the two ensembles by how polluted a cell is. Table~\ref{tab:regfull} gives the validation metrics of every model on the raw scale and in $\log(1+y)$, with the Pearson correlation $r$ over all values; the log-space $R^2$ orders the finalists as the raw one does (0.952 against 0.943 for the five-seed ensembles). Table~\ref{tab:tests} lists every forecast of the study that was scored on the test set, with the scores of both parts; rows marked leak-free score the retrained finalists, and the earlier rows the original runs. The first three rows score V4's own forecasts, so that the study's numbers for AFNO V4 come from the same server as the rest. Wherever both finalists have a score at the same setting, the public and private parts order them the same way.
 
 Fig.~\ref{fig:calibscales} shows the fitted calibration factors and Fig.~\ref{fig:hybrid} the hybrid by held-out month with its feature importance. Fig.~\ref{fig:ridge} shows the ridge weights and Fig.~\ref{fig:case} the validation window with the most episode cells. Fig.~\ref{fig:terms} splits the score into its three terms by lead hour, and Fig.~\ref{fig:smape} maps the SMAPE of both ensembles.
 
@@ -975,17 +979,17 @@ Fig.~\ref{fig:calibscales} shows the fitted calibration factors and Fig.~\ref{fi
 \toprule
 Network & Seed & Validation & Test & Public test \\
 \midrule
-AFNO V4 & 42 & 0.91103 & 0.8762 & 0.8878 \\
-AFNO V4 & 1337 & 0.91141 & 0.8749 & 0.8882 \\
-AFNO V4 & 1 & 0.91178 & 0.8758 & 0.8881 \\
-AFNO V4 & 2 & 0.91227 & 0.8767 & 0.8880 \\
-AFNO V4 & 3 & 0.91080 & 0.8734 & 0.8876 \\
+AFNO V4 & 42 & 0.91131 & 0.8759 & 0.8877 \\
+AFNO V4 & 1337 & 0.91172 & 0.8756 & 0.8893 \\
+AFNO V4 & 1 & 0.91280 & 0.8755 & 0.8888 \\
+AFNO V4 & 2 & 0.91244 & 0.8766 & 0.8884 \\
+AFNO V4 & 3 & 0.91162 & 0.8768 & 0.8883 \\
 \midrule
-ResGRU-UNet & 42 & 0.91579 & 0.8798 & 0.8924 \\
-ResGRU-UNet & 1337 & 0.91523 & 0.8788 & 0.8930 \\
-ResGRU-UNet & 1 & 0.91687 & 0.8796 & 0.8956 \\
-ResGRU-UNet & 2 & 0.91784 & 0.8805 & 0.8951 \\
-ResGRU-UNet & 3 & 0.91579 & 0.8810 & 0.8957 \\
+ResGRU-UNet & 42 & 0.91780 & 0.8806 & 0.8941 \\
+ResGRU-UNet & 1337 & 0.91548 & 0.8799 & 0.8946 \\
+ResGRU-UNet & 1 & 0.91700 & 0.8811 & 0.8936 \\
+ResGRU-UNet & 2 & 0.91774 & 0.8801 & 0.8945 \\
+ResGRU-UNet & 3 & 0.91693 & 0.8795 & 0.8936 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -1005,10 +1009,10 @@ ResGRU-UNet & 3 & 0.91579 & 0.8810 & 0.8957 \\
 \toprule
 Month & AFNO V4 & ResGRU-UNet & Gap \\
 \midrule
-April & 0.9097 & 0.9162 & +0.0064 \\
-July & 0.9056 & 0.9091 & +0.0035 \\
-October & 0.9233 & 0.9271 & +0.0038 \\
-December & 0.9194 & 0.9249 & +0.0055 \\
+April & 0.9100 & 0.9160 & +0.0060 \\
+July & 0.9063 & 0.9099 & +0.0036 \\
+October & 0.9234 & 0.9279 & +0.0044 \\
+December & 0.9198 & 0.9259 & +0.0061 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -1024,33 +1028,35 @@ December & 0.9194 & 0.9249 & +0.0055 \\
 \cmidrule(lr){3-4}\cmidrule(l){5-6}
 Bin & Share & AFNO & ResGRU & AFNO & ResGRU \\
 \midrule
-0 to 10 & 36.5\% & 0.261 & 0.241 & +0.103 & +0.085 \\
-10 to 25 & 26.1\% & 0.181 & 0.167 & +0.071 & +0.050 \\
-25 to 50 & 16.6\% & 0.177 & 0.161 & +0.073 & +0.048 \\
-50 to 100 & 11.8\% & 0.158 & 0.144 & +0.070 & +0.046 \\
-100 to 200 & 6.5\% & 0.160 & 0.149 & +0.046 & +0.021 \\
-above 200 & 2.5\% & 0.147 & 0.147 & $-$0.009 & $-$0.026 \\
+0 to 10 & 36.5\% & 0.263 & 0.240 & +0.106 & +0.084 \\
+10 to 25 & 26.1\% & 0.181 & 0.166 & +0.072 & +0.051 \\
+25 to 50 & 16.6\% & 0.178 & 0.161 & +0.074 & +0.049 \\
+50 to 100 & 11.8\% & 0.159 & 0.144 & +0.074 & +0.048 \\
+100 to 200 & 6.5\% & 0.162 & 0.150 & +0.053 & +0.028 \\
+above 200 & 2.5\% & 0.147 & 0.146 & $-$0.009 & $-$0.022 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{table}[H]
 \centering
-\caption{Training curves of the 12 logged runs (ResGRU: ResGRU-UNet; s: seed): best epoch and its validation score, the score at the last epoch (16), the drop, the lowest training loss, and the validation loss at a training loss of 0.09 (interpolated)}
+\caption{Training curves of the 14 logged runs (ResGRU: ResGRU-UNet; s: seed; H1 to H4 in the original setting): best epoch and its validation score, the score at the last epoch (16), the drop, the lowest training loss, and the validation loss at a training loss of 0.09 (interpolated)}
 \label{tab:curves}
 \setlength{\tabcolsep}{2.4pt}
 \begin{tabular}{@{}lcccccc@{}}
 \toprule
 Run & Peak & $S$ peak & $S$ last & Drop & Min tr. & Val@0.09 \\
 \midrule
-AFNO V4, s1 & 4 & 0.91178 & 0.90260 & 0.0092 & 0.0537 & 0.1247 \\
-AFNO V4, s2 & 4 & 0.91227 & 0.90222 & 0.0101 & 0.0536 & 0.1241 \\
-AFNO V4, s3 & 5 & 0.91080 & 0.90185 & 0.0090 & 0.0539 & 0.1257 \\
-ResGRU, s42 & 7 & 0.91579 & 0.91237 & 0.0034 & 0.0660 & 0.1178 \\
-ResGRU, s1337 & 6 & 0.91523 & 0.91222 & 0.0030 & 0.0646 & 0.1174 \\
-ResGRU, s1 & 7 & 0.91687 & 0.91273 & 0.0041 & 0.0679 & 0.1168 \\
-ResGRU, s2 & 6 & 0.91784 & 0.91337 & 0.0045 & 0.0635 & 0.1146 \\
-ResGRU, s3 & 7 & 0.91578 & 0.91294 & 0.0028 & 0.0679 & 0.1180 \\
+AFNO V4, s42 & 4 & 0.91131 & 0.90313 & 0.0082 & 0.0536 & 0.1252 \\
+AFNO V4, s1337 & 4 & 0.91172 & 0.90040 & 0.0113 & 0.0530 & 0.1253 \\
+AFNO V4, s1 & 4 & 0.91280 & 0.90338 & 0.0094 & 0.0535 & 0.1241 \\
+AFNO V4, s2 & 4 & 0.91244 & 0.90123 & 0.0112 & 0.0533 & 0.1241 \\
+AFNO V4, s3 & 4 & 0.91162 & 0.90122 & 0.0104 & 0.0534 & 0.1250 \\
+ResGRU, s42 & 7 & 0.91780 & 0.91426 & 0.0035 & 0.0680 & 0.1157 \\
+ResGRU, s1337 & 6 & 0.91548 & 0.91280 & 0.0027 & 0.0651 & 0.1171 \\
+ResGRU, s1 & 7 & 0.91700 & 0.91293 & 0.0041 & 0.0691 & 0.1168 \\
+ResGRU, s2 & 6 & 0.91774 & 0.91414 & 0.0036 & 0.0631 & 0.1146 \\
+ResGRU, s3 & 8 & 0.91693 & 0.91444 & 0.0025 & 0.0687 & 0.1168 \\
 AFNO V4, H1 & 4 & 0.91259 & 0.90342 & 0.0092 & 0.0534 & 0.1236 \\
 AFNO V4, H2 & 4 & 0.91062 & 0.90161 & 0.0090 & 0.0542 & 0.1257 \\
 AFNO V4, H3 & 4 & 0.91094 & 0.90150 & 0.0094 & 0.0539 & 0.1255 \\
@@ -1067,10 +1073,10 @@ ResGRU, H4 & 7 & 0.91456 & 0.90988 & 0.0047 & 0.0651 & 0.1202 \\
 \toprule
 Penalty $\lambda$ & Validation $S$ \\
 \midrule
-$10^{-2}$ & 0.86370 \\
-$10^{0}$ & 0.86370 \\
-$10^{2}$ & 0.86368 \\
-$10^{4}$ & 0.86227 \\
+$10^{-2}$ & 0.86368 \\
+$10^{0}$ & 0.86368 \\
+$10^{2}$ & 0.86367 \\
+$10^{4}$ & 0.86226 \\
 $10^{6}$ & 0.85753 \\
 0 (persistence) & 0.85154 \\
 \bottomrule
@@ -1086,15 +1092,15 @@ $10^{6}$ & 0.85753 \\
 \toprule
 Stage & Checks & Examples \\
 \midrule
-Final round & 7 & seed scores equal the logs; V4 test forecasts and calibration factors reproduced \\
-Analysis & 16 & ten seeds' validation scores; six seeds' test forecasts \\
-Regression & 29 & 17 runs, the ensembles and calibration, persistence, truth against itself \\
+Leak audit & 19 & 17 models reproduce their logged scores before the input is corrected; ensembles reproduced \\
+Analysis & 20 & ten seeds' validation scores; ten seeds' test forecasts \\
+Regression & 25 & 17 runs (7 not retrained: by design, see text), the ensembles and calibration, persistence, truth against itself \\
 Baselines & 3 & 24-h lag inside the month; loader truth equals the raw series \\
 Ridge & 3 & zero weights give persistence; valid test forecasts \\
-Hybrid & 8 & zero correction gives the ensemble, on validation and test; out-of-fold folds \\
+Hybrid & 7 & zero correction gives the ensemble, on validation and test; out-of-fold folds \\
 Maps & 2 & map shapes; maps average to the regression MAE \\
 \midrule
-Total & 68 & all pass \\
+Total & 79 & 72 pass; 7 fail by design (see text) \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -1109,9 +1115,9 @@ Model & $h=1$ & $h=4$ & $h=8$ & $h=12$ & $h=16$ \\
 \midrule
 Persistence & 2.14 / 6.82 / 0.985 & 7.32 / 19.49 / 0.875 & 11.63 / 28.19 / 0.735 & 13.58 / 31.53 / 0.667 & 13.57 / 31.41 / 0.674 \\
 Seasonal naive & 11.78 / 27.42 / 0.751 & 11.72 / 27.26 / 0.755 & 11.55 / 26.84 / 0.760 & 11.38 / 26.40 / 0.767 & 11.31 / 26.22 / 0.773 \\
-Ridge & 1.58 / 5.59 / 0.990 & 6.60 / 17.07 / 0.904 & 9.67 / 23.20 / 0.821 & 10.50 / 24.71 / 0.796 & 11.00 / 25.67 / 0.782 \\
-AFNO V4, 5 seeds & 1.49 / 5.46 / 0.990 & 4.77 / 14.63 / 0.929 & 7.62 / 20.75 / 0.857 & 9.04 / 22.69 / 0.828 & 9.76 / 23.66 / 0.815 \\
-ResGRU-UNet, 5 seeds & 1.31 / 4.92 / 0.992 & 4.29 / 13.26 / 0.942 & 6.84 / 18.93 / 0.881 & 8.18 / 21.14 / 0.850 & 9.07 / 22.68 / 0.830 \\
+Ridge & 1.58 / 5.59 / 0.990 & 6.60 / 17.07 / 0.904 & 9.68 / 23.20 / 0.821 & 10.50 / 24.71 / 0.796 & 11.00 / 25.67 / 0.782 \\
+AFNO V4, 5 seeds & 1.49 / 5.48 / 0.990 & 4.81 / 14.77 / 0.928 & 7.71 / 20.94 / 0.854 & 9.12 / 22.85 / 0.825 & 9.85 / 23.89 / 0.811 \\
+ResGRU-UNet, 5 seeds & 1.32 / 4.91 / 0.992 & 4.27 / 13.27 / 0.942 & 6.87 / 19.04 / 0.879 & 8.20 / 21.33 / 0.848 & 9.12 / 23.09 / 0.824 \\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -1139,16 +1145,16 @@ ResGRU-UNet, 5 seeds & 1.31 / 4.92 / 0.992 & 4.29 / 13.26 / 0.942 & 6.84 / 18.93
 \toprule
 Decile & Cell mean & AFNO V4 & ResGRU-UNet & Difference \\
 \midrule
-1 & 3.0 to 5.4 & 0.231 & 0.213 & $-$0.017 \\
-2 & 5.4 to 10.4 & 0.264 & 0.245 & $-$0.019 \\
-3 & 10.4 to 13.9 & 0.198 & 0.186 & $-$0.012 \\
-4 & 13.9 to 17.4 & 0.193 & 0.180 & $-$0.013 \\
-5 & 17.4 to 24.1 & 0.218 & 0.199 & $-$0.019 \\
-6 & 24.1 to 35.5 & 0.188 & 0.170 & $-$0.017 \\
-7 & 35.5 to 45.0 & 0.160 & 0.147 & $-$0.013 \\
-8 & 45.0 to 61.2 & 0.180 & 0.167 & $-$0.013 \\
-9 & 61.2 to 82.7 & 0.179 & 0.163 & $-$0.016 \\
-10 & 82.7 to 294.5 & 0.236 & 0.217 & $-$0.019 \\
+1 & 3.0 to 5.4 & 0.232 & 0.212 & $-$0.020 \\
+2 & 5.4 to 10.4 & 0.266 & 0.245 & $-$0.021 \\
+3 & 10.4 to 13.9 & 0.199 & 0.184 & $-$0.015 \\
+4 & 13.9 to 17.4 & 0.193 & 0.178 & $-$0.015 \\
+5 & 17.4 to 24.1 & 0.218 & 0.198 & $-$0.020 \\
+6 & 24.1 to 35.5 & 0.189 & 0.170 & $-$0.019 \\
+7 & 35.5 to 45.0 & 0.161 & 0.146 & $-$0.016 \\
+8 & 45.0 to 61.2 & 0.181 & 0.166 & $-$0.015 \\
+9 & 61.2 to 82.7 & 0.181 & 0.163 & $-$0.017 \\
+10 & 82.7 to 294.5 & 0.237 & 0.218 & $-$0.019 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -1156,7 +1162,7 @@ Decile & Cell mean & AFNO V4 & ResGRU-UNet & Difference \\
 \begin{figure}[H]
 \centering
 \includegraphics[width=\columnwidth]{fig_case.pdf}
-\caption{The validation window with the most episode cells (December): truth with episode cells outlined (top), AFNO V4 (middle) and ResGRU-UNet (bottom) at lead hours 1, 6, 11 and 16, in grid coordinates on a log color scale. Both smooth the episode structure; ResGRU-UNet scores higher on this window (0.9116 against 0.9103) but has the lower episode correlation (0.928 against 0.944).}
+\caption{The validation window with the most episode cells (December): truth with episode cells outlined (top), AFNO V4 (middle) and ResGRU-UNet (bottom) at lead hours 1, 6, 11 and 16, in grid coordinates on a log color scale. Both smooth the episode structure; ResGRU-UNet scores higher on this window (0.9132 against 0.9078) but has the lower episode correlation (0.935 against 0.940).}
 \label{fig:case}
 \end{figure}
 
@@ -1176,39 +1182,39 @@ Persistence & 10.44 & 26.46 & 0.767 & 0.268 & 0.404 & 0.895 & 0.884 & 0.0 & 0.85
 Seasonal naive & 11.53 & 26.80 & 0.761 & 0.358 & 0.511 & 0.832 & 0.877 & $-$1.3 & 0.7907 \\
 Ridge & 8.51 & 21.48 & 0.847 & 0.234 & 0.347 & 0.923 & 0.924 & 18.8 & 0.8637 \\
 \midrule
-ResGRU-UNet, seed 42 & 6.57 & 18.57 & 0.885 & 0.176 & 0.282 & 0.949 & 0.948 & 29.8 & 0.9158 \\
-AFNO V4, seed 42 & 7.31 & 20.17 & 0.865 & 0.192 & 0.304 & 0.941 & 0.944 & 23.8 & 0.9110 \\
+ResGRU-UNet, seed 42 & 6.65 & 18.84 & 0.882 & 0.176 & 0.284 & 0.948 & 0.948 & 28.8 & 0.9178 \\
+AFNO V4, seed 42 & 7.32 & 20.37 & 0.862 & 0.191 & 0.303 & 0.941 & 0.943 & 23.0 & 0.9113 \\
 FMG-WACLU, seed 42 & 7.14 & 19.32 & 0.876 & 0.190 & 0.299 & 0.942 & 0.943 & 27.0 & 0.9099 \\
 patch AFNO, seed 42 & 6.85 & 19.02 & 0.880 & 0.188 & 0.299 & 0.943 & 0.944 & 28.1 & 0.9031 \\
 ConvLSTM, seed 42 & 7.05 & 18.93 & 0.881 & 0.195 & 0.306 & 0.940 & 0.939 & 28.5 & 0.8945 \\
 \midrule
-AFNO V4, seed 1337 & 7.26 & 19.88 & 0.869 & 0.192 & 0.303 & 0.941 & 0.944 & 24.9 & 0.9114 \\
-AFNO V4, seed 1 & 7.24 & 20.10 & 0.866 & 0.190 & 0.302 & 0.941 & 0.944 & 24.0 & 0.9118 \\
-AFNO V4, seed 2 & 7.23 & 19.74 & 0.870 & 0.191 & 0.303 & 0.941 & 0.945 & 25.4 & 0.9123 \\
-AFNO V4, seed 3 & 7.06 & 19.72 & 0.871 & 0.186 & 0.296 & 0.944 & 0.945 & 25.5 & 0.9108 \\
-ResGRU-UNet, seed 1337 & 6.56 & 18.57 & 0.885 & 0.174 & 0.277 & 0.951 & 0.949 & 29.8 & 0.9152 \\
-ResGRU-UNet, seed 1 & 6.58 & 18.53 & 0.886 & 0.176 & 0.285 & 0.948 & 0.948 & 30.0 & 0.9169 \\
-ResGRU-UNet, seed 2 & 6.51 & 18.49 & 0.886 & 0.173 & 0.274 & 0.952 & 0.950 & 30.1 & 0.9178 \\
-ResGRU-UNet, seed 3 & 6.65 & 18.80 & 0.882 & 0.178 & 0.286 & 0.948 & 0.948 & 28.9 & 0.9158 \\
+AFNO V4, seed 1337 & 7.27 & 19.91 & 0.868 & 0.191 & 0.303 & 0.941 & 0.944 & 24.8 & 0.9117 \\
+AFNO V4, seed 1 & 7.25 & 20.22 & 0.864 & 0.190 & 0.303 & 0.941 & 0.944 & 23.6 & 0.9128 \\
+AFNO V4, seed 2 & 7.25 & 19.86 & 0.869 & 0.191 & 0.302 & 0.941 & 0.945 & 24.9 & 0.9124 \\
+AFNO V4, seed 3 & 7.30 & 20.01 & 0.867 & 0.191 & 0.303 & 0.941 & 0.944 & 24.4 & 0.9116 \\
+ResGRU-UNet, seed 1337 & 6.61 & 18.55 & 0.886 & 0.175 & 0.277 & 0.951 & 0.949 & 29.9 & 0.9155 \\
+ResGRU-UNet, seed 1 & 6.63 & 18.89 & 0.881 & 0.178 & 0.287 & 0.947 & 0.948 & 28.6 & 0.9170 \\
+ResGRU-UNet, seed 2 & 6.54 & 18.64 & 0.884 & 0.172 & 0.273 & 0.952 & 0.949 & 29.5 & 0.9177 \\
+ResGRU-UNet, seed 3 & 6.55 & 18.73 & 0.883 & 0.175 & 0.282 & 0.949 & 0.948 & 29.2 & 0.9169 \\
 \midrule
 AFNO V4, H1 & 7.03 & 19.51 & 0.873 & 0.187 & 0.299 & 0.943 & 0.945 & 26.2 & 0.9126 \\
 AFNO V4, H2 & 7.13 & 19.71 & 0.871 & 0.189 & 0.302 & 0.942 & 0.944 & 25.5 & 0.9106 \\
 AFNO V4, H3 & 7.31 & 20.33 & 0.863 & 0.191 & 0.303 & 0.941 & 0.943 & 23.1 & 0.9109 \\
 ResGRU-UNet, H4 & 6.70 & 18.85 & 0.882 & 0.180 & 0.289 & 0.946 & 0.947 & 28.8 & 0.9146 \\
 \midrule
-AFNO V4, 2 seeds & 7.15 & 19.73 & 0.871 & 0.188 & 0.300 & 0.942 & 0.946 & 25.4 & 0.9131 \\
-\ + cal., in sample & 7.84 & 21.28 & 0.849 & 0.199 & 0.314 & 0.937 & 0.944 & 19.6 & 0.9143 \\
-\ + cal., one month out & 7.90 & 21.13 & 0.852 & 0.201 & 0.316 & 0.936 & 0.943 & 20.1 & 0.9134 \\
-AFNO V4, 5 seeds & 6.99 & 19.45 & 0.874 & 0.184 & 0.296 & 0.944 & 0.947 & 26.5 & 0.9145 \\
-\ + cal., in sample & 7.69 & 21.02 & 0.853 & 0.196 & 0.310 & 0.938 & 0.945 & 20.6 & 0.9158 \\
-\ + cal., one month out & 7.76 & 20.90 & 0.855 & 0.197 & 0.311 & 0.938 & 0.945 & 21.0 & 0.9149 \\
+AFNO V4, 2 seeds & 7.15 & 19.82 & 0.869 & 0.188 & 0.299 & 0.942 & 0.945 & 25.1 & 0.9134 \\
+\ + cal., in sample & 7.82 & 21.34 & 0.849 & 0.198 & 0.313 & 0.937 & 0.944 & 19.3 & 0.9146 \\
+\ + cal., one month out & 7.91 & 21.25 & 0.850 & 0.200 & 0.315 & 0.936 & 0.943 & 19.7 & 0.9136 \\
+AFNO V4, 5 seeds & 7.05 & 19.61 & 0.872 & 0.185 & 0.297 & 0.943 & 0.947 & 25.9 & 0.9149 \\
+\ + cal., in sample & 7.74 & 21.14 & 0.851 & 0.196 & 0.311 & 0.938 & 0.945 & 20.1 & 0.9161 \\
+\ + cal., one month out & 7.81 & 21.02 & 0.853 & 0.198 & 0.312 & 0.937 & 0.944 & 20.6 & 0.9151 \\
 \midrule
-ResGRU-UNet, 2 seeds & 6.40 & 18.21 & 0.890 & 0.171 & 0.274 & 0.952 & 0.950 & 31.2 & 0.9175 \\
-\ + cal., in sample & 7.22 & 20.17 & 0.865 & 0.184 & 0.292 & 0.945 & 0.948 & 23.8 & 0.9198 \\
-\ + cal., one month out & 7.23 & 20.00 & 0.867 & 0.185 & 0.292 & 0.945 & 0.948 & 24.4 & 0.9193 \\
-ResGRU-UNet, 5 seeds & 6.32 & 18.04 & 0.892 & 0.169 & 0.273 & 0.952 & 0.951 & 31.8 & 0.9193 \\
-\ + cal., in sample & 7.13 & 19.94 & 0.868 & 0.182 & 0.290 & 0.946 & 0.949 & 24.6 & 0.9215 \\
-\ + cal., one month out & 7.12 & 19.71 & 0.871 & 0.183 & 0.290 & 0.946 & 0.949 & 25.5 & 0.9210 \\
+ResGRU-UNet, 2 seeds & 6.47 & 18.35 & 0.888 & 0.171 & 0.275 & 0.951 & 0.950 & 30.7 & 0.9186 \\
+\ + cal., in sample & 7.28 & 20.25 & 0.864 & 0.184 & 0.292 & 0.945 & 0.948 & 23.5 & 0.9207 \\
+\ + cal., one month out & 7.27 & 20.01 & 0.867 & 0.185 & 0.292 & 0.945 & 0.948 & 24.4 & 0.9201 \\
+ResGRU-UNet, 5 seeds & 6.34 & 18.20 & 0.890 & 0.168 & 0.273 & 0.952 & 0.951 & 31.2 & 0.9200 \\
+\ + cal., in sample & 7.13 & 20.06 & 0.866 & 0.181 & 0.289 & 0.946 & 0.949 & 24.2 & 0.9220 \\
+\ + cal., one month out & 7.14 & 19.86 & 0.869 & 0.182 & 0.289 & 0.946 & 0.949 & 24.9 & 0.9214 \\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -1248,6 +1254,26 @@ Date & Forecast & Public & Private (test) \\
 2026-11-08 & baseline: persistence (last input hour repeated for 16 h), no model, val 0.8515 & 0.8024 & 0.7910 \\
 2026-11-08 & baseline: ridge regression (20 channels last hour $+$ PM history), val 0.8637 & 0.8071 & 0.7951 \\
 2026-11-16 & post hoc: ResGRU-UNet 5-seed mean $+$ LightGBM correction fitted on all 4 val months, no calibration, out-of-fold val 0.9051 (rule verdict: no gain) & 0.8775 & 0.8608 \\
+2026-11-29 & leak-free: ResGRU-UNet 5-seed mean $+$ per-hour calibration, val 0.9220 (in sample) & 0.9051 & 0.8915 \\
+2026-11-29 & leak-free: AFNO V4 5-seed mean $+$ per-hour calibration, val 0.9161 (in sample) & 0.8973 & 0.8852 \\
+2026-11-29 & leak-free: ResGRU-UNet 5-seed mean, no calibration, val 0.9200 & 0.8972 & 0.8840 \\
+2026-11-29 & leak-free: AFNO V4 5-seed mean, no calibration, val 0.9149 & 0.8917 & 0.8800 \\
+2026-11-29 & leak-free: ResGRU-UNet 2 seeds (42$+$1337) mean, no calibration, val 0.9186 & 0.8964 & 0.8827 \\
+2026-11-29 & leak-free: AFNO V4 2 seeds (42$+$1337) mean, no calibration, val 0.9134 & 0.8904 & 0.8782 \\
+2026-11-29 & leak-free: ResGRU-UNet 2 seeds $+$ per-hour calibration, val 0.9207 (in sample) & 0.9044 & 0.8902 \\
+2026-11-29 & leak-free: AFNO V4 2 seeds $+$ per-hour calibration, val 0.9146 (in sample) & 0.8960 & 0.8832 \\
+2026-11-29 & leak-free: ResGRU-UNet seed 42 only, no calibration, val 0.9178 & 0.8941 & 0.8806 \\
+2026-11-29 & leak-free: ResGRU-UNet seed 1337 only, no calibration, val 0.9155 & 0.8946 & 0.8799 \\
+2026-11-29 & leak-free: ResGRU-UNet seed 1 only, no calibration, val 0.9170 & 0.8936 & 0.8811 \\
+2026-11-29 & leak-free: ResGRU-UNet seed 2 only, no calibration, val 0.9177 & 0.8945 & 0.8801 \\
+2026-11-29 & leak-free: ResGRU-UNet seed 3 only, no calibration, val 0.9169 & 0.8936 & 0.8795 \\
+2026-11-29 & leak-free: AFNO V4 seed 42 only, no calibration, val 0.9113 & 0.8877 & 0.8759 \\
+2026-11-29 & leak-free: AFNO V4 seed 1337 only, no calibration, val 0.9117 & 0.8893 & 0.8756 \\
+2026-11-29 & leak-free: AFNO V4 seed 1 only, no calibration, val 0.9128 & 0.8888 & 0.8755 \\
+2026-11-29 & leak-free: AFNO V4 seed 2 only, no calibration, val 0.9124 & 0.8884 & 0.8766 \\
+2026-11-29 & leak-free: AFNO V4 seed 3 only, no calibration, val 0.9116 & 0.8883 & 0.8768 \\
+2026-11-29 & leak-free: baseline ridge regression (20 channels last hour $+$ PM history) & 0.8071 & 0.7951 \\
+2026-11-29 & leak-free: post hoc: ResGRU-UNet 5-seed mean $+$ LightGBM correction fitted on all 4 val months, no calibration & 0.8773 & 0.8613 \\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -1262,7 +1288,7 @@ Date & Forecast & Public & Private (test) \\
 \begin{figure*}[tp]
 \centering
 \includegraphics[width=0.9\textwidth]{fig_smape_maps.pdf}
-\caption{Mean SMAPE per cell for the five-seed ensembles of AFNO V4 (a) and ResGRU-UNet (b), and their difference (c). ResGRU-UNet is lower in 94.7\% of cells.}
+\caption{Mean SMAPE per cell for the five-seed ensembles of AFNO V4 (a) and ResGRU-UNet (b), and their difference (c). ResGRU-UNet is lower in 96.0\% of cells.}
 \label{fig:smape}
 \end{figure*}
 
