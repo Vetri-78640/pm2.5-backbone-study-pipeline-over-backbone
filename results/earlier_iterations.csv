@@ -6,5 +6,5 @@ iteration,model,change,test_score
 5,AFNO-SimVP blend,temporal hold-out; AFNO with a SimVP translator blended with ResGRU-UNet,0.8561
 6,AFNO V3,official STL episodes; exact score for selection; 12-h gap; hour estimation,0.8609
 7,AFNO V4,physics channels; multiscale block; lead-hour weights; 2 seeds; calibration,0.8833
-8,ResGRU-UNet,ResGRU-UNet in the V4 pipeline; 5 seeds; calibration,0.8914
+8,ResGRU-UNet,ResGRU-UNet in the V4 pipeline; 5 seeds; calibration; leak-free,0.8915
 original,FMG-WACLU,its own pipeline before the study,0.8465
