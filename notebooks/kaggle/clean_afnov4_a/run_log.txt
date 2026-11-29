@@ -1,0 +1,565 @@
+device: cuda  backbone: afnov4
+============================================================ 
+STEP 0: environment
+ ============================================================
+GPU: Tesla T4  sm_75  15.6 GB  torch 2.11.0+cu130
+  data   : /kaggle/input/competitions/anrf-aise-hack-phase-2-theme-2-pollution-forecasting-iitd/aisehack-theme-2
+  V4 out : /kaggle/input/notebooks/imvetri0/afno-v4
+  resume : None
+============================================================ 
+STEP 1: stats + episode masks (from the V4 output)
+ ============================================================
+  stats from: /kaggle/input/notebooks/imvetri0/afno-v4/stats.npz
+  APRIL_16: T=715  ep_ratio=0.0196
+  JULY_16: T=739  ep_ratio=0.0184
+  OCT_16: T=739  ep_ratio=0.0192
+  DEC_16: T=739  ep_ratio=0.0228
+============================================================ 
+STEP 2: datasets
+ ============================================================
+  train: 2257 windows  ep_density mean=0.0209
+  val hour estimation: <=1h 0.977
+  val: 214 windows  ep_density mean=0.0182
+  test start-hour histogram: [16, 0, 19, 0, 13, 7, 10, 10, 8, 10, 9, 8, 8, 12, 5, 15, 9, 9, 9, 6, 12, 7, 12, 4]
+============================================================ 
+STEP 3: pipeline check (V4 checkpoint on this validation set)
+ ============================================================
+  V4 seed-42 checkpoint: logged val 0.9110, re-evaluated here 0.9106 (diff -0.00045, tolerance 0.002)
+============================================================ 
+STEP 4: build afnov4
+ ============================================================
+  afnov4 params: 6,980,033 (6.98M)
+  output (1, 16, 140, 124); at init it equals persistence (max diff 0.00e+00)
+  micro-batch 4: peak 6.50 GB of 15.6 GB -> ok
+============================================================ 
+STEP 5: train afnov4_s42_phaseA
+ ============================================================
+[afnov4_s42_phaseA] 564 optimizer steps per epoch, micro-batch 4 x 1
+  [afnov4_s42_phaseA E1 0/564] loss=0.2155 gsm=0.2810 esm=0.5050 ec=0.8822 lr=1.25e-05
+  [afnov4_s42_phaseA E1 100/564] loss=0.2150 gsm=0.3196 esm=0.3814 ec=0.8764 lr=4.08e-05
+  [afnov4_s42_phaseA E1 200/564] loss=0.1609 gsm=0.2642 esm=0.2861 ec=0.9186 lr=1.11e-04
+  [afnov4_s42_phaseA E1 300/564] loss=0.2265 gsm=0.2610 esm=0.4989 ec=0.8063 lr=1.91e-04
+  [afnov4_s42_phaseA E1 400/564] loss=0.1391 gsm=0.2628 esm=0.2062 ec=0.9622 lr=2.43e-04
+  [afnov4_s42_phaseA E1 500/564] loss=0.1743 gsm=0.2683 esm=0.3395 ec=0.9006 lr=2.50e-04
+[afnov4_s42_phaseA] E1/16 (345s, peak 6.6 GB, ~86 min left)
+  train | loss=0.1828 gsmape=0.2746 esmape=0.3411 ecorr=0.8894
+  val   | score=0.8988  NormGlobalSMAPE=0.8700 NormEpisodeCorr=0.9573 NormEpisodeSMAPE=0.8692  (raw: gsm=0.2601 esm=0.2616 ec=0.9147)  *BEST -> saved*
+  [afnov4_s42_phaseA E2 0/564] loss=0.1192 gsm=0.2025 esm=0.2479 ec=0.9653 lr=2.50e-04
+  [afnov4_s42_phaseA E2 100/564] loss=0.1628 gsm=0.2522 esm=0.3047 ec=0.9243 lr=2.50e-04
+  [afnov4_s42_phaseA E2 200/564] loss=0.1482 gsm=0.2632 esm=0.1943 ec=0.9318 lr=2.49e-04
+  [afnov4_s42_phaseA E2 300/564] loss=0.1350 gsm=0.2177 esm=0.2893 ec=0.9475 lr=2.49e-04
+  [afnov4_s42_phaseA E2 400/564] loss=0.1330 gsm=0.2391 esm=0.2089 ec=0.9383 lr=2.48e-04
+  [afnov4_s42_phaseA E2 500/564] loss=0.1353 gsm=0.2277 esm=0.2766 ec=0.9650 lr=2.47e-04
+[afnov4_s42_phaseA] E2/16 (351s, peak 6.6 GB, ~81 min left)
+  train | loss=0.1358 gsmape=0.2388 esmape=0.2242 ecorr=0.9410
+  val   | score=0.9078  NormGlobalSMAPE=0.8834 NormEpisodeCorr=0.9621 NormEpisodeSMAPE=0.8778  (raw: gsm=0.2332 esm=0.2443 ec=0.9241)  *BEST -> saved*
+  [afnov4_s42_phaseA E3 0/564] loss=0.1265 gsm=0.2142 esm=0.1895 ec=0.9317 lr=2.46e-04
+  [afnov4_s42_phaseA E3 100/564] loss=0.1192 gsm=0.2106 esm=0.2223 ec=0.9677 lr=2.45e-04
+  [afnov4_s42_phaseA E3 200/564] loss=0.1214 gsm=0.2049 esm=0.2403 ec=0.9575 lr=2.44e-04
+  [afnov4_s42_phaseA E3 300/564] loss=0.1026 gsm=0.1977 esm=0.1674 ec=0.9679 lr=2.42e-04
+  [afnov4_s42_phaseA E3 400/564] loss=0.1117 gsm=0.2207 esm=0.1567 ec=0.9609 lr=2.40e-04
+  [afnov4_s42_phaseA E3 500/564] loss=0.1091 gsm=0.2109 esm=0.1687 ec=0.9720 lr=2.39e-04
+[afnov4_s42_phaseA] E3/16 (351s, peak 6.6 GB, ~76 min left)
+  train | loss=0.1154 gsmape=0.2152 esmape=0.1835 ecorr=0.9568
+  val   | score=0.9105  NormGlobalSMAPE=0.8900 NormEpisodeCorr=0.9629 NormEpisodeSMAPE=0.8784  (raw: gsm=0.2200 esm=0.2431 ec=0.9258)  *BEST -> saved*
+  [afnov4_s42_phaseA E4 0/564] loss=0.0996 gsm=0.2031 esm=0.1518 ec=0.9740 lr=2.37e-04
+  [afnov4_s42_phaseA E4 100/564] loss=0.0999 gsm=0.2048 esm=0.1310 ec=0.9730 lr=2.35e-04
+  [afnov4_s42_phaseA E4 200/564] loss=0.1158 gsm=0.2155 esm=0.1824 ec=0.9572 lr=2.33e-04
+  [afnov4_s42_phaseA E4 300/564] loss=0.0990 gsm=0.2104 esm=0.1263 ec=0.9785 lr=2.31e-04
+  [afnov4_s42_phaseA E4 400/564] loss=0.0916 gsm=0.1868 esm=0.1407 ec=0.9770 lr=2.28e-04
+  [afnov4_s42_phaseA E4 500/564] loss=0.1016 gsm=0.2076 esm=0.1414 ec=0.9676 lr=2.25e-04
+[afnov4_s42_phaseA] E4/16 (352s, peak 6.6 GB, ~70 min left)
+  train | loss=0.1015 gsmape=0.1981 esmape=0.1562 ecorr=0.9664
+  val   | score=0.9113  NormGlobalSMAPE=0.8941 NormEpisodeCorr=0.9631 NormEpisodeSMAPE=0.8767  (raw: gsm=0.2118 esm=0.2466 ec=0.9262)  *BEST -> saved*
+  [afnov4_s42_phaseA E5 0/564] loss=0.1022 gsm=0.2074 esm=0.1364 ec=0.9744 lr=2.24e-04
+  [afnov4_s42_phaseA E5 100/564] loss=0.0891 gsm=0.1958 esm=0.0947 ec=0.9715 lr=2.21e-04
+  [afnov4_s42_phaseA E5 200/564] loss=0.0890 gsm=0.1835 esm=0.1451 ec=0.9775 lr=2.18e-04
+  [afnov4_s42_phaseA E5 300/564] loss=0.0841 gsm=0.1758 esm=0.1185 ec=0.9736 lr=2.15e-04
+  [afnov4_s42_phaseA E5 400/564] loss=0.0874 gsm=0.1852 esm=0.1128 ec=0.9812 lr=2.11e-04
+  [afnov4_s42_phaseA E5 500/564] loss=0.0849 gsm=0.1724 esm=0.1290 ec=0.9743 lr=2.08e-04
+[afnov4_s42_phaseA] E5/16 (352s, peak 6.6 GB, ~64 min left)
+  train | loss=0.0900 gsmape=0.1839 esmape=0.1324 ecorr=0.9729
+  val   | score=0.9112  NormGlobalSMAPE=0.8968 NormEpisodeCorr=0.9630 NormEpisodeSMAPE=0.8737  (raw: gsm=0.2064 esm=0.2527 ec=0.9261)  (best=0.9113)
+  [afnov4_s42_phaseA E6 0/564] loss=0.0849 gsm=0.1808 esm=0.1123 ec=0.9732 lr=2.06e-04
+  [afnov4_s42_phaseA E6 100/564] loss=0.0773 gsm=0.1728 esm=0.0999 ec=0.9795 lr=2.02e-04
+  [afnov4_s42_phaseA E6 200/564] loss=0.0885 gsm=0.1886 esm=0.1150 ec=0.9813 lr=1.99e-04
+  [afnov4_s42_phaseA E6 300/564] loss=0.0771 gsm=0.1642 esm=0.1275 ec=0.9792 lr=1.95e-04
+  [afnov4_s42_phaseA E6 400/564] loss=0.0759 gsm=0.1709 esm=0.1075 ec=0.9863 lr=1.91e-04
+  [afnov4_s42_phaseA E6 500/564] loss=0.0814 gsm=0.1644 esm=0.1346 ec=0.9729 lr=1.87e-04
+[afnov4_s42_phaseA] E6/16 (353s, peak 6.6 GB, ~58 min left)
+  train | loss=0.0820 gsmape=0.1728 esmape=0.1178 ecorr=0.9772
+  val   | score=0.9102  NormGlobalSMAPE=0.8981 NormEpisodeCorr=0.9624 NormEpisodeSMAPE=0.8701  (raw: gsm=0.2037 esm=0.2598 ec=0.9248)  (best=0.9113)
+  [afnov4_s42_phaseA E7 0/564] loss=0.0734 gsm=0.1583 esm=0.1104 ec=0.9792 lr=1.84e-04
+  [afnov4_s42_phaseA E7 100/564] loss=0.0760 gsm=0.1561 esm=0.1297 ec=0.9810 lr=1.80e-04
+  [afnov4_s42_phaseA E7 200/564] loss=0.0755 gsm=0.1650 esm=0.1070 ec=0.9766 lr=1.76e-04
+  [afnov4_s42_phaseA E7 300/564] loss=0.0807 gsm=0.1750 esm=0.1071 ec=0.9730 lr=1.72e-04
+  [afnov4_s42_phaseA E7 400/564] loss=0.0728 gsm=0.1568 esm=0.1031 ec=0.9761 lr=1.68e-04
+  [afnov4_s42_phaseA E7 500/564] loss=0.0679 gsm=0.1522 esm=0.0850 ec=0.9819 lr=1.63e-04
+[afnov4_s42_phaseA] E7/16 (353s, peak 6.6 GB, ~53 min left)
+  train | loss=0.0756 gsmape=0.1631 esmape=0.1073 ecorr=0.9805
+  val   | score=0.9094  NormGlobalSMAPE=0.8988 NormEpisodeCorr=0.9619 NormEpisodeSMAPE=0.8675  (raw: gsm=0.2024 esm=0.2651 ec=0.9238)  (best=0.9113)
+  [afnov4_s42_phaseA E8 0/564] loss=0.0786 gsm=0.1651 esm=0.1132 ec=0.9764 lr=1.61e-04
+  [afnov4_s42_phaseA E8 100/564] loss=0.0724 gsm=0.1532 esm=0.1211 ec=0.9821 lr=1.56e-04
+  [afnov4_s42_phaseA E8 200/564] loss=0.0680 gsm=0.1462 esm=0.1044 ec=0.9850 lr=1.52e-04
+  [afnov4_s42_phaseA E8 300/564] loss=0.0694 gsm=0.1592 esm=0.0925 ec=0.9828 lr=1.47e-04
+  [afnov4_s42_phaseA E8 400/564] loss=0.0652 gsm=0.1545 esm=0.0792 ec=0.9879 lr=1.43e-04
+  [afnov4_s42_phaseA E8 500/564] loss=0.0665 gsm=0.1475 esm=0.0902 ec=0.9827 lr=1.38e-04
+[afnov4_s42_phaseA] E8/16 (355s, peak 6.6 GB, ~47 min left)
+  train | loss=0.0697 gsmape=0.1543 esmape=0.0967 ecorr=0.9832
+  val   | score=0.9083  NormGlobalSMAPE=0.8990 NormEpisodeCorr=0.9612 NormEpisodeSMAPE=0.8645  (raw: gsm=0.2019 esm=0.2709 ec=0.9224)  (best=0.9113)
+  [afnov4_s42_phaseA E9 0/564] loss=0.0707 gsm=0.1496 esm=0.1016 ec=0.9808 lr=1.35e-04
+  [afnov4_s42_phaseA E9 100/564] loss=0.0572 gsm=0.1338 esm=0.0791 ec=0.9865 lr=1.31e-04
+  [afnov4_s42_phaseA E9 200/564] loss=0.0697 gsm=0.1535 esm=0.1097 ec=0.9854 lr=1.26e-04
+  [afnov4_s42_phaseA E9 300/564] loss=0.0658 gsm=0.1526 esm=0.0848 ec=0.9841 lr=1.22e-04
+  [afnov4_s42_phaseA E9 400/564] loss=0.0688 gsm=0.1482 esm=0.1051 ec=0.9763 lr=1.17e-04
+  [afnov4_s42_phaseA E9 500/564] loss=0.0693 gsm=0.1557 esm=0.1004 ec=0.9861 lr=1.12e-04
+[afnov4_s42_phaseA] E9/16 (355s, peak 6.6 GB, ~41 min left)
+  train | loss=0.0653 gsmape=0.1476 esmape=0.0892 ecorr=0.9852
+  val   | score=0.9073  NormGlobalSMAPE=0.8991 NormEpisodeCorr=0.9609 NormEpisodeSMAPE=0.8620  (raw: gsm=0.2018 esm=0.2760 ec=0.9217)  (best=0.9113)
+  [afnov4_s42_phaseA E10 0/564] loss=0.0678 gsm=0.1517 esm=0.0986 ec=0.9861 lr=1.09e-04
+  [afnov4_s42_phaseA E10 100/564] loss=0.0609 gsm=0.1444 esm=0.0803 ec=0.9857 lr=1.05e-04
+  [afnov4_s42_phaseA E10 200/564] loss=0.0652 gsm=0.1467 esm=0.0928 ec=0.9810 lr=1.00e-04
+  [afnov4_s42_phaseA E10 300/564] loss=0.0603 gsm=0.1371 esm=0.0800 ec=0.9869 lr=9.60e-05
+  [afnov4_s42_phaseA E10 400/564] loss=0.0623 gsm=0.1486 esm=0.0717 ec=0.9841 lr=9.15e-05
+  [afnov4_s42_phaseA E10 500/564] loss=0.0564 gsm=0.1322 esm=0.0784 ec=0.9891 lr=8.71e-05
+[afnov4_s42_phaseA] E10/16 (354s, peak 6.6 GB, ~35 min left)
+  train | loss=0.0621 gsmape=0.1421 esmape=0.0841 ecorr=0.9865
+  val   | score=0.9064  NormGlobalSMAPE=0.8991 NormEpisodeCorr=0.9604 NormEpisodeSMAPE=0.8596  (raw: gsm=0.2018 esm=0.2808 ec=0.9209)  (best=0.9113)
+  [afnov4_s42_phaseA E11 0/564] loss=0.0571 gsm=0.1289 esm=0.0873 ec=0.9882 lr=8.44e-05
+  [afnov4_s42_phaseA E11 100/564] loss=0.0639 gsm=0.1453 esm=0.0809 ec=0.9909 lr=8.01e-05
+  [afnov4_s42_phaseA E11 200/564] loss=0.0639 gsm=0.1461 esm=0.0782 ec=0.9882 lr=7.58e-05
+  [afnov4_s42_phaseA E11 300/564] loss=0.0605 gsm=0.1362 esm=0.0903 ec=0.9878 lr=7.16e-05
+  [afnov4_s42_phaseA E11 400/564] loss=0.0596 gsm=0.1324 esm=0.0808 ec=0.9880 lr=6.75e-05
+  [afnov4_s42_phaseA E11 500/564] loss=0.0581 gsm=0.1386 esm=0.0713 ec=0.9893 lr=6.35e-05
+[afnov4_s42_phaseA] E11/16 (355s, peak 6.6 GB, ~29 min left)
+  train | loss=0.0590 gsmape=0.1373 esmape=0.0780 ecorr=0.9880
+  val   | score=0.9055  NormGlobalSMAPE=0.8989 NormEpisodeCorr=0.9601 NormEpisodeSMAPE=0.8576  (raw: gsm=0.2022 esm=0.2847 ec=0.9202)  (best=0.9113)
+  [afnov4_s42_phaseA E12 0/564] loss=0.0575 gsm=0.1353 esm=0.0728 ec=0.9919 lr=6.10e-05
+  [afnov4_s42_phaseA E12 100/564] loss=0.0567 gsm=0.1338 esm=0.0698 ec=0.9871 lr=5.71e-05
+  [afnov4_s42_phaseA E12 200/564] loss=0.0631 gsm=0.1532 esm=0.0698 ec=0.9879 lr=5.33e-05
+  [afnov4_s42_phaseA E12 300/564] loss=0.0548 gsm=0.1275 esm=0.0795 ec=0.9894 lr=4.96e-05
+  [afnov4_s42_phaseA E12 400/564] loss=0.0605 gsm=0.1395 esm=0.0756 ec=0.9907 lr=4.60e-05
+  [afnov4_s42_phaseA E12 500/564] loss=0.0590 gsm=0.1329 esm=0.0897 ec=0.9870 lr=4.25e-05
+[afnov4_s42_phaseA] E12/16 (354s, peak 6.6 GB, ~23 min left)
+  train | loss=0.0569 gsmape=0.1339 esmape=0.0743 ecorr=0.9888
+  val   | score=0.9048  NormGlobalSMAPE=0.8987 NormEpisodeCorr=0.9597 NormEpisodeSMAPE=0.8559  (raw: gsm=0.2026 esm=0.2882 ec=0.9194)  (best=0.9113)
+  [afnov4_s42_phaseA E13 0/564] loss=0.0559 gsm=0.1291 esm=0.0789 ec=0.9880 lr=4.03e-05
+  [afnov4_s42_phaseA E13 100/564] loss=0.0487 gsm=0.1146 esm=0.0640 ec=0.9881 lr=3.70e-05
+  [afnov4_s42_phaseA E13 200/564] loss=0.0595 gsm=0.1383 esm=0.0809 ec=0.9915 lr=3.38e-05
+  [afnov4_s42_phaseA E13 300/564] loss=0.0564 gsm=0.1292 esm=0.0809 ec=0.9877 lr=3.08e-05
+  [afnov4_s42_phaseA E13 400/564] loss=0.0495 gsm=0.1191 esm=0.0713 ec=0.9918 lr=2.78e-05
+  [afnov4_s42_phaseA E13 500/564] loss=0.0517 gsm=0.1213 esm=0.0655 ec=0.9889 lr=2.50e-05
+[afnov4_s42_phaseA] E13/16 (354s, peak 6.6 GB, ~18 min left)
+  train | loss=0.0554 gsmape=0.1314 esmape=0.0714 ecorr=0.9894
+  val   | score=0.9042  NormGlobalSMAPE=0.8985 NormEpisodeCorr=0.9593 NormEpisodeSMAPE=0.8547  (raw: gsm=0.2031 esm=0.2906 ec=0.9186)  (best=0.9113)
+  [afnov4_s42_phaseA E14 0/564] loss=0.0577 gsm=0.1348 esm=0.0824 ec=0.9876 lr=2.33e-05
+  [afnov4_s42_phaseA E14 100/564] loss=0.0559 gsm=0.1367 esm=0.0690 ec=0.9917 lr=2.07e-05
+  [afnov4_s42_phaseA E14 200/564] loss=0.0572 gsm=0.1363 esm=0.0746 ec=0.9912 lr=1.82e-05
+  [afnov4_s42_phaseA E14 300/564] loss=0.0570 gsm=0.1322 esm=0.0774 ec=0.9906 lr=1.59e-05
+  [afnov4_s42_phaseA E14 400/564] loss=0.0556 gsm=0.1300 esm=0.0699 ec=0.9890 lr=1.38e-05
+  [afnov4_s42_phaseA E14 500/564] loss=0.0560 gsm=0.1351 esm=0.0645 ec=0.9894 lr=1.18e-05
+[afnov4_s42_phaseA] E14/16 (355s, peak 6.6 GB, ~12 min left)
+  train | loss=0.0544 gsmape=0.1298 esmape=0.0695 ecorr=0.9898
+  val   | score=0.9037  NormGlobalSMAPE=0.8983 NormEpisodeCorr=0.9590 NormEpisodeSMAPE=0.8538  (raw: gsm=0.2034 esm=0.2925 ec=0.9179)  (best=0.9113)
+  [afnov4_s42_phaseA E15 0/564] loss=0.0543 gsm=0.1333 esm=0.0649 ec=0.9866 lr=1.06e-05
+  [afnov4_s42_phaseA E15 100/564] loss=0.0508 gsm=0.1160 esm=0.0773 ec=0.9908 lr=8.79e-06
+  [afnov4_s42_phaseA E15 200/564] loss=0.0520 gsm=0.1241 esm=0.0664 ec=0.9893 lr=7.19e-06
+  [afnov4_s42_phaseA E15 300/564] loss=0.0535 gsm=0.1301 esm=0.0748 ec=0.9919 lr=5.74e-06
+  [afnov4_s42_phaseA E15 400/564] loss=0.0537 gsm=0.1279 esm=0.0716 ec=0.9912 lr=4.46e-06
+  [afnov4_s42_phaseA E15 500/564] loss=0.0529 gsm=0.1317 esm=0.0648 ec=0.9893 lr=3.34e-06
+[afnov4_s42_phaseA] E15/16 (355s, peak 6.6 GB, ~6 min left)
+  train | loss=0.0538 gsmape=0.1289 esmape=0.0685 ecorr=0.9901
+  val   | score=0.9034  NormGlobalSMAPE=0.8982 NormEpisodeCorr=0.9588 NormEpisodeSMAPE=0.8531  (raw: gsm=0.2036 esm=0.2938 ec=0.9176)  (best=0.9113)
+  [afnov4_s42_phaseA E16 0/564] loss=0.0546 gsm=0.1272 esm=0.0769 ec=0.9907 lr=2.70e-06
+  [afnov4_s42_phaseA E16 100/564] loss=0.0532 gsm=0.1286 esm=0.0618 ec=0.9885 lr=1.85e-06
+  [afnov4_s42_phaseA E16 200/564] loss=0.0494 gsm=0.1194 esm=0.0698 ec=0.9912 lr=1.16e-06
+  [afnov4_s42_phaseA E16 300/564] loss=0.0504 gsm=0.1219 esm=0.0709 ec=0.9927 lr=6.38e-07
+  [afnov4_s42_phaseA E16 400/564] loss=0.0548 gsm=0.1326 esm=0.0724 ec=0.9908 lr=2.83e-07
+  [afnov4_s42_phaseA E16 500/564] loss=0.0546 gsm=0.1354 esm=0.0649 ec=0.9907 lr=9.48e-08
+[afnov4_s42_phaseA] E16/16 (355s, peak 6.6 GB, ~0 min left)
+  train | loss=0.0536 gsmape=0.1285 esmape=0.0680 ecorr=0.9901
+  val   | score=0.9031  NormGlobalSMAPE=0.8981 NormEpisodeCorr=0.9586 NormEpisodeSMAPE=0.8527  (raw: gsm=0.2038 esm=0.2947 ec=0.9172)  (best=0.9113)
+============================================================ 
+STEP 6: evaluate the best epoch + test inference
+ ============================================================
+  best epoch 4: val score 0.9113 (gsm 0.2118, esm 0.2466, ec 0.9262)
+  AFNO V4 reference: val 0.9110 -> difference +0.0003
+  preds.npy written  range=[0.00,1681.97]  mean=37.131
+  summary.json written; status: complete
+seed 42 finished
+============================================================ 
+STEP 0: environment
+ ============================================================
+GPU: Tesla T4  sm_75  15.6 GB  torch 2.11.0+cu130
+  data   : /kaggle/input/competitions/anrf-aise-hack-phase-2-theme-2-pollution-forecasting-iitd/aisehack-theme-2
+  V4 out : /kaggle/input/notebooks/imvetri0/afno-v4
+  resume : None
+============================================================ 
+STEP 1: stats + episode masks (from the V4 output)
+ ============================================================
+  stats from: /kaggle/input/notebooks/imvetri0/afno-v4/stats.npz
+  APRIL_16: T=715  ep_ratio=0.0196
+  JULY_16: T=739  ep_ratio=0.0184
+  OCT_16: T=739  ep_ratio=0.0192
+  DEC_16: T=739  ep_ratio=0.0228
+============================================================ 
+STEP 2: datasets
+ ============================================================
+  train: 2257 windows  ep_density mean=0.0209
+  val hour estimation: <=1h 0.977
+  val: 214 windows  ep_density mean=0.0182
+  test start-hour histogram: [16, 0, 19, 0, 13, 7, 10, 10, 8, 10, 9, 8, 8, 12, 5, 15, 9, 9, 9, 6, 12, 7, 12, 4]
+============================================================ 
+STEP 3: pipeline check (V4 checkpoint on this validation set)
+ ============================================================
+  V4 seed-42 checkpoint: logged val 0.9110, re-evaluated here 0.9106 (diff -0.00045, tolerance 0.002)
+============================================================ 
+STEP 4: build afnov4
+ ============================================================
+  afnov4 params: 6,980,033 (6.98M)
+  output (1, 16, 140, 124); at init it equals persistence (max diff 0.00e+00)
+  micro-batch 4: peak 6.51 GB of 15.6 GB -> ok
+============================================================ 
+STEP 5: train afnov4_s1337_phaseA
+ ============================================================
+[afnov4_s1337_phaseA] 564 optimizer steps per epoch, micro-batch 4 x 1
+  [afnov4_s1337_phaseA E1 0/564] loss=0.1995 gsm=0.2859 esm=0.4911 ec=0.9549 lr=1.25e-05
+  [afnov4_s1337_phaseA E1 100/564] loss=0.1689 gsm=0.2745 esm=0.2899 ec=0.9008 lr=4.08e-05
+  [afnov4_s1337_phaseA E1 200/564] loss=0.1969 gsm=0.2882 esm=0.2941 ec=0.8166 lr=1.11e-04
+  [afnov4_s1337_phaseA E1 300/564] loss=0.1547 gsm=0.2809 esm=0.2406 ec=0.9319 lr=1.91e-04
+  [afnov4_s1337_phaseA E1 400/564] loss=0.1425 gsm=0.2622 esm=0.2101 ec=0.9463 lr=2.43e-04
+  [afnov4_s1337_phaseA E1 500/564] loss=0.1581 gsm=0.2613 esm=0.2758 ec=0.9318 lr=2.50e-04
+[afnov4_s1337_phaseA] E1/16 (348s, peak 6.6 GB, ~87 min left)
+  train | loss=0.1818 gsmape=0.2744 esmape=0.3359 ecorr=0.8886
+  val   | score=0.8973  NormGlobalSMAPE=0.8690 NormEpisodeCorr=0.9567 NormEpisodeSMAPE=0.8662  (raw: gsm=0.2621 esm=0.2677 ec=0.9135)  *BEST -> saved*
+  [afnov4_s1337_phaseA E2 0/564] loss=0.1276 gsm=0.2255 esm=0.2070 ec=0.9248 lr=2.50e-04
+  [afnov4_s1337_phaseA E2 100/564] loss=0.1363 gsm=0.2456 esm=0.2204 ec=0.9510 lr=2.50e-04
+  [afnov4_s1337_phaseA E2 200/564] loss=0.1549 gsm=0.2601 esm=0.2484 ec=0.9260 lr=2.49e-04
+  [afnov4_s1337_phaseA E2 300/564] loss=0.1274 gsm=0.2294 esm=0.2100 ec=0.9495 lr=2.49e-04
+  [afnov4_s1337_phaseA E2 400/564] loss=0.1362 gsm=0.2442 esm=0.2420 ec=0.9665 lr=2.48e-04
+  [afnov4_s1337_phaseA E2 500/564] loss=0.1275 gsm=0.2324 esm=0.1932 ec=0.9350 lr=2.47e-04
+[afnov4_s1337_phaseA] E2/16 (350s, peak 6.6 GB, ~81 min left)
+  train | loss=0.1362 gsmape=0.2394 esmape=0.2251 ecorr=0.9397
+  val   | score=0.9076  NormGlobalSMAPE=0.8827 NormEpisodeCorr=0.9626 NormEpisodeSMAPE=0.8774  (raw: gsm=0.2345 esm=0.2451 ec=0.9253)  *BEST -> saved*
+  [afnov4_s1337_phaseA E3 0/564] loss=0.1090 gsm=0.2162 esm=0.1543 ec=0.9566 lr=2.46e-04
+  [afnov4_s1337_phaseA E3 100/564] loss=0.1324 gsm=0.2277 esm=0.2167 ec=0.9232 lr=2.45e-04
+  [afnov4_s1337_phaseA E3 200/564] loss=0.1055 gsm=0.2076 esm=0.1449 ec=0.9538 lr=2.44e-04
+  [afnov4_s1337_phaseA E3 300/564] loss=0.1206 gsm=0.2245 esm=0.1995 ec=0.9619 lr=2.42e-04
+  [afnov4_s1337_phaseA E3 400/564] loss=0.1118 gsm=0.1943 esm=0.2016 ec=0.9579 lr=2.40e-04
+  [afnov4_s1337_phaseA E3 500/564] loss=0.0963 gsm=0.1915 esm=0.1343 ec=0.9595 lr=2.39e-04
+[afnov4_s1337_phaseA] E3/16 (352s, peak 6.6 GB, ~76 min left)
+  train | loss=0.1149 gsmape=0.2146 esmape=0.1829 ecorr=0.9574
+  val   | score=0.9108  NormGlobalSMAPE=0.8899 NormEpisodeCorr=0.9643 NormEpisodeSMAPE=0.8781  (raw: gsm=0.2201 esm=0.2438 ec=0.9286)  *BEST -> saved*
+  [afnov4_s1337_phaseA E4 0/564] loss=0.1092 gsm=0.2185 esm=0.1511 ec=0.9646 lr=2.37e-04
+  [afnov4_s1337_phaseA E4 100/564] loss=0.1117 gsm=0.2202 esm=0.1642 ec=0.9673 lr=2.35e-04
+  [afnov4_s1337_phaseA E4 200/564] loss=0.0963 gsm=0.1832 esm=0.1468 ec=0.9533 lr=2.33e-04
+  [afnov4_s1337_phaseA E4 300/564] loss=0.1094 gsm=0.2104 esm=0.1722 ec=0.9707 lr=2.31e-04
+  [afnov4_s1337_phaseA E4 400/564] loss=0.1085 gsm=0.2129 esm=0.1695 ec=0.9608 lr=2.28e-04
+  [afnov4_s1337_phaseA E4 500/564] loss=0.0922 gsm=0.1874 esm=0.1456 ec=0.9760 lr=2.25e-04
+[afnov4_s1337_phaseA] E4/16 (352s, peak 6.6 GB, ~70 min left)
+  train | loss=0.1004 gsmape=0.1973 esmape=0.1529 ecorr=0.9669
+  val   | score=0.9117  NormGlobalSMAPE=0.8938 NormEpisodeCorr=0.9647 NormEpisodeSMAPE=0.8768  (raw: gsm=0.2125 esm=0.2465 ec=0.9293)  *BEST -> saved*
+  [afnov4_s1337_phaseA E5 0/564] loss=0.1018 gsm=0.2043 esm=0.1632 ec=0.9668 lr=2.24e-04
+  [afnov4_s1337_phaseA E5 100/564] loss=0.0909 gsm=0.1835 esm=0.1567 ec=0.9778 lr=2.21e-04
+  [afnov4_s1337_phaseA E5 200/564] loss=0.0918 gsm=0.1920 esm=0.1372 ec=0.9853 lr=2.18e-04
+  [afnov4_s1337_phaseA E5 300/564] loss=0.0925 gsm=0.1902 esm=0.1473 ec=0.9766 lr=2.15e-04
+  [afnov4_s1337_phaseA E5 400/564] loss=0.0812 gsm=0.1788 esm=0.1023 ec=0.9841 lr=2.11e-04
+  [afnov4_s1337_phaseA E5 500/564] loss=0.0828 gsm=0.1675 esm=0.1330 ec=0.9811 lr=2.08e-04
+[afnov4_s1337_phaseA] E5/16 (352s, peak 6.6 GB, ~64 min left)
+  train | loss=0.0893 gsmape=0.1832 esmape=0.1305 ecorr=0.9732
+  val   | score=0.9114  NormGlobalSMAPE=0.8960 NormEpisodeCorr=0.9641 NormEpisodeSMAPE=0.8741  (raw: gsm=0.2080 esm=0.2519 ec=0.9282)  (best=0.9117)
+  [afnov4_s1337_phaseA E6 0/564] loss=0.0827 gsm=0.1740 esm=0.1333 ec=0.9830 lr=2.06e-04
+  [afnov4_s1337_phaseA E6 100/564] loss=0.0849 gsm=0.1777 esm=0.1147 ec=0.9747 lr=2.02e-04
+  [afnov4_s1337_phaseA E6 200/564] loss=0.0855 gsm=0.1843 esm=0.1103 ec=0.9728 lr=1.99e-04
+  [afnov4_s1337_phaseA E6 300/564] loss=0.0837 gsm=0.1739 esm=0.1329 ec=0.9831 lr=1.95e-04
+  [afnov4_s1337_phaseA E6 400/564] loss=0.0766 gsm=0.1653 esm=0.1009 ec=0.9750 lr=1.91e-04
+  [afnov4_s1337_phaseA E6 500/564] loss=0.0738 gsm=0.1640 esm=0.0976 ec=0.9847 lr=1.87e-04
+[afnov4_s1337_phaseA] E6/16 (353s, peak 6.6 GB, ~59 min left)
+  train | loss=0.0810 gsmape=0.1715 esmape=0.1157 ecorr=0.9779
+  val   | score=0.9102  NormGlobalSMAPE=0.8974 NormEpisodeCorr=0.9636 NormEpisodeSMAPE=0.8695  (raw: gsm=0.2053 esm=0.2610 ec=0.9272)  (best=0.9117)
+  [afnov4_s1337_phaseA E7 0/564] loss=0.0752 gsm=0.1568 esm=0.1091 ec=0.9740 lr=1.84e-04
+  [afnov4_s1337_phaseA E7 100/564] loss=0.0674 gsm=0.1509 esm=0.0922 ec=0.9830 lr=1.80e-04
+  [afnov4_s1337_phaseA E7 200/564] loss=0.0812 gsm=0.1722 esm=0.1111 ec=0.9712 lr=1.76e-04
+  [afnov4_s1337_phaseA E7 300/564] loss=0.0815 gsm=0.1693 esm=0.1333 ec=0.9762 lr=1.72e-04
+  [afnov4_s1337_phaseA E7 400/564] loss=0.0747 gsm=0.1691 esm=0.0911 ec=0.9855 lr=1.68e-04
+  [afnov4_s1337_phaseA E7 500/564] loss=0.0776 gsm=0.1675 esm=0.1159 ec=0.9794 lr=1.63e-04
+[afnov4_s1337_phaseA] E7/16 (353s, peak 6.6 GB, ~53 min left)
+  train | loss=0.0745 gsmape=0.1617 esmape=0.1049 ecorr=0.9810
+  val   | score=0.9087  NormGlobalSMAPE=0.8984 NormEpisodeCorr=0.9633 NormEpisodeSMAPE=0.8646  (raw: gsm=0.2032 esm=0.2709 ec=0.9265)  (best=0.9117)
+  [afnov4_s1337_phaseA E8 0/564] loss=0.0780 gsm=0.1689 esm=0.1123 ec=0.9812 lr=1.61e-04
+  [afnov4_s1337_phaseA E8 100/564] loss=0.0695 gsm=0.1506 esm=0.0991 ec=0.9784 lr=1.56e-04
+  [afnov4_s1337_phaseA E8 200/564] loss=0.0758 gsm=0.1734 esm=0.0983 ec=0.9828 lr=1.52e-04
+  [afnov4_s1337_phaseA E8 300/564] loss=0.0771 gsm=0.1615 esm=0.1214 ec=0.9831 lr=1.47e-04
+  [afnov4_s1337_phaseA E8 400/564] loss=0.0665 gsm=0.1546 esm=0.0829 ec=0.9877 lr=1.43e-04
+  [afnov4_s1337_phaseA E8 500/564] loss=0.0663 gsm=0.1501 esm=0.0902 ec=0.9844 lr=1.38e-04
+[afnov4_s1337_phaseA] E8/16 (354s, peak 6.6 GB, ~47 min left)
+  train | loss=0.0691 gsmape=0.1535 esmape=0.0958 ecorr=0.9836
+  val   | score=0.9071  NormGlobalSMAPE=0.8985 NormEpisodeCorr=0.9625 NormEpisodeSMAPE=0.8603  (raw: gsm=0.2030 esm=0.2795 ec=0.9250)  (best=0.9117)
+  [afnov4_s1337_phaseA E9 0/564] loss=0.0723 gsm=0.1627 esm=0.0883 ec=0.9815 lr=1.35e-04
+  [afnov4_s1337_phaseA E9 100/564] loss=0.0630 gsm=0.1436 esm=0.0925 ec=0.9891 lr=1.31e-04
+  [afnov4_s1337_phaseA E9 200/564] loss=0.0636 gsm=0.1446 esm=0.0864 ec=0.9879 lr=1.26e-04
+  [afnov4_s1337_phaseA E9 300/564] loss=0.0617 gsm=0.1446 esm=0.0711 ec=0.9836 lr=1.22e-04
+  [afnov4_s1337_phaseA E9 400/564] loss=0.0727 gsm=0.1651 esm=0.0888 ec=0.9850 lr=1.17e-04
+  [afnov4_s1337_phaseA E9 500/564] loss=0.0640 gsm=0.1484 esm=0.0732 ec=0.9846 lr=1.12e-04
+[afnov4_s1337_phaseA] E9/16 (355s, peak 6.6 GB, ~41 min left)
+  train | loss=0.0647 gsmape=0.1465 esmape=0.0884 ecorr=0.9855
+  val   | score=0.9057  NormGlobalSMAPE=0.8983 NormEpisodeCorr=0.9620 NormEpisodeSMAPE=0.8567  (raw: gsm=0.2035 esm=0.2866 ec=0.9240)  (best=0.9117)
+  [afnov4_s1337_phaseA E10 0/564] loss=0.0560 gsm=0.1240 esm=0.0844 ec=0.9890 lr=1.09e-04
+  [afnov4_s1337_phaseA E10 100/564] loss=0.0601 gsm=0.1432 esm=0.0725 ec=0.9912 lr=1.05e-04
+  [afnov4_s1337_phaseA E10 200/564] loss=0.0556 gsm=0.1243 esm=0.0841 ec=0.9878 lr=1.00e-04
+  [afnov4_s1337_phaseA E10 300/564] loss=0.0582 gsm=0.1336 esm=0.0825 ec=0.9891 lr=9.60e-05
+  [afnov4_s1337_phaseA E10 400/564] loss=0.0673 gsm=0.1554 esm=0.0968 ec=0.9873 lr=9.15e-05
+  [afnov4_s1337_phaseA E10 500/564] loss=0.0599 gsm=0.1355 esm=0.0881 ec=0.9864 lr=8.71e-05
+[afnov4_s1337_phaseA] E10/16 (354s, peak 6.6 GB, ~35 min left)
+  train | loss=0.0612 gsmape=0.1409 esmape=0.0821 ecorr=0.9871
+  val   | score=0.9045  NormGlobalSMAPE=0.8980 NormEpisodeCorr=0.9613 NormEpisodeSMAPE=0.8540  (raw: gsm=0.2039 esm=0.2920 ec=0.9226)  (best=0.9117)
+  [afnov4_s1337_phaseA E11 0/564] loss=0.0538 gsm=0.1280 esm=0.0716 ec=0.9888 lr=8.44e-05
+  [afnov4_s1337_phaseA E11 100/564] loss=0.0632 gsm=0.1505 esm=0.0668 ec=0.9845 lr=8.01e-05
+  [afnov4_s1337_phaseA E11 200/564] loss=0.0612 gsm=0.1420 esm=0.0818 ec=0.9857 lr=7.58e-05
+  [afnov4_s1337_phaseA E11 300/564] loss=0.0534 gsm=0.1255 esm=0.0652 ec=0.9900 lr=7.16e-05
+  [afnov4_s1337_phaseA E11 400/564] loss=0.0579 gsm=0.1328 esm=0.0801 ec=0.9872 lr=6.75e-05
+  [afnov4_s1337_phaseA E11 500/564] loss=0.0539 gsm=0.1278 esm=0.0713 ec=0.9872 lr=6.35e-05
+[afnov4_s1337_phaseA] E11/16 (355s, peak 6.6 GB, ~29 min left)
+  train | loss=0.0585 gsmape=0.1365 esmape=0.0773 ecorr=0.9883
+  val   | score=0.9034  NormGlobalSMAPE=0.8978 NormEpisodeCorr=0.9608 NormEpisodeSMAPE=0.8516  (raw: gsm=0.2044 esm=0.2968 ec=0.9217)  (best=0.9117)
+  [afnov4_s1337_phaseA E12 0/564] loss=0.0577 gsm=0.1298 esm=0.0863 ec=0.9889 lr=6.10e-05
+  [afnov4_s1337_phaseA E12 100/564] loss=0.0583 gsm=0.1377 esm=0.0751 ec=0.9844 lr=5.71e-05
+  [afnov4_s1337_phaseA E12 200/564] loss=0.0575 gsm=0.1335 esm=0.0788 ec=0.9908 lr=5.33e-05
+  [afnov4_s1337_phaseA E12 300/564] loss=0.0555 gsm=0.1316 esm=0.0698 ec=0.9862 lr=4.96e-05
+  [afnov4_s1337_phaseA E12 400/564] loss=0.0592 gsm=0.1408 esm=0.0601 ec=0.9887 lr=4.60e-05
+  [afnov4_s1337_phaseA E12 500/564] loss=0.0592 gsm=0.1383 esm=0.0857 ec=0.9886 lr=4.25e-05
+[afnov4_s1337_phaseA] E12/16 (355s, peak 6.6 GB, ~24 min left)
+  train | loss=0.0563 gsmape=0.1330 esmape=0.0733 ecorr=0.9891
+  val   | score=0.9024  NormGlobalSMAPE=0.8976 NormEpisodeCorr=0.9603 NormEpisodeSMAPE=0.8494  (raw: gsm=0.2047 esm=0.3013 ec=0.9205)  (best=0.9117)
+  [afnov4_s1337_phaseA E13 0/564] loss=0.0454 gsm=0.1116 esm=0.0555 ec=0.9906 lr=4.03e-05
+  [afnov4_s1337_phaseA E13 100/564] loss=0.0588 gsm=0.1408 esm=0.0702 ec=0.9881 lr=3.70e-05
+  [afnov4_s1337_phaseA E13 200/564] loss=0.0583 gsm=0.1369 esm=0.0738 ec=0.9901 lr=3.38e-05
+  [afnov4_s1337_phaseA E13 300/564] loss=0.0569 gsm=0.1359 esm=0.0745 ec=0.9874 lr=3.08e-05
+  [afnov4_s1337_phaseA E13 400/564] loss=0.0572 gsm=0.1416 esm=0.0675 ec=0.9925 lr=2.78e-05
+  [afnov4_s1337_phaseA E13 500/564] loss=0.0522 gsm=0.1238 esm=0.0714 ec=0.9907 lr=2.50e-05
+[afnov4_s1337_phaseA] E13/16 (354s, peak 6.6 GB, ~18 min left)
+  train | loss=0.0548 gsmape=0.1305 esmape=0.0704 ecorr=0.9897
+  val   | score=0.9017  NormGlobalSMAPE=0.8974 NormEpisodeCorr=0.9599 NormEpisodeSMAPE=0.8478  (raw: gsm=0.2052 esm=0.3044 ec=0.9198)  (best=0.9117)
+  [afnov4_s1337_phaseA E14 0/564] loss=0.0473 gsm=0.1151 esm=0.0649 ec=0.9921 lr=2.33e-05
+  [afnov4_s1337_phaseA E14 100/564] loss=0.0537 gsm=0.1250 esm=0.0798 ec=0.9895 lr=2.07e-05
+  [afnov4_s1337_phaseA E14 200/564] loss=0.0576 gsm=0.1359 esm=0.0832 ec=0.9870 lr=1.82e-05
+  [afnov4_s1337_phaseA E14 300/564] loss=0.0536 gsm=0.1298 esm=0.0681 ec=0.9895 lr=1.59e-05
+  [afnov4_s1337_phaseA E14 400/564] loss=0.0579 gsm=0.1359 esm=0.0791 ec=0.9893 lr=1.38e-05
+  [afnov4_s1337_phaseA E14 500/564] loss=0.0546 gsm=0.1294 esm=0.0722 ec=0.9898 lr=1.18e-05
+[afnov4_s1337_phaseA] E14/16 (355s, peak 6.6 GB, ~12 min left)
+  train | loss=0.0538 gsmape=0.1290 esmape=0.0685 ecorr=0.9902
+  val   | score=0.9011  NormGlobalSMAPE=0.8972 NormEpisodeCorr=0.9595 NormEpisodeSMAPE=0.8464  (raw: gsm=0.2055 esm=0.3073 ec=0.9191)  (best=0.9117)
+  [afnov4_s1337_phaseA E15 0/564] loss=0.0495 gsm=0.1137 esm=0.0759 ec=0.9889 lr=1.06e-05
+  [afnov4_s1337_phaseA E15 100/564] loss=0.0524 gsm=0.1222 esm=0.0706 ec=0.9906 lr=8.79e-06
+  [afnov4_s1337_phaseA E15 200/564] loss=0.0544 gsm=0.1322 esm=0.0677 ec=0.9894 lr=7.19e-06
+  [afnov4_s1337_phaseA E15 300/564] loss=0.0581 gsm=0.1370 esm=0.0826 ec=0.9887 lr=5.74e-06
+  [afnov4_s1337_phaseA E15 400/564] loss=0.0547 gsm=0.1300 esm=0.0791 ec=0.9912 lr=4.46e-06
+  [afnov4_s1337_phaseA E15 500/564] loss=0.0568 gsm=0.1330 esm=0.0772 ec=0.9868 lr=3.34e-06
+[afnov4_s1337_phaseA] E15/16 (355s, peak 6.6 GB, ~6 min left)
+  train | loss=0.0533 gsmape=0.1281 esmape=0.0673 ecorr=0.9904
+  val   | score=0.9006  NormGlobalSMAPE=0.8971 NormEpisodeCorr=0.9593 NormEpisodeSMAPE=0.8455  (raw: gsm=0.2058 esm=0.3091 ec=0.9187)  (best=0.9117)
+  [afnov4_s1337_phaseA E16 0/564] loss=0.0567 gsm=0.1325 esm=0.0733 ec=0.9919 lr=2.70e-06
+  [afnov4_s1337_phaseA E16 100/564] loss=0.0500 gsm=0.1234 esm=0.0625 ec=0.9925 lr=1.85e-06
+  [afnov4_s1337_phaseA E16 200/564] loss=0.0520 gsm=0.1240 esm=0.0704 ec=0.9908 lr=1.16e-06
+  [afnov4_s1337_phaseA E16 300/564] loss=0.0523 gsm=0.1267 esm=0.0651 ec=0.9922 lr=6.38e-07
+  [afnov4_s1337_phaseA E16 400/564] loss=0.0576 gsm=0.1371 esm=0.0793 ec=0.9896 lr=2.83e-07
+  [afnov4_s1337_phaseA E16 500/564] loss=0.0474 gsm=0.1202 esm=0.0542 ec=0.9907 lr=9.48e-08
+[afnov4_s1337_phaseA] E16/16 (355s, peak 6.6 GB, ~0 min left)
+  train | loss=0.0530 gsmape=0.1277 esmape=0.0667 ecorr=0.9905
+  val   | score=0.9004  NormGlobalSMAPE=0.8970 NormEpisodeCorr=0.9592 NormEpisodeSMAPE=0.8450  (raw: gsm=0.2061 esm=0.3100 ec=0.9184)  (best=0.9117)
+============================================================ 
+STEP 6: evaluate the best epoch + test inference
+ ============================================================
+  best epoch 4: val score 0.9117 (gsm 0.2125, esm 0.2465, ec 0.9293)
+  AFNO V4 reference: val 0.9110 -> difference +0.0007
+  preds.npy written  range=[0.00,1775.70]  mean=36.967
+  summary.json written; status: complete
+seed 1337 finished
+============================================================ 
+STEP 0: environment
+ ============================================================
+GPU: Tesla T4  sm_75  15.6 GB  torch 2.11.0+cu130
+  data   : /kaggle/input/competitions/anrf-aise-hack-phase-2-theme-2-pollution-forecasting-iitd/aisehack-theme-2
+  V4 out : /kaggle/input/notebooks/imvetri0/afno-v4
+  resume : None
+============================================================ 
+STEP 1: stats + episode masks (from the V4 output)
+ ============================================================
+  stats from: /kaggle/input/notebooks/imvetri0/afno-v4/stats.npz
+  APRIL_16: T=715  ep_ratio=0.0196
+  JULY_16: T=739  ep_ratio=0.0184
+  OCT_16: T=739  ep_ratio=0.0192
+  DEC_16: T=739  ep_ratio=0.0228
+============================================================ 
+STEP 2: datasets
+ ============================================================
+  train: 2257 windows  ep_density mean=0.0209
+  val hour estimation: <=1h 0.977
+  val: 214 windows  ep_density mean=0.0182
+  test start-hour histogram: [16, 0, 19, 0, 13, 7, 10, 10, 8, 10, 9, 8, 8, 12, 5, 15, 9, 9, 9, 6, 12, 7, 12, 4]
+============================================================ 
+STEP 3: pipeline check (V4 checkpoint on this validation set)
+ ============================================================
+  V4 seed-42 checkpoint: logged val 0.9110, re-evaluated here 0.9106 (diff -0.00045, tolerance 0.002)
+============================================================ 
+STEP 4: build afnov4
+ ============================================================
+  afnov4 params: 6,980,033 (6.98M)
+  output (1, 16, 140, 124); at init it equals persistence (max diff 0.00e+00)
+  micro-batch 4: peak 6.51 GB of 15.6 GB -> ok
+============================================================ 
+STEP 5: train afnov4_s1_phaseA
+ ============================================================
+[afnov4_s1_phaseA] 564 optimizer steps per epoch, micro-batch 4 x 1
+  [afnov4_s1_phaseA E1 0/564] loss=0.2521 gsm=0.3116 esm=0.4912 ec=0.7855 lr=1.25e-05
+  [afnov4_s1_phaseA E1 100/564] loss=0.2066 gsm=0.2997 esm=0.4450 ec=0.9189 lr=4.08e-05
+  [afnov4_s1_phaseA E1 200/564] loss=0.1837 gsm=0.3035 esm=0.3010 ec=0.8985 lr=1.11e-04
+  [afnov4_s1_phaseA E1 300/564] loss=0.1780 gsm=0.3096 esm=0.2794 ec=0.9465 lr=1.91e-04
+  [afnov4_s1_phaseA E1 400/564] loss=0.1732 gsm=0.2687 esm=0.3419 ec=0.9209 lr=2.43e-04
+  [afnov4_s1_phaseA E1 500/564] loss=0.1668 gsm=0.2560 esm=0.3572 ec=0.9335 lr=2.50e-04
+[afnov4_s1_phaseA] E1/16 (349s, peak 6.6 GB, ~87 min left)
+  train | loss=0.1830 gsmape=0.2751 esmape=0.3391 ecorr=0.8873
+  val   | score=0.8991  NormGlobalSMAPE=0.8693 NormEpisodeCorr=0.9569 NormEpisodeSMAPE=0.8710  (raw: gsm=0.2614 esm=0.2580 ec=0.9138)  *BEST -> saved*
+  [afnov4_s1_phaseA E2 0/564] loss=0.1494 gsm=0.2465 esm=0.2808 ec=0.9240 lr=2.50e-04
+  [afnov4_s1_phaseA E2 100/564] loss=0.1246 gsm=0.2297 esm=0.2107 ec=0.9508 lr=2.50e-04
+  [afnov4_s1_phaseA E2 200/564] loss=0.1294 gsm=0.2385 esm=0.1847 ec=0.9390 lr=2.49e-04
+  [afnov4_s1_phaseA E2 300/564] loss=0.1284 gsm=0.2335 esm=0.2163 ec=0.9632 lr=2.49e-04
+  [afnov4_s1_phaseA E2 400/564] loss=0.1236 gsm=0.2286 esm=0.1678 ec=0.9433 lr=2.48e-04
+  [afnov4_s1_phaseA E2 500/564] loss=0.1393 gsm=0.2240 esm=0.2146 ec=0.8919 lr=2.47e-04
+[afnov4_s1_phaseA] E2/16 (350s, peak 6.6 GB, ~82 min left)
+  train | loss=0.1357 gsmape=0.2381 esmape=0.2239 ecorr=0.9398
+  val   | score=0.9088  NormGlobalSMAPE=0.8839 NormEpisodeCorr=0.9632 NormEpisodeSMAPE=0.8793  (raw: gsm=0.2321 esm=0.2413 ec=0.9263)  *BEST -> saved*
+  [afnov4_s1_phaseA E3 0/564] loss=0.1202 gsm=0.2127 esm=0.2115 ec=0.9472 lr=2.46e-04
+  [afnov4_s1_phaseA E3 100/564] loss=0.0993 gsm=0.2015 esm=0.1436 ec=0.9704 lr=2.45e-04
+  [afnov4_s1_phaseA E3 200/564] loss=0.1135 gsm=0.2107 esm=0.1953 ec=0.9691 lr=2.44e-04
+  [afnov4_s1_phaseA E3 300/564] loss=0.1362 gsm=0.2630 esm=0.1758 ec=0.9638 lr=2.42e-04
+  [afnov4_s1_phaseA E3 400/564] loss=0.1240 gsm=0.2299 esm=0.1783 ec=0.9447 lr=2.40e-04
+  [afnov4_s1_phaseA E3 500/564] loss=0.1157 gsm=0.2200 esm=0.1672 ec=0.9529 lr=2.39e-04
+[afnov4_s1_phaseA] E3/16 (350s, peak 6.6 GB, ~76 min left)
+  train | loss=0.1144 gsmape=0.2137 esmape=0.1817 ecorr=0.9574
+  val   | score=0.9118  NormGlobalSMAPE=0.8907 NormEpisodeCorr=0.9641 NormEpisodeSMAPE=0.8805  (raw: gsm=0.2186 esm=0.2390 ec=0.9282)  *BEST -> saved*
+  [afnov4_s1_phaseA E4 0/564] loss=0.1126 gsm=0.2109 esm=0.1815 ec=0.9581 lr=2.37e-04
+  [afnov4_s1_phaseA E4 100/564] loss=0.1096 gsm=0.2028 esm=0.1748 ec=0.9561 lr=2.35e-04
+  [afnov4_s1_phaseA E4 200/564] loss=0.1038 gsm=0.2033 esm=0.1607 ec=0.9764 lr=2.33e-04
+  [afnov4_s1_phaseA E4 300/564] loss=0.0920 gsm=0.1829 esm=0.1137 ec=0.9616 lr=2.31e-04
+  [afnov4_s1_phaseA E4 400/564] loss=0.0909 gsm=0.1796 esm=0.1315 ec=0.9700 lr=2.28e-04
+  [afnov4_s1_phaseA E4 500/564] loss=0.0992 gsm=0.1805 esm=0.1964 ec=0.9712 lr=2.25e-04
+[afnov4_s1_phaseA] E4/16 (351s, peak 6.6 GB, ~70 min left)
+  train | loss=0.1004 gsmape=0.1971 esmape=0.1533 ecorr=0.9666
+  val   | score=0.9128  NormGlobalSMAPE=0.8947 NormEpisodeCorr=0.9647 NormEpisodeSMAPE=0.8790  (raw: gsm=0.2106 esm=0.2419 ec=0.9293)  *BEST -> saved*
+  [afnov4_s1_phaseA E5 0/564] loss=0.0906 gsm=0.1883 esm=0.1324 ec=0.9723 lr=2.24e-04
+  [afnov4_s1_phaseA E5 100/564] loss=0.1045 gsm=0.2164 esm=0.1530 ec=0.9727 lr=2.21e-04
+  [afnov4_s1_phaseA E5 200/564] loss=0.0758 gsm=0.1621 esm=0.1149 ec=0.9802 lr=2.18e-04
+  [afnov4_s1_phaseA E5 300/564] loss=0.0899 gsm=0.1813 esm=0.1397 ec=0.9761 lr=2.15e-04
+  [afnov4_s1_phaseA E5 400/564] loss=0.0875 gsm=0.1838 esm=0.1119 ec=0.9683 lr=2.11e-04
+  [afnov4_s1_phaseA E5 500/564] loss=0.0866 gsm=0.1772 esm=0.1327 ec=0.9735 lr=2.08e-04
+[afnov4_s1_phaseA] E5/16 (353s, peak 6.6 GB, ~64 min left)
+  train | loss=0.0899 gsmape=0.1834 esmape=0.1335 ecorr=0.9730
+  val   | score=0.9124  NormGlobalSMAPE=0.8967 NormEpisodeCorr=0.9646 NormEpisodeSMAPE=0.8759  (raw: gsm=0.2067 esm=0.2482 ec=0.9292)  (best=0.9128)
+  [afnov4_s1_phaseA E6 0/564] loss=0.0867 gsm=0.1788 esm=0.1192 ec=0.9682 lr=2.06e-04
+  [afnov4_s1_phaseA E6 100/564] loss=0.0871 gsm=0.1838 esm=0.1124 ec=0.9685 lr=2.02e-04
+  [afnov4_s1_phaseA E6 200/564] loss=0.0680 gsm=0.1507 esm=0.1020 ec=0.9832 lr=1.99e-04
+  [afnov4_s1_phaseA E6 300/564] loss=0.0896 gsm=0.1928 esm=0.1061 ec=0.9746 lr=1.95e-04
+  [afnov4_s1_phaseA E6 400/564] loss=0.0863 gsm=0.1845 esm=0.1070 ec=0.9676 lr=1.91e-04
+  [afnov4_s1_phaseA E6 500/564] loss=0.0742 gsm=0.1596 esm=0.1105 ec=0.9780 lr=1.87e-04
+[afnov4_s1_phaseA] E6/16 (353s, peak 6.6 GB, ~58 min left)
+  train | loss=0.0816 gsmape=0.1722 esmape=0.1177 ecorr=0.9776
+  val   | score=0.9114  NormGlobalSMAPE=0.8980 NormEpisodeCorr=0.9641 NormEpisodeSMAPE=0.8723  (raw: gsm=0.2040 esm=0.2555 ec=0.9281)  (best=0.9128)
+  [afnov4_s1_phaseA E7 0/564] loss=0.0796 gsm=0.1734 esm=0.1021 ec=0.9801 lr=1.84e-04
+  [afnov4_s1_phaseA E7 100/564] loss=0.0891 gsm=0.1668 esm=0.1702 ec=0.9658 lr=1.80e-04
+  [afnov4_s1_phaseA E7 200/564] loss=0.0710 gsm=0.1570 esm=0.1067 ec=0.9880 lr=1.76e-04
+  [afnov4_s1_phaseA E7 300/564] loss=0.0752 gsm=0.1500 esm=0.1242 ec=0.9760 lr=1.72e-04
+  [afnov4_s1_phaseA E7 400/564] loss=0.0795 gsm=0.1759 esm=0.0980 ec=0.9796 lr=1.68e-04
+  [afnov4_s1_phaseA E7 500/564] loss=0.0661 gsm=0.1498 esm=0.0873 ec=0.9806 lr=1.63e-04
+[afnov4_s1_phaseA] E7/16 (353s, peak 6.6 GB, ~53 min left)
+  train | loss=0.0748 gsmape=0.1622 esmape=0.1057 ecorr=0.9809
+  val   | score=0.9102  NormGlobalSMAPE=0.8987 NormEpisodeCorr=0.9633 NormEpisodeSMAPE=0.8685  (raw: gsm=0.2027 esm=0.2630 ec=0.9266)  (best=0.9128)
+  [afnov4_s1_phaseA E8 0/564] loss=0.0763 gsm=0.1716 esm=0.1003 ec=0.9847 lr=1.61e-04
+  [afnov4_s1_phaseA E8 100/564] loss=0.0690 gsm=0.1607 esm=0.0882 ec=0.9830 lr=1.56e-04
+  [afnov4_s1_phaseA E8 200/564] loss=0.0678 gsm=0.1512 esm=0.0997 ec=0.9856 lr=1.52e-04
+  [afnov4_s1_phaseA E8 300/564] loss=0.0699 gsm=0.1598 esm=0.0907 ec=0.9869 lr=1.47e-04
+  [afnov4_s1_phaseA E8 400/564] loss=0.0721 gsm=0.1617 esm=0.0811 ec=0.9812 lr=1.43e-04
+  [afnov4_s1_phaseA E8 500/564] loss=0.0625 gsm=0.1419 esm=0.0880 ec=0.9860 lr=1.38e-04
+[afnov4_s1_phaseA] E8/16 (353s, peak 6.6 GB, ~47 min left)
+  train | loss=0.0694 gsmape=0.1540 esmape=0.0964 ecorr=0.9833
+  val   | score=0.9089  NormGlobalSMAPE=0.8989 NormEpisodeCorr=0.9629 NormEpisodeSMAPE=0.8647  (raw: gsm=0.2021 esm=0.2705 ec=0.9258)  (best=0.9128)
+  [afnov4_s1_phaseA E9 0/564] loss=0.0590 gsm=0.1371 esm=0.0787 ec=0.9885 lr=1.35e-04
+  [afnov4_s1_phaseA E9 100/564] loss=0.0643 gsm=0.1484 esm=0.0817 ec=0.9867 lr=1.31e-04
+  [afnov4_s1_phaseA E9 200/564] loss=0.0681 gsm=0.1436 esm=0.1116 ec=0.9871 lr=1.26e-04
+  [afnov4_s1_phaseA E9 300/564] loss=0.0659 gsm=0.1542 esm=0.0805 ec=0.9881 lr=1.22e-04
+  [afnov4_s1_phaseA E9 400/564] loss=0.0592 gsm=0.1387 esm=0.0708 ec=0.9835 lr=1.17e-04
+  [afnov4_s1_phaseA E9 500/564] loss=0.0617 gsm=0.1422 esm=0.0861 ec=0.9853 lr=1.12e-04
+[afnov4_s1_phaseA] E9/16 (353s, peak 6.6 GB, ~41 min left)
+  train | loss=0.0653 gsmape=0.1474 esmape=0.0897 ecorr=0.9852
+  val   | score=0.9079  NormGlobalSMAPE=0.8989 NormEpisodeCorr=0.9627 NormEpisodeSMAPE=0.8620  (raw: gsm=0.2022 esm=0.2760 ec=0.9254)  (best=0.9128)
+  [afnov4_s1_phaseA E10 0/564] loss=0.0633 gsm=0.1507 esm=0.0815 ec=0.9873 lr=1.09e-04
+  [afnov4_s1_phaseA E10 100/564] loss=0.0614 gsm=0.1448 esm=0.0839 ec=0.9900 lr=1.05e-04
+  [afnov4_s1_phaseA E10 200/564] loss=0.0584 gsm=0.1315 esm=0.0853 ec=0.9877 lr=1.00e-04
+  [afnov4_s1_phaseA E10 300/564] loss=0.0623 gsm=0.1479 esm=0.0759 ec=0.9908 lr=9.60e-05
+  [afnov4_s1_phaseA E10 400/564] loss=0.0622 gsm=0.1375 esm=0.0838 ec=0.9805 lr=9.15e-05
+  [afnov4_s1_phaseA E10 500/564] loss=0.0511 gsm=0.1242 esm=0.0630 ec=0.9884 lr=8.71e-05
+[afnov4_s1_phaseA] E10/16 (353s, peak 6.6 GB, ~35 min left)
+  train | loss=0.0617 gsmape=0.1416 esmape=0.0829 ecorr=0.9868
+  val   | score=0.9069  NormGlobalSMAPE=0.8988 NormEpisodeCorr=0.9623 NormEpisodeSMAPE=0.8595  (raw: gsm=0.2024 esm=0.2811 ec=0.9246)  (best=0.9128)
+  [afnov4_s1_phaseA E11 0/564] loss=0.0584 gsm=0.1268 esm=0.0911 ec=0.9862 lr=8.44e-05
+  [afnov4_s1_phaseA E11 100/564] loss=0.0570 gsm=0.1351 esm=0.0722 ec=0.9862 lr=8.01e-05
+  [afnov4_s1_phaseA E11 200/564] loss=0.0557 gsm=0.1288 esm=0.0698 ec=0.9893 lr=7.58e-05
+  [afnov4_s1_phaseA E11 300/564] loss=0.0615 gsm=0.1383 esm=0.0733 ec=0.9891 lr=7.16e-05
+  [afnov4_s1_phaseA E11 400/564] loss=0.0581 gsm=0.1400 esm=0.0778 ec=0.9913 lr=6.75e-05
+  [afnov4_s1_phaseA E11 500/564] loss=0.0555 gsm=0.1334 esm=0.0637 ec=0.9880 lr=6.35e-05
+[afnov4_s1_phaseA] E11/16 (354s, peak 6.6 GB, ~29 min left)
+  train | loss=0.0589 gsmape=0.1372 esmape=0.0782 ecorr=0.9880
+  val   | score=0.9060  NormGlobalSMAPE=0.8986 NormEpisodeCorr=0.9619 NormEpisodeSMAPE=0.8574  (raw: gsm=0.2029 esm=0.2852 ec=0.9238)  (best=0.9128)
+  [afnov4_s1_phaseA E12 0/564] loss=0.0566 gsm=0.1305 esm=0.0779 ec=0.9865 lr=6.10e-05
+  [afnov4_s1_phaseA E12 100/564] loss=0.0627 gsm=0.1496 esm=0.0812 ec=0.9883 lr=5.71e-05
+  [afnov4_s1_phaseA E12 200/564] loss=0.0635 gsm=0.1533 esm=0.0763 ec=0.9893 lr=5.33e-05
+  [afnov4_s1_phaseA E12 300/564] loss=0.0515 gsm=0.1232 esm=0.0605 ec=0.9861 lr=4.96e-05
+  [afnov4_s1_phaseA E12 400/564] loss=0.0526 gsm=0.1229 esm=0.0707 ec=0.9878 lr=4.60e-05
+  [afnov4_s1_phaseA E12 500/564] loss=0.0537 gsm=0.1254 esm=0.0743 ec=0.9876 lr=4.25e-05
+[afnov4_s1_phaseA] E12/16 (355s, peak 6.6 GB, ~23 min left)
+  train | loss=0.0568 gsmape=0.1338 esmape=0.0742 ecorr=0.9889
+  val   | score=0.9053  NormGlobalSMAPE=0.8983 NormEpisodeCorr=0.9617 NormEpisodeSMAPE=0.8558  (raw: gsm=0.2034 esm=0.2885 ec=0.9235)  (best=0.9128)
+  [afnov4_s1_phaseA E13 0/564] loss=0.0576 gsm=0.1352 esm=0.0715 ec=0.9888 lr=4.03e-05
+  [afnov4_s1_phaseA E13 100/564] loss=0.0546 gsm=0.1274 esm=0.0684 ec=0.9892 lr=3.70e-05
+  [afnov4_s1_phaseA E13 200/564] loss=0.0494 gsm=0.1165 esm=0.0634 ec=0.9878 lr=3.38e-05
+  [afnov4_s1_phaseA E13 300/564] loss=0.0511 gsm=0.1226 esm=0.0706 ec=0.9914 lr=3.08e-05
+  [afnov4_s1_phaseA E13 400/564] loss=0.0581 gsm=0.1308 esm=0.0797 ec=0.9886 lr=2.78e-05
+  [afnov4_s1_phaseA E13 500/564] loss=0.0589 gsm=0.1323 esm=0.0867 ec=0.9869 lr=2.50e-05
+[afnov4_s1_phaseA] E13/16 (354s, peak 6.6 GB, ~18 min left)
+  train | loss=0.0553 gsmape=0.1313 esmape=0.0712 ecorr=0.9895
+  val   | score=0.9045  NormGlobalSMAPE=0.8981 NormEpisodeCorr=0.9614 NormEpisodeSMAPE=0.8541  (raw: gsm=0.2039 esm=0.2917 ec=0.9228)  (best=0.9128)
+  [afnov4_s1_phaseA E14 0/564] loss=0.0534 gsm=0.1290 esm=0.0655 ec=0.9889 lr=2.33e-05
+  [afnov4_s1_phaseA E14 100/564] loss=0.0482 gsm=0.1192 esm=0.0623 ec=0.9924 lr=2.07e-05
+  [afnov4_s1_phaseA E14 200/564] loss=0.0539 gsm=0.1266 esm=0.0871 ec=0.9930 lr=1.82e-05
+  [afnov4_s1_phaseA E14 300/564] loss=0.0538 gsm=0.1317 esm=0.0619 ec=0.9932 lr=1.59e-05
+  [afnov4_s1_phaseA E14 400/564] loss=0.0538 gsm=0.1288 esm=0.0695 ec=0.9886 lr=1.38e-05
+  [afnov4_s1_phaseA E14 500/564] loss=0.0519 gsm=0.1242 esm=0.0701 ec=0.9893 lr=1.18e-05
+[afnov4_s1_phaseA] E14/16 (355s, peak 6.6 GB, ~12 min left)
+  train | loss=0.0542 gsmape=0.1296 esmape=0.0693 ecorr=0.9899
+  val   | score=0.9040  NormGlobalSMAPE=0.8979 NormEpisodeCorr=0.9612 NormEpisodeSMAPE=0.8530  (raw: gsm=0.2043 esm=0.2940 ec=0.9224)  (best=0.9128)
+  [afnov4_s1_phaseA E15 0/564] loss=0.0527 gsm=0.1266 esm=0.0721 ec=0.9923 lr=1.06e-05
+  [afnov4_s1_phaseA E15 100/564] loss=0.0499 gsm=0.1166 esm=0.0701 ec=0.9913 lr=8.79e-06
+  [afnov4_s1_phaseA E15 200/564] loss=0.0561 gsm=0.1322 esm=0.0675 ec=0.9869 lr=7.19e-06
+  [afnov4_s1_phaseA E15 300/564] loss=0.0549 gsm=0.1293 esm=0.0699 ec=0.9879 lr=5.74e-06
+  [afnov4_s1_phaseA E15 400/564] loss=0.0539 gsm=0.1296 esm=0.0676 ec=0.9895 lr=4.46e-06
+  [afnov4_s1_phaseA E15 500/564] loss=0.0518 gsm=0.1245 esm=0.0742 ec=0.9899 lr=3.34e-06
+[afnov4_s1_phaseA] E15/16 (355s, peak 6.6 GB, ~6 min left)
+  train | loss=0.0537 gsmape=0.1288 esmape=0.0682 ecorr=0.9901
+  val   | score=0.9036  NormGlobalSMAPE=0.8978 NormEpisodeCorr=0.9610 NormEpisodeSMAPE=0.8521  (raw: gsm=0.2045 esm=0.2958 ec=0.9220)  (best=0.9128)
+  [afnov4_s1_phaseA E16 0/564] loss=0.0517 gsm=0.1214 esm=0.0705 ec=0.9908 lr=2.70e-06
+  [afnov4_s1_phaseA E16 100/564] loss=0.0583 gsm=0.1380 esm=0.0713 ec=0.9863 lr=1.85e-06
+  [afnov4_s1_phaseA E16 200/564] loss=0.0564 gsm=0.1356 esm=0.0675 ec=0.9906 lr=1.16e-06
+  [afnov4_s1_phaseA E16 300/564] loss=0.0508 gsm=0.1162 esm=0.0716 ec=0.9890 lr=6.38e-07
+  [afnov4_s1_phaseA E16 400/564] loss=0.0579 gsm=0.1401 esm=0.0651 ec=0.9907 lr=2.83e-07
+  [afnov4_s1_phaseA E16 500/564] loss=0.0545 gsm=0.1322 esm=0.0667 ec=0.9910 lr=9.48e-08
+[afnov4_s1_phaseA] E16/16 (355s, peak 6.6 GB, ~0 min left)
+  train | loss=0.0535 gsmape=0.1285 esmape=0.0677 ecorr=0.9902
+  val   | score=0.9034  NormGlobalSMAPE=0.8977 NormEpisodeCorr=0.9609 NormEpisodeSMAPE=0.8516  (raw: gsm=0.2046 esm=0.2967 ec=0.9217)  (best=0.9128)
+============================================================ 
+STEP 6: evaluate the best epoch + test inference
+ ============================================================
+  best epoch 4: val score 0.9128 (gsm 0.2106, esm 0.2419, ec 0.9293)
+  AFNO V4 reference: val 0.9110 -> difference +0.0018
+  preds.npy written  range=[0.00,1597.86]  mean=37.035
+  summary.json written; status: complete
+seed 1 finished
