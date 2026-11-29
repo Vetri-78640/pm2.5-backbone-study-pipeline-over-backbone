@@ -1,0 +1,11 @@
+{
+ "clean_stl": true,
+ "outputs_all_checks_pass": {
+  "analysis.json": true,
+  "regression_metrics.json": false,
+  "maps.json": true,
+  "hybrid.json": true,
+  "ridge.json": true
+ },
+ "minutes": 39.4
+}

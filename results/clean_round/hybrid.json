@@ -1,0 +1,233 @@
+{
+ "rule": "better only if the pooled out-of-fold score is higher and the hybrid wins in at least 3 of 4 held-out months",
+ "rule_date": "2026-11-10",
+ "verdict": "no gain",
+ "months_won": 0,
+ "pooled": {
+  "ensemble": {
+   "score": 0.91996,
+   "gsmape": 0.18795,
+   "esmape": 0.23275,
+   "ecorr": 0.94049,
+   "mae": 6.3423,
+   "rmse": 18.1967,
+   "r2": 0.88992
+  },
+  "hybrid": {
+   "score": 0.90598,
+   "gsmape": 0.19181,
+   "esmape": 0.30266,
+   "ecorr": 0.93036,
+   "mae": 6.3918,
+   "rmse": 17.8309,
+   "r2": 0.8943
+  },
+  "score_gain": -0.01398
+ },
+ "folds": {
+  "APRIL_16": {
+   "n_fit_rows": 2812320,
+   "n_fit_windows": 162,
+   "n_test_windows": 52,
+   "ensemble": {
+    "score": 0.91599,
+    "gsmape": 0.16736,
+    "esmape": 0.25188,
+    "ecorr": 0.91516,
+    "mae": 4.0392,
+    "rmse": 12.6167,
+    "r2": 0.65609
+   },
+   "hybrid": {
+    "score": 0.9,
+    "gsmape": 0.17104,
+    "esmape": 0.32847,
+    "ecorr": 0.89948,
+    "mae": 3.7724,
+    "rmse": 11.6839,
+    "r2": 0.70506
+   },
+   "score_gain": -0.01599
+  },
+  "JULY_16": {
+   "n_fit_rows": 2777600,
+   "n_fit_windows": 160,
+   "n_test_windows": 54,
+   "ensemble": {
+    "score": 0.90994,
+    "gsmape": 0.20829,
+    "esmape": 0.28033,
+    "ecorr": 0.94828,
+    "mae": 3.0442,
+    "rmse": 10.4863,
+    "r2": 0.82208
+   },
+   "hybrid": {
+    "score": 0.89498,
+    "gsmape": 0.21889,
+    "esmape": 0.35457,
+    "ecorr": 0.94332,
+    "mae": 3.0471,
+    "rmse": 10.8144,
+    "r2": 0.81078
+   },
+   "score_gain": -0.01496
+  },
+  "OCT_16": {
+   "n_fit_rows": 2777600,
+   "n_fit_windows": 160,
+   "n_test_windows": 54,
+   "ensemble": {
+    "score": 0.9279,
+    "gsmape": 0.18579,
+    "esmape": 0.18182,
+    "ecorr": 0.93503,
+    "mae": 6.9043,
+    "rmse": 16.4519,
+    "r2": 0.84756
+   },
+   "hybrid": {
+    "score": 0.92139,
+    "gsmape": 0.17727,
+    "esmape": 0.22217,
+    "ecorr": 0.92778,
+    "mae": 6.1335,
+    "rmse": 13.8216,
+    "r2": 0.8924
+   },
+   "score_gain": -0.00651
+  },
+  "DEC_16": {
+   "n_fit_rows": 2777600,
+   "n_fit_windows": 160,
+   "n_test_windows": 54,
+   "ensemble": {
+    "score": 0.92587,
+    "gsmape": 0.18961,
+    "esmape": 0.21769,
+    "ecorr": 0.96253,
+    "mae": 11.2963,
+    "rmse": 27.8981,
+    "r2": 0.89503
+   },
+   "hybrid": {
+    "score": 0.90735,
+    "gsmape": 0.19925,
+    "esmape": 0.3064,
+    "ecorr": 0.94972,
+    "mae": 12.5174,
+    "rmse": 28.6451,
+    "r2": 0.88933
+   },
+   "score_gain": -0.01852
+  }
+ },
+ "mean_abs_correction_log": 0.07424,
+ "params": {
+  "objective": "huber",
+  "alpha": 0.5,
+  "n_estimators": 300,
+  "learning_rate": 0.05,
+  "num_leaves": 31,
+  "min_child_samples": 500,
+  "subsample": 0.8,
+  "subsample_freq": 1,
+  "colsample_bytree": 0.8,
+  "reg_lambda": 10.0,
+  "random_state": 0,
+  "n_jobs": -1,
+  "verbose": -1
+ },
+ "features": [
+  "cpm25_last",
+  "q2_last",
+  "t2_last",
+  "u10_last",
+  "v10_last",
+  "pblh_last",
+  "psfc_last",
+  "swdown_last",
+  "rain_last",
+  "wind_speed",
+  "ventilation",
+  "advection",
+  "tendency",
+  "hour_sin",
+  "hour_cos",
+  "diurnal_anomaly",
+  "lat",
+  "lon",
+  "pm_climatology",
+  "stl_sigma",
+  "pm_h-9",
+  "pm_h-8",
+  "pm_h-7",
+  "pm_h-6",
+  "pm_h-5",
+  "pm_h-4",
+  "pm_h-3",
+  "pm_h-2",
+  "pm_h-1",
+  "base_log",
+  "base_change",
+  "seed_spread",
+  "lead_hour"
+ ],
+ "pixel_stride": 4,
+ "n_val_windows": 214,
+ "limit": "the val windows also picked the best epoch of each network; this tests the correction only",
+ "importance_gain_share_all_months_fit": {
+  "base_change": 0.1412,
+  "seed_spread": 0.1337,
+  "lon": 0.0746,
+  "base_log": 0.0718,
+  "lat": 0.0678,
+  "pm_climatology": 0.0562,
+  "stl_sigma": 0.0553,
+  "psfc_last": 0.0454,
+  "lead_hour": 0.0412,
+  "q2_last": 0.0405,
+  "t2_last": 0.03,
+  "pm_h-9": 0.0246,
+  "u10_last": 0.0235,
+  "rain_last": 0.0202,
+  "hour_cos": 0.0195,
+  "swdown_last": 0.0158,
+  "cpm25_last": 0.0155,
+  "hour_sin": 0.0147,
+  "diurnal_anomaly": 0.014,
+  "v10_last": 0.013,
+  "wind_speed": 0.0117,
+  "pm_h-1": 0.0109,
+  "pm_h-8": 0.0103,
+  "ventilation": 0.0099,
+  "pblh_last": 0.0095,
+  "tendency": 0.006,
+  "advection": 0.0042,
+  "pm_h-3": 0.0035,
+  "pm_h-6": 0.0033,
+  "pm_h-7": 0.0032,
+  "pm_h-2": 0.0031,
+  "pm_h-5": 0.003,
+  "pm_h-4": 0.003
+ },
+ "test_mean_abs_correction_log": 0.06833,
+ "test_zero_correction": {
+  "rel_diff": 1.0728945909477261e-07,
+  "max_abs_diff": 0.0003662109375
+ },
+ "test_post_hoc": true,
+ "test_post_hoc_date": "2026-11-29",
+ "test_post_hoc_note": "scored after the rule gave no gain; does not change the verdict",
+ "checks": {
+  "zero correction reproduces the ensemble score (within 1e-5)": true,
+  "no fold is fitted on its own month": true,
+  "every val window is predicted out of fold exactly once": true,
+  "hybrid predictions finite and non-negative": true,
+  "ensemble score equals the 5-seed analysis (0.91996 within 1e-4)": true,
+  "test predictions (218, 140, 124, 16), finite, non-negative": true,
+  "zero correction on test reproduces preds_resgru_5seed.npy (rel < 1e-4)": true
+ },
+ "all_checks_pass": true,
+ "minutes": 16.4
+}

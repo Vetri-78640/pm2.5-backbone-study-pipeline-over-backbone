@@ -1,0 +1,48 @@
+{
+ "note": "These 7 models were not retrained. In the leak-free re-analysis they are scored with the clean STL spread channel, which they were not trained on, so their \"val equals logged\" checks in regression_metrics.json are expected to fail. Their scores equal the clean-input scores of the leak check (results/leakcheck/leakcheck.json), as checked here.",
+ "models": {
+  "fmgwaclu_s42": {
+   "clean_round": 0.90924,
+   "leakcheck_new": 0.90924,
+   "logged": 0.90992,
+   "equal": true
+  },
+  "convlstm_s42": {
+   "clean_round": 0.89419,
+   "leakcheck_new": 0.89419,
+   "logged": 0.89448,
+   "equal": true
+  },
+  "patchafno_s42": {
+   "clean_round": 0.90279,
+   "leakcheck_new": 0.90279,
+   "logged": 0.90312,
+   "equal": true
+  },
+  "afnov4_allskip_s42": {
+   "clean_round": 0.91191,
+   "leakcheck_new": 0.91191,
+   "logged": 0.91259,
+   "equal": true
+  },
+  "afnov4_pad_s42": {
+   "clean_round": 0.91011,
+   "leakcheck_new": 0.91011,
+   "logged": 0.91062,
+   "equal": true
+  },
+  "afnov4_nosparse_s42": {
+   "clean_round": 0.91052,
+   "leakcheck_new": 0.91052,
+   "logged": 0.91094,
+   "equal": true
+  },
+  "resgru_norec_s42": {
+   "clean_round": 0.91393,
+   "leakcheck_new": 0.91393,
+   "logged": 0.91456,
+   "equal": true
+  }
+ },
+ "all_equal": true
+}
