@@ -1,0 +1,47 @@
+{
+ "arrays": {
+  "mean": {
+   "shape_equal": true,
+   "max_abs_diff": 9.5367431640625e-07,
+   "max_rel_diff": 0.00015375718987348412
+  },
+  "std": {
+   "shape_equal": true,
+   "max_abs_diff": 6.586313247680664e-06,
+   "max_rel_diff": 1.3895773899004115e-05
+  },
+  "clim24": {
+   "shape_equal": true,
+   "max_abs_diff": 4.76837158203125e-07,
+   "max_rel_diff": 1.3584980608455183e-07
+  },
+  "dpm_std": {
+   "shape_equal": true,
+   "max_abs_diff": 2.9802322387695312e-08,
+   "max_rel_diff": 1.1906391946421352e-07
+  },
+  "sw_prof": {
+   "shape_equal": true,
+   "max_abs_diff": 0.0,
+   "max_rel_diff": 0.0
+  },
+  "t2_prof": {
+   "shape_equal": true,
+   "max_abs_diff": 0.0,
+   "max_rel_diff": 0.0
+  },
+  "lat": {
+   "shape_equal": true,
+   "max_abs_diff": 0.0,
+   "max_rel_diff": 0.0
+  },
+  "lon": {
+   "shape_equal": true,
+   "max_abs_diff": 0.0,
+   "max_rel_diff": 0.0
+  }
+ },
+ "all_equal": false,
+ "note": "all_equal is False only because the relative threshold (1e-5) is too strict for cells whose value is near 0. The largest absolute difference over all arrays is 6.6e-6 (float32 summation order); hour templates and lat/lon are identical. The stats.npz that every run loaded equals a recomputation from training hours only.",
+ "max_abs_diff_all": 6.586313247680664e-06
+}

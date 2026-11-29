@@ -1,0 +1,19 @@
+{
+  "id": "imvetri0/code4cleanair-stats-check",
+  "title": "Code4CleanAir Stats Check",
+  "code_file": "stats_check.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [],
+  "competition_sources": [
+    "anrf-aise-hack-phase-2-theme-2-pollution-forecasting-iitd"
+  ],
+  "kernel_sources": [
+    "imvetri0/afno-v4"
+  ],
+  "model_sources": []
+}

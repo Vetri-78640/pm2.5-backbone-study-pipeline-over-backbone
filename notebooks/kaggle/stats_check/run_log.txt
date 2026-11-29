@@ -1,0 +1,11 @@
+device: cpu  backbone: resgru
+computing normalization stats (train region only)...
+mean {'shape_equal': True, 'max_abs_diff': 9.5367431640625e-07, 'max_rel_diff': 0.00015375718987348412}
+std {'shape_equal': True, 'max_abs_diff': 6.586313247680664e-06, 'max_rel_diff': 1.3895773899004115e-05}
+clim24 {'shape_equal': True, 'max_abs_diff': 4.76837158203125e-07, 'max_rel_diff': 1.3584980608455183e-07}
+dpm_std {'shape_equal': True, 'max_abs_diff': 2.9802322387695312e-08, 'max_rel_diff': 1.1906391946421352e-07}
+sw_prof {'shape_equal': True, 'max_abs_diff': 0.0, 'max_rel_diff': 0.0}
+t2_prof {'shape_equal': True, 'max_abs_diff': 0.0, 'max_rel_diff': 0.0}
+lat {'shape_equal': True, 'max_abs_diff': 0.0, 'max_rel_diff': 0.0}
+lon {'shape_equal': True, 'max_abs_diff': 0.0, 'max_rel_diff': 0.0}
+stats.npz equals training-hours-only recomputation: False
