@@ -1,0 +1,49 @@
+model    : /kaggle/input/models/imvetri0/resgru-unet-pm25/pytorch/default/3
+reference: /kaggle/input/notebooks/imvetri0/code4cleanair-leak-free-re-analysis
+files    : ['README.md', 'ep_mask_APRIL_16.npz', 'ep_mask_DEC_16.npz', 'ep_mask_JULY_16.npz', 'ep_mask_OCT_16.npz', 'ep_mask_clean_APRIL_16.npz', 'ep_mask_clean_DEC_16.npz', 'ep_mask_clean_JULY_16.npz', 'ep_mask_clean_OCT_16.npz', 'horizon_scales.npy', 'predict.py', 'resgru_s1337_phaseA_best.pt', 'resgru_s1_phaseA_best.pt', 'resgru_s2_phaseA_best.pt', 'resgru_s3_phaseA_best.pt', 'resgru_s42_phaseA_best.pt', 'stats.npz', 'study.py']
+torch 2.11.0+cu130 | GPU Tesla T4
+device: cuda  backbone: resgru
+seed 42: {'params': 7122113, 'epoch': 7, 'logged_val_score': 0.9178}
+seed 1337: {'params': 7122113, 'epoch': 6, 'logged_val_score': 0.91548}
+seed 1: {'params': 7122113, 'epoch': 7, 'logged_val_score': 0.917}
+seed 2: {'params': 7122113, 'epoch': 6, 'logged_val_score': 0.91774}
+seed 3: {'params': 7122113, 'epoch': 8, 'logged_val_score': 0.91693}
+device: cuda  backbone: resgru
+  APRIL_16: T=715  ep_ratio=0.0196
+  JULY_16: T=739  ep_ratio=0.0184
+  OCT_16: T=739  ep_ratio=0.0192
+  DEC_16: T=739  ep_ratio=0.0228
+  test start-hour histogram: [16, 0, 19, 0, 13, 7, 10, 10, 8, 10, 9, 8, 8, 12, 5, 15, 9, 9, 9, 6, 12, 7, 12, 4]
+seed 42: done
+seed 1337: done
+seed 1: done
+seed 2: done
+seed 3: done
+preds.npy (218, 140, 124, 16), calibration on, range [0.00, 1764.89], mean 37.905
+ 
+device: cuda  backbone: resgru
+  APRIL_16: T=715  ep_ratio=0.0196
+  JULY_16: T=739  ep_ratio=0.0184
+  OCT_16: T=739  ep_ratio=0.0192
+  DEC_16: T=739  ep_ratio=0.0228
+  test start-hour histogram: [16, 0, 19, 0, 13, 7, 10, 10, 8, 10, 9, 8, 8, 12, 5, 15, 9, 9, 9, 6, 12, 7, 12, 4]
+seed 42: done
+seed 1337: done
+seed 1: done
+seed 2: done
+seed 3: done
+preds.npy (218, 140, 124, 16), calibration off, range [0.00, 1655.19], mean 36.171
+ 
+calibrated {'command': 'predict.py', 'reference': 'preds_resgru_5seed_cal.npy', 'rel_diff': 0.0, 'max_abs_diff': 0.0, 'min': 0.0, 'max': 1764.889404296875, 'mean': 37.90461730957031}
+uncalibrated {'command': 'predict.py --no-cal', 'reference': 'preds_resgru_5seed.npy', 'rel_diff': 0.0, 'max_abs_diff': 0.0, 'min': 0.0, 'max': 1655.191650390625, 'mean': 36.17109298706055}
+PASS seed 42: loads strictly into ResGRUUNet(20), 7,122,113 parameters
+PASS seed 1337: loads strictly into ResGRUUNet(20), 7,122,113 parameters
+PASS seed 1: loads strictly into ResGRUUNet(20), 7,122,113 parameters
+PASS seed 2: loads strictly into ResGRUUNet(20), 7,122,113 parameters
+PASS seed 3: loads strictly into ResGRUUNet(20), 7,122,113 parameters
+PASS predict.py output (218, 140, 124, 16), finite, non-negative
+PASS preds_resgru_5seed_cal.npy has shape (218, 140, 124, 16)
+PASS predict.py output equals preds_resgru_5seed_cal.npy (rel < 0.001)
+PASS predict.py --no-cal output (218, 140, 124, 16), finite, non-negative
+PASS preds_resgru_5seed.npy has shape (218, 140, 124, 16)
+PASS predict.py --no-cal output equals preds_resgru_5seed.npy (rel < 0.001)

@@ -760,7 +760,7 @@ The code is at \url{https://github.com/Vetri-78640/pm2.5-backbone-study-pipeline
 \item the study settings (\texttt{configs/}) and the run records (\texttt{results/}), including the leak audit and the leak-free retraining;
 \item the AFNO V4 script and the original notebooks of the ported networks (\texttt{reference/}), and this paper with its figures (\texttt{paper/}).
 \end{itemize}
-The tables and figures of Sections~\ref{sec:results} and~\ref{sec:analysis} and Appendices~\ref{app:arch} and~\ref{app:supp} are built from the files in \texttt{results/}. The data exploration (Section~\ref{sec:eda} and Appendix~\ref{app:eda}) comes from notebooks 01 and 02, and the episode statistics of Section~\ref{sec:theory} from an earlier analysis of the training data that is not part of the repository. The data are not included; see \texttt{data/README.md}. The five ResGRU-UNet networks, with their calibration factors and normalization statistics, are at \url{https://www.kaggle.com/models/imvetri0/resgru-unet-pm25}.
+The tables and figures of Sections~\ref{sec:results} and~\ref{sec:analysis} and Appendices~\ref{app:arch} and~\ref{app:supp} are built from the files in \texttt{results/}. The data exploration (Section~\ref{sec:eda} and Appendix~\ref{app:eda}) comes from notebooks 01 and 02, and the episode statistics of Section~\ref{sec:theory} from an earlier analysis of the training data that is not part of the repository. The data are not included; see \texttt{data/README.md}. The five leak-free ResGRU-UNet networks, with their calibration factors and normalization statistics, are at \url{https://www.kaggle.com/models/imvetri0/resgru-unet-pm25} (version 3); with the challenge data they reproduce the submitted forecasts exactly.
 
 \FloatBarrier
 \balance

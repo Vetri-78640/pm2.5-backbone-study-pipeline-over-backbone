@@ -16,7 +16,7 @@ Hourly WRF-Chem fields over India for April, July, October and December 2016, fr
 
 # Model usage
 
-Attach this model and the challenge data (Kaggle provides it to the challenge's participants), then run predict.py. It averages the five networks and multiplies lead hour h by horizon_scales[h]; --no-cal skips the factors. Without the data, the networks still load and run on any input of the shapes above.
+Attach this model and the challenge data (Kaggle provides it to the challenge's participants), then run predict.py. It builds the inputs with the leak-free STL files (ep_mask_clean_*.npz), averages the five networks and multiplies lead hour h by horizon_scales[h]; --no-cal skips the factors. Without the data, the networks still load and run on any input of the shapes above.
 
 # Fine-tuning
 

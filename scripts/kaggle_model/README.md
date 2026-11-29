@@ -2,6 +2,8 @@
 
 Five trained ResGRU-UNet networks (seeds 42, 1337, 1, 2 and 3), their 16 calibration factors and the normalization statistics. They are the best model of the study "Pipeline Over Backbone: A Controlled Study of Deep Networks for PM2.5 Forecasting over India".
 
+Version 3 holds the leak-free networks. A leak audit found that two inputs of the original runs read validation hours (the STL residual spread channel and the training episode masks), so all five seeds were retrained with STL on training hours only. The retrained networks score slightly higher than the originals of versions 1 and 2. The test set was never affected.
+
 - Paper and code: https://github.com/Vetri-78640/pm2.5-backbone-study-pipeline-over-backbone
 
 ## Task
@@ -15,9 +17,10 @@ Forecast PM2.5 for the next 16 hours from the last 10 hours, at every cell of a 
 | `resgru_s42_phaseA_best.pt`, `resgru_s1337_phaseA_best.pt`, `resgru_s1_phaseA_best.pt`, `resgru_s2_phaseA_best.pt`, `resgru_s3_phaseA_best.pt` | weight-averaged (EMA) weights at the best validation epoch; keys `model`, `metrics`, `epoch`, `backbone` |
 | `horizon_scales.npy` | 16 factors (float32), one per lead hour, fitted on validation for the five-seed mean |
 | `stats.npz` | normalization statistics used in training |
-| `ep_mask_APRIL_16.npz`, `ep_mask_JULY_16.npz`, `ep_mask_OCT_16.npz`, `ep_mask_DEC_16.npz` | episode masks and STL residual spread of the training months; the spread is an input channel |
+| `ep_mask_APRIL_16.npz`, `ep_mask_JULY_16.npz`, `ep_mask_OCT_16.npz`, `ep_mask_DEC_16.npz` | official episode masks of the training months (whole-month STL), used to score validation |
+| `ep_mask_clean_APRIL_16.npz`, `ep_mask_clean_JULY_16.npz`, `ep_mask_clean_OCT_16.npz`, `ep_mask_clean_DEC_16.npz` | STL on the training hours of each month only: training episode masks and the residual spread, which is an input channel |
 | `study.py` | the shared pipeline and network code of the study |
-| `predict.py` | builds the test windows, averages the five networks, applies the factors, writes `preds.npy` |
+| `predict.py` | builds the test windows with the leak-free inputs, averages the five networks, applies the factors, writes `preds.npy` |
 
 ## Architecture
 
@@ -36,14 +39,14 @@ The architecture is ported from the original ResGRU-UNet notebook (kept in the r
 - **Fields (9):** PM2.5, q2, t2, u10, v10, pblh, psfc, swdown, rain
 - **Physics (5):** wind speed, ventilation (PBLH x wind speed), advection, PM2.5 tendency, diurnal anomaly
 - **Time (2):** hour sin and cos (estimated from swdown and t2 for test windows, which carry no timestamps)
-- **Static (4):** latitude, longitude, PM2.5 climatology, STL residual spread
+- **Static (4):** latitude, longitude, PM2.5 climatology, STL residual spread (both from training hours only)
 
 ## Training
 
 - **Data:** April, July, October and December 2016. Validation is the last 18% of each month after a 12-hour gap (214 windows); training uses 2,257 windows.
 - **Loss:** 0.40 Huber in log space + 0.25 global SMAPE + 0.15 episode SMAPE + 0.20 (1 - episode correlation). In the Huber term episode cells weigh 6 times more; in the Huber and global SMAPE terms lead hours weigh 0.7 to 1.3.
 - **Optimization:** AdamW (learning rate 2.5e-4, weight decay 1e-4), one-cycle schedule, 16 epochs, batch 4, mixed precision, gradient clipping at 1.0, EMA 0.999.
-- **Cost:** about 51 minutes per seed on one NVIDIA T4. Inference takes 25.8 ms per window and 0.23 GB of peak memory at batch 4 (one network).
+- **Cost:** about 53 minutes per seed on one NVIDIA T4. Inference takes 25.7 ms per window and 0.23 GB of peak memory at batch 4 (one network).
 
 ## Results
 
@@ -51,21 +54,21 @@ Score: the mean of (1 - global SMAPE / 2), (1 + episode correlation) / 2 and (1 
 
 | Forecast | Val score | Test (private) | Test (public) |
 |:--|--:|--:|--:|
-| seed 42 | 0.9158 | 0.8798 | 0.8924 |
-| seed 1337 | 0.9152 | 0.8788 | 0.8930 |
-| seed 1 | 0.9169 | 0.8796 | 0.8956 |
-| seed 2 | 0.9178 | 0.8805 | 0.8951 |
-| seed 3 | 0.9158 | 0.8810 | 0.8957 |
-| five-seed mean | 0.9193 | 0.8838 | 0.8975 |
-| five-seed mean + shipped factors | 0.9215 (in sample) | 0.8914 | 0.9056 |
+| seed 42 | 0.9178 | 0.8806 | 0.8941 |
+| seed 1337 | 0.9155 | 0.8799 | 0.8946 |
+| seed 1 | 0.9170 | 0.8811 | 0.8936 |
+| seed 2 | 0.9177 | 0.8801 | 0.8945 |
+| seed 3 | 0.9169 | 0.8795 | 0.8936 |
+| five-seed mean | 0.9200 | 0.8840 | 0.8972 |
+| five-seed mean + shipped factors | 0.9220 (in sample) | 0.8915 | 0.9051 |
 
-- On validation, the five-seed mean has MAE 6.32, RMSE 18.04 and R² 0.892 (MAE and RMSE in µg/m³).
-- The shipped factors are fitted on all four validation months, so their validation numbers are in sample: score 0.9215, MAE 7.13, RMSE 19.94, R² 0.868. With each month's factors fitted on the other three, as the paper reports, the score is 0.9210 (MAE 7.12, RMSE 19.71, R² 0.871).
+- On validation, the five-seed mean has MAE 6.34, RMSE 18.20 and R² 0.890 (MAE and RMSE in µg/m³).
+- The shipped factors are fitted on all four validation months, so their validation numbers are in sample: score 0.9220, MAE 7.14, RMSE 20.06, R² 0.866. With each month's factors fitted on the other three, as the paper reports, the score is 0.9214 (MAE 7.14, RMSE 19.86, R² 0.869).
 - Calibration raises the score but worsens MAE, RMSE and R². Use the uncalibrated mean (`predict.py --no-cal`) when absolute or squared error matters.
 
 ## Usage
 
-`predict.py` needs this model and the challenge data attached on Kaggle; Kaggle provides the data to the challenge's participants. It writes `preds.npy` with shape (218, 140, 124, 16): window, row, column, lead hour. A check run on Kaggle gave output identical to the submitted forecast that scored 0.8914 (difference 0), with and without the factors.
+`predict.py` needs this model and the challenge data attached on Kaggle; Kaggle provides the data to the challenge's participants. It writes `preds.npy` with shape (218, 140, 124, 16): window, row, column, lead hour. A check run on Kaggle compares its output with the submitted leak-free forecast that scored 0.8915, with and without the factors (see the repository, `notebooks/kaggle/model_verify/`).
 
 Without the data, the networks still load and run on any input of shape (batch, 20, 10, 140, 124) with a last frame of shape (batch, 140, 124).
 

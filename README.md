@@ -191,7 +191,7 @@ Accept the competition rules on Kaggle, then follow [`data/README.md`](data/READ
 
 ### Trained weights
 
-The five ResGRU-UNet networks of the main results, with the 16 calibration factors and the normalization statistics, are on Kaggle: [imvetri0/resgru-unet-pm25](https://www.kaggle.com/models/imvetri0/resgru-unet-pm25). With the challenge data attached, their five-seed mean with calibration reproduces exactly the forecast that scored 0.8914 on the test set (checked in `notebooks/kaggle/model_verify/`).
+The five leak-free ResGRU-UNet networks of the main results, with the 16 calibration factors, the normalization statistics and the leak-free STL files, are on Kaggle: [imvetri0/resgru-unet-pm25](https://www.kaggle.com/models/imvetri0/resgru-unet-pm25) (version 3; versions 1 and 2 hold the original networks). With the challenge data attached, their five-seed mean reproduces exactly the forecasts that scored 0.8915 with calibration and 0.8840 without on the test set (difference 0; checked in `notebooks/kaggle/model_verify_leakfree/`).
 
 ### Tests
 
@@ -242,7 +242,7 @@ uvx --python 3.12 --from kaggle==2.2.5 --with six kaggle kernels push -p noteboo
 | ablations: `ablations_a`, `ablations_b` | `build_ablations.py` |
 | regression metrics, baselines, ridge, maps, hybrid | `build_regression.py`, `build_baselines.py`, `build_ridge.py`, `build_maps.py`, `build_hybrid.py` |
 | persistence on the test set: `persistence` | none |
-| check of the published weights: `model_verify` | none |
+| check of the published weights: `model_verify` (version 1), `model_verify_leakfree` (version 3) | none |
 | leak audit: `leakcheck` (and its CPU dry run, `leakcheck_dryrun`) | `build_leakcheck.py` |
 | leak-free retraining: `clean_resgru`, `clean_afnov4_a`, `clean_afnov4_b` | `build_clean.py` |
 | leak-free re-analysis: `clean_round` (and `clean_round_dryrun`) | `build_clean_round.py` |

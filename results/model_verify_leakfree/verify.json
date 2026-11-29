@@ -1,0 +1,67 @@
+{
+ "model": "imvetri0/resgru-unet-pm25/PyTorch/default/3",
+ "reference": "imvetri0/code4cleanair-leak-free-re-analysis",
+ "threshold": 0.001,
+ "networks": {
+  "42": {
+   "params": 7122113,
+   "epoch": 7,
+   "logged_val_score": 0.9178
+  },
+  "1337": {
+   "params": 7122113,
+   "epoch": 6,
+   "logged_val_score": 0.91548
+  },
+  "1": {
+   "params": 7122113,
+   "epoch": 7,
+   "logged_val_score": 0.917
+  },
+  "2": {
+   "params": 7122113,
+   "epoch": 6,
+   "logged_val_score": 0.91774
+  },
+  "3": {
+   "params": 7122113,
+   "epoch": 8,
+   "logged_val_score": 0.91693
+  }
+ },
+ "calibrated": {
+  "command": "predict.py",
+  "reference": "preds_resgru_5seed_cal.npy",
+  "rel_diff": 0.0,
+  "max_abs_diff": 0.0,
+  "min": 0.0,
+  "max": 1764.889404296875,
+  "mean": 37.90461730957031
+ },
+ "uncalibrated": {
+  "command": "predict.py --no-cal",
+  "reference": "preds_resgru_5seed.npy",
+  "rel_diff": 0.0,
+  "max_abs_diff": 0.0,
+  "min": 0.0,
+  "max": 1655.191650390625,
+  "mean": 36.17109298706055
+ },
+ "checks": {
+  "seed 42: loads strictly into ResGRUUNet(20), 7,122,113 parameters": true,
+  "seed 1337: loads strictly into ResGRUUNet(20), 7,122,113 parameters": true,
+  "seed 1: loads strictly into ResGRUUNet(20), 7,122,113 parameters": true,
+  "seed 2: loads strictly into ResGRUUNet(20), 7,122,113 parameters": true,
+  "seed 3: loads strictly into ResGRUUNet(20), 7,122,113 parameters": true,
+  "predict.py output (218, 140, 124, 16), finite, non-negative": true,
+  "preds_resgru_5seed_cal.npy has shape (218, 140, 124, 16)": true,
+  "predict.py output equals preds_resgru_5seed_cal.npy (rel < 0.001)": true,
+  "predict.py --no-cal output (218, 140, 124, 16), finite, non-negative": true,
+  "preds_resgru_5seed.npy has shape (218, 140, 124, 16)": true,
+  "predict.py --no-cal output equals preds_resgru_5seed.npy (rel < 0.001)": true
+ },
+ "all_checks_pass": true,
+ "gpu": "Tesla T4",
+ "torch": "2.11.0+cu130",
+ "minutes": 3.6
+}

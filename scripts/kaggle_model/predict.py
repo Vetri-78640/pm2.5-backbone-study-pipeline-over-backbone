@@ -1,4 +1,4 @@
-"""Five-seed ResGRU-UNet forecast for the challenge test set. Writes preds.npy (218, 140, 124, 16)."""
+"""Five-seed ResGRU-UNet forecast for the challenge test set (leak-free networks). Writes preds.npy (218, 140, 124, 16)."""
 import os, sys, argparse
 import numpy as np
 import torch
@@ -15,6 +15,7 @@ ap.add_argument('--no-cal', action='store_true', help='skip the 16 calibration f
 cal = not ap.parse_args().no_cal
 
 S.C.V4_DIR = HERE
+S.C.CLEAN_STL, S.C.CLEAN_DIR = True, HERE
 stats = S.build_stats()
 _, static = S.load_months(stats)
 test_ds = S.PM25Test(stats, static)

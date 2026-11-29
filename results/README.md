@@ -19,6 +19,7 @@ Run records downloaded from the Kaggle notebooks in [`notebooks/kaggle/`](../not
 | `ridge/ridge.json` | ridge regression: penalty search, weights, validation metrics |
 | `hybrid/hybrid.json` | the gradient-boosted correction: out-of-fold scores per month, the rule and its verdict |
 | `maps/maps.json`, `maps/maps.npz` | per-cell error maps (five-seed means), as 140 x 124 arrays |
+| `model_verify_leakfree/verify.json` | the published Kaggle model (version 3) reproduces the submitted leak-free forecasts exactly |
 | `test_scores.csv` | every test score of the study, with the submission description |
 | `earlier_iterations.csv` | test score at each development iteration |
 
