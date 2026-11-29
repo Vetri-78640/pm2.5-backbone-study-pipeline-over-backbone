@@ -47,16 +47,21 @@ if PS_FIX:
     print('psfc shifted to the training mean of each cell', flush=True)
 
 fc = M.Forecaster(MD)
+PM_FIX = os.environ.get('PM_FIX') == '1'
+SHIFT = (st['mean'][0] - np.log1p(pm).mean(0)).astype(np.float32) if PM_FIX else np.zeros(TLAT.shape, np.float32)
+if PM_FIX:
+    print('PM2.5 shifted per cell to the training level (log space), forecasts shifted back', flush=True)
 origins = [i for i in range(9, T - 16) if times[i].hour % 6 == 3]
 print(f'{T} hours {times[0]} to {times[-1]}; {len(origins)} forecast origins', flush=True)
 
 fcal, fraw, per, tru, hour_est = [], [], [], [], []
 for i in origins:
-    raw = {'cpm25': pm[i - 9:i + 1]}
+    raw = {'cpm25': np.expm1(np.log1p(pm[i - 9:i + 1]) + SHIFT)}
     for k, n in enumerate(order):
         raw[n] = wx[i - 9:i + 1, k]
     h0 = times[i - 9].hour
     p_raw, _ = fc(raw, calibrate=False, start_hour=h0)
+    p_raw = np.maximum(np.expm1(np.log1p(p_raw) - SHIFT), 0)
     fraw.append(p_raw)
     fcal.append(p_raw * fc.scales[:, None, None])
     _, he = fc(raw, calibrate=False)
@@ -139,8 +144,8 @@ for i, n in enumerate(names):
 res['input_z_scores'] = zs
 res['pm_levels'] = dict(live_cams_mean=round(float(pm.mean()), 2), live_cams_median=round(float(np.median(pm)), 2),
                         training_wrfchem_cell_mean_of_log_clim=round(float(np.expm1(st['mean'][0]).mean()), 2))
-json.dump(res, open(os.path.join(L, 'eval_psfix.json' if PS_FIX else 'eval.json'), 'w'), indent=1)
-np.savez_compressed(os.path.join(L, 'eval_arrays_psfix.npz' if PS_FIX else 'eval_arrays.npz'), cal=fcal[:, [0, 5, 11, 15]].astype(np.float32),
+json.dump(res, open(os.path.join(L, ('eval_pmfix.json' if PM_FIX else 'eval_psfix.json' if PS_FIX else 'eval.json')), 'w'), indent=1)
+np.savez_compressed(os.path.join(L, ('eval_arrays_pmfix.npz' if PM_FIX else 'eval_arrays_psfix.npz' if PS_FIX else 'eval_arrays.npz')), cal=fcal[:, [0, 5, 11, 15]].astype(np.float32),
                     per=per[:, [0, 5, 11, 15]].astype(np.float32), tru=tru[:, [0, 5, 11, 15]].astype(np.float32),
                     origins=np.array([str(times[i]) for i in origins]))
 print(json.dumps({k: res[k] for k in ('n_windows', 'episode_share', 'hour_estimator_error_hours', 'windows_resgru_rmse_below_persistence',

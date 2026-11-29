@@ -27,13 +27,24 @@ Both are interpolated bilinearly to the model's 140 x 124 grid. The training hou
 - On the study's validation data the same model was 31.2% below persistence in RMSE, so most of the skill carries over to real inputs.
 - Inputs: every field stays near the training distribution except surface pressure, whose per-cell z-scores spread 3.7 times wider (GFS and WRF-Chem use different terrain). Shifting each cell's pressure to its training mean (`PS_FIX=1`) changed little (score 0.881, RMSE 11.61), so it is optional.
 
-Full numbers: `results/eval_nov2026.json` and `results/eval_nov2026_psfc_shift.json`.
+Full numbers: `results/eval_nov2026.json`, `results/eval_nov2026_psfc_shift.json` and `results/eval_nov2026_pm_level_shift.json`.
+
+### Delhi: a local failure
+
+The map-wide numbers hide a local one. At the Delhi cell the network forecasts about twice the CAMS value from lead hour 6 on (CAMS about 108 µg/m³ on average, network 215 to 250), and its MAE there is 2 to 3 times that of persistence. Over the most polluted 2% of cells as a whole it still beats persistence (MAE 30 to 32 against 43 to 51 from hour 6). The likely cause is a level mismatch: in the 2016 WRF-Chem training data Delhi is far more polluted (December mean 466 µg/m³ at that cell) than in CAMS for November 2026, and the network's climatology inputs push it back toward that level.
+
+Shifting each cell's PM2.5 into the training level on the way in and back on the way out (`PM_FIX=1`, in log space by the difference between the training mean and the period mean) halves the Delhi error (MAE 54 to 88 against 105 to 144) and keeps the map-wide skill (RMSE 26.8% below persistence, 83% of cells better), but Delhi stays worse than persistence. CAMS itself is known to underestimate winter PM2.5 over Delhi, so whether the network or CAMS is closer to the real air there can only be settled with station data.
+
+## Live input
+
+`make_live.py` builds the latest input (the last 10 hours of GFS and CAMS on the model grid, in the format of `example_input.npz`) and, with `--upload`, puts `latest.npz` and `latest.json` in the Hugging Face dataset `imvetri/pm25-live`. A run takes about 9 minutes, most of it pacing the Open-Meteo requests.
 
 ## Limits
 
 - The truth here is CAMS, a model, not station measurements, and past CAMS hours from Open-Meteo are its forecasts joined in time. The test shows that the network forecasts the CAMS field better than persistence; a check against monitoring stations (OpenAQ or CPCB, which need a free API key) is still to do.
 - There is no comparison with the CAMS forecast itself, which is not available here as it was issued.
 - One period of 14 days in one season.
+- The per-cell shifts (`PS_FIX`, `PM_FIX`) use the mean over the same 14 days; in live use they would come from the previous 14 days.
 
 ## Run
 

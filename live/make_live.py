@@ -1,0 +1,107 @@
+"""Build the latest live input for the model: the last 10 hours of GFS weather and CAMS PM2.5 over India on
+the model's 140 x 124 grid, in the format of example_input.npz, plus latest.json with the times.
+With --upload it replaces latest.npz and latest.json in the Hugging Face dataset imvetri/pm25-live
+(token from the HF_TOKEN environment variable or the local Hugging Face login).
+usage: python make_live.py OUT_DIR [--upload]
+"""
+import os, sys, json, time, datetime as dt, urllib.request, urllib.error, tempfile
+import numpy as np, requests
+from scipy.interpolate import RegularGridInterpolator
+from huggingface_hub import hf_hub_download, HfApi
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import gfs_fetch as G
+
+REPO = 'imvetri/pm25-live'
+FEATS = ['cpm25', 'q2', 't2', 'u10', 'v10', 'pblh', 'psfc', 'swdown', 'rain']
+
+
+def latest_cycle(now):
+    t = now.replace(minute=0, second=0, microsecond=0, hour=now.hour - now.hour % 6)
+    for _ in range(8):
+        url = G.URL.format(d=t.strftime('%Y%m%d'), c=t.hour, k=6) + '.idx'
+        if requests.head(url, timeout=30).status_code == 200:
+            return t
+        t -= dt.timedelta(hours=6)
+    raise RuntimeError('no complete GFS cycle in the last 48 hours')
+
+
+def regrid(field, lat, lon, pts, shape):
+    if lat[0] > lat[-1]:
+        lat, field = lat[::-1], field[..., ::-1, :]
+    lead = field.shape[:-2]
+    f2 = field.reshape(-1, len(lat), len(lon))
+    out = np.stack([RegularGridInterpolator((lat, lon), f, bounds_error=False, fill_value=None)(pts) for f in f2])
+    return out.reshape(*lead, *shape).astype(np.float32)
+
+
+def cams_pm(hours):
+    """CAMS PM2.5 from Open-Meteo on a 0.5 deg grid for the given UTC hours -> (len(hours), 65, 63)."""
+    lat, lon = np.arange(6.5, 38.51, 0.5), np.arange(67.5, 98.51, 0.5)
+    pts = [(a, b) for a in lat for b in lon]
+    want = [h.strftime('%Y-%m-%dT%H:00') for h in hours]
+    a, b = hours[0].strftime('%Y-%m-%d'), hours[-1].strftime('%Y-%m-%d')
+    cols = []
+    for i in range(0, len(pts), 100):
+        ch = pts[i:i + 100]
+        q = (f"https://air-quality-api.open-meteo.com/v1/air-quality?latitude={','.join(f'{p[0]:.2f}' for p in ch)}"
+             f"&longitude={','.join(f'{p[1]:.2f}' for p in ch)}&hourly=pm2_5&domains=cams_global&timezone=GMT"
+             f"&start_date={a}&end_date={b}")
+        for attempt in range(8):
+            try:
+                d = json.load(urllib.request.urlopen(q, timeout=120))
+                break
+            except urllib.error.HTTPError as e:
+                if e.code != 429 or attempt == 7:
+                    raise
+                time.sleep(20 * (attempt + 1))
+        for r in (d if isinstance(d, list) else [d]):
+            idx = [r['hourly']['time'].index(w) for w in want]
+            v = [r['hourly']['pm2_5'][j] for j in idx]
+            if any(x is None for x in v):
+                raise RuntimeError('CAMS PM2.5 missing for some of the input hours')
+            cols.append(np.array(v, np.float32))
+        time.sleep(10)
+    return np.stack(cols, 1).reshape(len(hours), len(lat), len(lon)), lat, lon
+
+
+def main():
+    out = sys.argv[1]
+    os.makedirs(out, exist_ok=True)
+    st = np.load(hf_hub_download('imvetri/resgru-unet-pm25', 'stats.npz'))
+    pts = np.stack([st['lat'].ravel(), st['lon'].ravel()], -1)
+    shape = st['lat'].shape
+    c = latest_cycle(dt.datetime.now(dt.timezone.utc).replace(tzinfo=None))
+    last = c + dt.timedelta(hours=6)
+    hours = [last - dt.timedelta(hours=9 - k) for k in range(10)]
+    with tempfile.TemporaryDirectory() as tmp:
+        for cy in (c - dt.timedelta(hours=6), c):
+            G.cycle(tmp, cy)
+        wx = np.stack([np.load(os.path.join(tmp, h.strftime('%Y%m%d%H') + '.npy')) for h in hours])
+    wx = regrid(wx, G.LAT[G.LI], G.LON[G.LJ], pts, shape)
+    raw = {n: wx[:, k] for k, n in enumerate(G.ORDER)}
+    raw['rain'] = np.maximum(raw['rain'], 0)
+    raw['swdown'] = np.maximum(raw['swdown'], 0)
+    pm, la, lo = cams_pm(hours)
+    raw['cpm25'] = np.maximum(regrid(pm, la, lo, pts, shape), 0)
+    assert all(raw[f].shape == (10, *shape) and np.isfinite(raw[f]).all() for f in FEATS)
+    np.savez_compressed(os.path.join(out, 'latest.npz'), **{f: raw[f] for f in FEATS})
+    info = dict(first_hour_utc=hours[0].strftime('%Y-%m-%dT%H:00Z'), last_hour_utc=hours[-1].strftime('%Y-%m-%dT%H:00Z'),
+                start_hour=hours[0].hour, gfs_cycle=c.strftime('%Y-%m-%dT%H:00Z'),
+                created_utc=dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'),
+                sources=dict(weather='NOAA GFS 0.25 deg, 1- to 6-hour forecasts of the last two cycles',
+                             pm25='CAMS global atmospheric composition forecasts (Copernicus) via Open-Meteo, 0.5 deg'),
+                pm25_mean_now=round(float(raw['cpm25'][-1].mean()), 2))
+    json.dump(info, open(os.path.join(out, 'latest.json'), 'w'), indent=1)
+    print(json.dumps(info), flush=True)
+    if '--upload' in sys.argv:
+        api = HfApi(token=os.environ.get('HF_TOKEN') or None)
+        for f in ('latest.npz', 'latest.json'):
+            api.upload_file(path_or_fileobj=os.path.join(out, f), path_in_repo=f, repo_id=REPO, repo_type='dataset',
+                            commit_message=f'Live input {info["last_hour_utc"]}')
+        api.super_squash_history(repo_id=REPO, repo_type='dataset', commit_message='Latest live input only')
+        print('uploaded to', REPO, flush=True)
+
+
+if __name__ == '__main__':
+    main()
