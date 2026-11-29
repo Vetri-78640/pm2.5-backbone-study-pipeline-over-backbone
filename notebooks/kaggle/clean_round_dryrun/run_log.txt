@@ -1,0 +1,183 @@
+device: cpu  backbone: resgru
+computing normalization stats (train region only)...
+PASS the notebook sets CLEAN_STL
+  APRIL_16: T=160  ep_ratio=0.0052
+  JULY_16: T=160  ep_ratio=0.0053
+  OCT_16: T=160  ep_ratio=0.0052
+  DEC_16: T=160  ep_ratio=0.0052
+PASS training masks come from the clean file, validation keeps the official masks
+  val hour estimation: <=1h 1.000
+  val: 8 windows  ep_density mean=0.0298
+############################################################ 
+analysis
+ ############################################################
+============================================================ 
+PRE-CHECK: 10 checkpoints
+ ============================================================
+  ok      AFNO V4 seed 42: /tmp/tmphh066xqh/inputs/code4cleanair-leak-free/afnov4_s42_phaseA_best.pt
+  ok      AFNO V4 seed 1337: /tmp/tmphh066xqh/inputs/code4cleanair-leak-free/afnov4_s1337_phaseA_best.pt
+  ok      AFNO V4 seed 1: /tmp/tmphh066xqh/inputs/code4cleanair-leak-free/afnov4_s1_phaseA_best.pt
+  ok      AFNO V4 seed 2: /tmp/tmphh066xqh/inputs/code4cleanair-leak-free/afnov4_s2_phaseA_best.pt
+  ok      AFNO V4 seed 3: /tmp/tmphh066xqh/inputs/code4cleanair-leak-free/afnov4_s3_phaseA_best.pt
+  ok      ResGRU-UNet seed 42: /tmp/tmphh066xqh/inputs/code4cleanair-leak-free/resgru_s42_phaseA_best.pt
+  ok      ResGRU-UNet seed 1337: /tmp/tmphh066xqh/inputs/code4cleanair-leak-free/resgru_s1337_phaseA_best.pt
+  ok      ResGRU-UNet seed 1: /tmp/tmphh066xqh/inputs/code4cleanair-leak-free/resgru_s1_phaseA_best.pt
+  ok      ResGRU-UNet seed 2: /tmp/tmphh066xqh/inputs/code4cleanair-leak-free/resgru_s2_phaseA_best.pt
+  ok      ResGRU-UNet seed 3: /tmp/tmphh066xqh/inputs/code4cleanair-leak-free/resgru_s3_phaseA_best.pt
+  APRIL_16: T=160  ep_ratio=0.0052
+  JULY_16: T=160  ep_ratio=0.0053
+  OCT_16: T=160  ep_ratio=0.0052
+  DEC_16: T=160  ep_ratio=0.0052
+  val hour estimation: <=1h 1.000
+  val: 8 windows  ep_density mean=0.0298
+  test start-hour histogram: [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+============================================================ 
+STEP A: 10 models on val and test
+ ============================================================
+  AFNO V4 seed 42: val 0.65623 (logged 0.65623)
+  AFNO V4 seed 1337: val 0.65649 (logged 0.65649)
+  AFNO V4 seed 1: val 0.65640 (logged 0.65640)
+  AFNO V4 seed 2: val 0.65640 (logged 0.65640)
+  AFNO V4 seed 3: val 0.65626 (logged 0.65626)
+  ResGRU-UNet seed 42: val 0.65647 (logged 0.65647)
+  ResGRU-UNet seed 1337: val 0.65647 (logged 0.65647)
+  ResGRU-UNet seed 1: val 0.65602 (logged 0.65602)
+  ResGRU-UNet seed 2: val 0.65662 (logged 0.65662)
+  ResGRU-UNet seed 3: val 0.65645 (logged 0.65645)
+============================================================ 
+STEP B: ensembles, uncertainty, pairwise
+ ============================================================
+  gap: {'ensemble': 3e-05, 'ensemble_ci95': [3e-05, 3e-05], 'ensemble_boot_share_above_0': 1.0, 'single_seed_mean': 5e-05, 'single_seed_mean_ci95': [5e-05, 5e-05], 'block': 13, 'n_boot': 20, 'blocks_per_month': [1, 1, 1, 1]}
+============================================================ 
+STEP C: where the difference is
+ ============================================================
+============================================================ 
+STEP D: calibration (in sample, leave one month out)
+ ============================================================
+  AFNO V4: uncalibrated 0.65663, in sample 0.65665, leave-one-month-out 0.65663
+  ResGRU-UNet: uncalibrated 0.65666, in sample 0.65672, leave-one-month-out 0.65669
+============================================================ 
+STEP E: test predictions, seed spread, agreement
+ ============================================================
+  analysis.json and 4 figures written; checks: all pass
+############################################################ 
+regression
+ ############################################################
+============================================================ 
+PRE-CHECK: 17 checkpoints, analysis.json, final-round summary
+ ============================================================
+  ok      afnov4 seed 42
+  ok      afnov4 seed 1337
+  ok      afnov4 seed 1
+  ok      afnov4 seed 2
+  ok      afnov4 seed 3
+  ok      resgru seed 42
+  ok      resgru seed 1337
+  ok      resgru seed 1
+  ok      resgru seed 2
+  ok      resgru seed 3
+  ok      fmgwaclu seed 42
+  ok      convlstm seed 42
+  ok      patchafno seed 42
+  ok      afnov4_allskip seed 42
+  ok      afnov4_pad seed 42
+  ok      afnov4_nosparse seed 42
+  ok      resgru_norec seed 42
+  APRIL_16: T=160  ep_ratio=0.0052
+  JULY_16: T=160  ep_ratio=0.0053
+  OCT_16: T=160  ep_ratio=0.0052
+  DEC_16: T=160  ep_ratio=0.0052
+  val hour estimation: <=1h 1.000
+  val: 8 windows  ep_density mean=0.0298
+============================================================ 
+STEP A: every trained model on val
+ ============================================================
+  AFNO V4 seed 42                            round one (1 seed); 5 seeds  MAE   20.408  RMSE   27.836  R2 -0.9295  R2 log -1.0121  score 0.65623
+  AFNO V4 seed 1337                          5 seeds                      MAE   20.919  RMSE   28.528  R2 -1.0267  R2 log -1.0071  score 0.65649
+  AFNO V4 seed 1                             5 seeds                      MAE   20.612  RMSE   28.114  R2 -0.9683  R2 log -1.0083  score 0.65640
+  AFNO V4 seed 2                             5 seeds                      MAE   21.090  RMSE   28.765  R2 -1.0605  R2 log -1.0112  score 0.65640
+  AFNO V4 seed 3                             5 seeds                      MAE   20.700  RMSE   28.224  R2 -0.9838  R2 log -1.0068  score 0.65626
+  ResGRU-UNet seed 42                        round one (1 seed); 5 seeds  MAE   21.036  RMSE   28.691  R2 -1.0498  R2 log -1.0082  score 0.65647
+  ResGRU-UNet seed 1337                      5 seeds                      MAE   20.902  RMSE   28.510  R2 -1.0241  R2 log -1.0067  score 0.65647
+  ResGRU-UNet seed 1                         5 seeds                      MAE   21.592  RMSE   29.458  R2 -1.1609  R2 log -1.0239  score 0.65602
+  ResGRU-UNet seed 2                         5 seeds                      MAE   20.868  RMSE   28.461  R2 -1.0172  R2 log -1.0034  score 0.65662
+  ResGRU-UNet seed 3                         5 seeds                      MAE   20.780  RMSE   28.351  R2 -1.0016  R2 log -1.0086  score 0.65645
+  FMG-WACLU seed 42                          round one (1 seed)           MAE   20.963  RMSE   28.593  R2 -1.0360  R2 log -1.0055  score 0.65664
+  ConvLSTM seed 42                           round one (1 seed)           MAE   20.835  RMSE   28.419  R2 -1.0113  R2 log -1.0079  score 0.65651
+  patch AFNO seed 42                         round one (1 seed)           MAE   20.811  RMSE   28.385  R2 -1.0064  R2 log -1.0060  score 0.65651
+  AFNO V4, all-hour skips (H1) seed 42       ablation (1 seed)            MAE   21.205  RMSE   28.932  R2 -1.0845  R2 log -1.0154  score 0.65623
+  AFNO V4, padded (H2) seed 42               ablation (1 seed)            MAE   20.797  RMSE   28.368  R2 -1.0041  R2 log -1.0066  score 0.65643
+  AFNO V4, no soft-threshold (H3) seed 42    ablation (1 seed)            MAE   20.408  RMSE   27.836  R2 -0.9295  R2 log -1.0120  score 0.65623
+  ResGRU-UNet, no recurrence (H4) seed 42    ablation (1 seed)            MAE   20.939  RMSE   28.559  R2 -1.0311  R2 log -1.0070  score 0.65644
+============================================================ 
+STEP B: 2- and 5-seed means, calibrated
+ ============================================================
+  AFNO V4 2-seed mean                        final round (2 seeds)        MAE   20.637  RMSE   28.142  R2 -0.9721  R2 log -1.0039  score 0.65657
+  AFNO V4 2-seed + cal (in sample)           final round (2 seeds)        MAE   20.813  RMSE   28.382  R2 -1.0061  R2 log -1.0045  score 0.65663
+  AFNO V4 2-seed + cal (leave-one-month-out) final round (2 seeds)        MAE   20.812  RMSE   28.380  R2 -1.0057  R2 log -1.0046  score 0.65660
+  AFNO V4 5-seed mean                        5 seeds                      MAE   20.711  RMSE   28.240  R2 -0.9859  R2 log -1.0018  score 0.65663
+  AFNO V4 5-seed + cal (in sample)           5 seeds                      MAE   20.796  RMSE   28.356  R2 -1.0023  R2 log -1.0026  score 0.65665
+  AFNO V4 5-seed + cal (leave-one-month-out) 5 seeds                      MAE   20.812  RMSE   28.378  R2 -1.0054  R2 log -1.0027  score 0.65663
+  ResGRU-UNet 2-seed mean                    final round (2 seeds)        MAE   20.953  RMSE   28.574  R2 -1.0332  R2 log -1.0043  score 0.65659
+  ResGRU-UNet 2-seed + cal (in sample)       final round (2 seeds)        MAE   20.810  RMSE   28.380  R2 -1.0057  R2 log -1.0027  score 0.65662
+  ResGRU-UNet 2-seed + cal (leave-one-month-out) final round (2 seeds)        MAE   20.804  RMSE   28.372  R2 -1.0046  R2 log -1.0028  score 0.65660
+  ResGRU-UNet 5-seed mean                    5 seeds                      MAE   21.001  RMSE   28.641  R2 -1.0427  R2 log -1.0034  score 0.65666
+  ResGRU-UNet 5-seed + cal (in sample)       5 seeds                      MAE   20.788  RMSE   28.351  R2 -1.0016  R2 log -1.0007  score 0.65672
+  ResGRU-UNet 5-seed + cal (leave-one-month-out) 5 seeds                      MAE   20.799  RMSE   28.365  R2 -1.0036  R2 log -1.0009  score 0.65669
+============================================================ 
+STEP C: persistence
+ ============================================================
+  persistence (last input hour)              baseline                     MAE   20.784  RMSE   28.343  R2 -1.0005  R2 log -1.0019  score 0.65665
+  regression_metrics.json written (30 models); checks: all pass
+############################################################ 
+maps
+ ############################################################
+  APRIL_16: T=160  ep_ratio=0.0052
+  JULY_16: T=160  ep_ratio=0.0053
+  OCT_16: T=160  ep_ratio=0.0052
+  DEC_16: T=160  ep_ratio=0.0052
+  val hour estimation: <=1h 1.000
+  val: 8 windows  ep_density mean=0.0298
+  maps.npz written; checks: {'every map is 140 x 124 and finite': True, 'ensemble MAE map averages to the regression run (21.00 / 20.71 within 0.01)': True}
+############################################################ 
+hybrid
+ ############################################################
+  APRIL_16: T=160  ep_ratio=0.0052
+  JULY_16: T=160  ep_ratio=0.0053
+  OCT_16: T=160  ep_ratio=0.0052
+  DEC_16: T=160  ep_ratio=0.0052
+  val hour estimation: <=1h 1.000
+  val: 8 windows  ep_density mean=0.0298
+  held out APRIL_16: ensemble 0.65680  hybrid 0.70294  gain +0.04614  (64 s)
+  held out JULY_16: ensemble 0.65880  hybrid 0.70585  gain +0.04705  (72 s)
+  held out OCT_16: ensemble 0.65662  hybrid 0.70628  gain +0.04966  (80 s)
+  held out DEC_16: ensemble 0.65441  hybrid 0.70504  gain +0.05063  (88 s)
+  test start-hour histogram: [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  pooled: ensemble 0.65666  hybrid 0.70503  months won 4/4  verdict: better
+  checks: all pass
+############################################################ 
+ridge
+ ############################################################
+  APRIL_16: T=160  ep_ratio=0.0052
+  JULY_16: T=160  ep_ratio=0.0053
+  OCT_16: T=160  ep_ratio=0.0052
+  DEC_16: T=160  ep_ratio=0.0052
+  train: 380 windows  ep_density mean=0.0000
+  val hour estimation: <=1h 1.000
+  val: 8 windows  ep_density mean=0.0298
+  fitted on 412,300 pixel-windows (380 train windows)
+  lambda 0.01: val score 0.70366
+  lambda 1.0: val score 0.70366
+  lambda 100.0: val score 0.70372
+  lambda 10000.0: val score 0.70291
+  lambda 1000000.0: val score 0.68920
+  lambda zero: val score 0.65665
+  test start-hour histogram: [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  ridge: MAE 14.409 RMSE 20.512 R2 -0.0478 score 0.70372; checks: all pass
+clean round finished: {'analysis.json': True, 'regression_metrics.json': True, 'maps.json': True, 'hybrid.json': True, 'ridge.json': True}
+PASS every stage passes its checks: {'analysis.json': True, 'regression_metrics.json': True, 'maps.json': True, 'hybrid.json': True, 'ridge.json': True}
+PASS analysis and regression agree
+PASS no comparison with the old final round in clean mode
+PASS test predictions and maps written
+======================================================================
+DRY RUN PASSED
