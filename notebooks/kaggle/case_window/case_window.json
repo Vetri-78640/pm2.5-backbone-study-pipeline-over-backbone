@@ -1,0 +1,19 @@
+{
+ "window": 160,
+ "month": "DEC_16",
+ "start": 606,
+ "scores": {
+  "afnov4": {
+   "score": 0.90776,
+   "gsmape": 0.23897,
+   "esmape": 0.25402,
+   "ecorr": 0.93955
+  },
+  "resgru": {
+   "score": 0.91318,
+   "gsmape": 0.22344,
+   "esmape": 0.23226,
+   "ecorr": 0.93478
+  }
+ }
+}

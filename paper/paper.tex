@@ -970,30 +970,10 @@ Table~\ref{tab:lead} gives the regression metrics at five lead hours, and Table~
 
 Fig.~\ref{fig:calibscales} shows the fitted calibration factors and Fig.~\ref{fig:hybrid} the hybrid by held-out month with its feature importance. Fig.~\ref{fig:ridge} shows the ridge weights and Fig.~\ref{fig:case} the validation window with the most episode cells. Fig.~\ref{fig:terms} splits the score into its three terms by lead hour, and Fig.~\ref{fig:smape} maps the SMAPE of both ensembles.
 
-
-\begin{table*}[tp]
-\centering
-\caption{Validation MAE / RMSE (\ugm) / $R^2$ at five lead hours (no calibration)}
-\label{tab:lead}
-\begin{tabular}{@{}lccccc@{}}
-\toprule
-Model & $h=1$ & $h=4$ & $h=8$ & $h=12$ & $h=16$ \\
-\midrule
-Persistence & 2.14 / 6.82 / 0.985 & 7.32 / 19.49 / 0.875 & 11.63 / 28.19 / 0.735 & 13.58 / 31.53 / 0.667 & 13.57 / 31.41 / 0.674 \\
-Seasonal naive & 11.78 / 27.42 / 0.751 & 11.72 / 27.26 / 0.755 & 11.55 / 26.84 / 0.760 & 11.38 / 26.40 / 0.767 & 11.31 / 26.22 / 0.773 \\
-Ridge & 1.58 / 5.59 / 0.990 & 6.60 / 17.07 / 0.904 & 9.68 / 23.20 / 0.821 & 10.50 / 24.71 / 0.796 & 11.00 / 25.67 / 0.782 \\
-AFNO V4, 5 seeds & 1.49 / 5.48 / 0.990 & 4.81 / 14.77 / 0.928 & 7.71 / 20.94 / 0.854 & 9.12 / 22.85 / 0.825 & 9.85 / 23.89 / 0.811 \\
-ResGRU-UNet, 5 seeds & 1.32 / 4.91 / 0.992 & 4.27 / 13.27 / 0.942 & 6.87 / 19.04 / 0.879 & 8.20 / 21.33 / 0.848 & 9.12 / 23.09 / 0.824 \\
-\bottomrule
-\end{tabular}
-\end{table*}
-
-\begin{figure*}[tp]
-\centering
-\includegraphics[width=\textwidth]{fig_hybrid.pdf}
-\caption{The hybrid of the network and a gradient-boosted correction. (a) Score in each held-out month: the correction lowers it every time. (b) RMSE in each held-out month: lower in April and October, higher in July and December. (c) The twelve features with the largest share of LightGBM's split gain, from a fit on all four months.}
-\label{fig:hybrid}
-\end{figure*}
+\setcounter{dbltopnumber}{4}
+\renewcommand{\dbltopfraction}{0.95}
+\renewcommand{\dblfloatpagefraction}{0.85}
+\setcounter{totalnumber}{8}
 
 \begin{table}[H]
 \centering
@@ -1108,64 +1088,34 @@ $10^{6}$ & 0.85753 \\
 \end{tabular}
 \end{table}
 
-\begin{table}[H]
+\begin{table*}[tp]
 \centering
-\caption{Automated checks in the run records}
-\label{tab:checks}
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}lrp{0.55\columnwidth}@{}}
+\caption{Validation MAE / RMSE (\ugm) / $R^2$ at five lead hours (no calibration)}
+\label{tab:lead}
+\begin{tabular}{@{}lccccc@{}}
 \toprule
-Stage & Checks & Examples \\
+Model & $h=1$ & $h=4$ & $h=8$ & $h=12$ & $h=16$ \\
 \midrule
-Leak audit & 19 & 17 models reproduce their logged scores before the input is corrected; ensembles reproduced \\
-Analysis & 20 & ten seeds' validation scores; ten seeds' test forecasts \\
-Regression & 25 & 17 runs (7 not retrained: by design, see text), the ensembles and calibration, persistence, truth against itself \\
-Baselines & 3 & 24-h lag inside the month; loader truth equals the raw series \\
-Ridge & 3 & zero weights give persistence; valid test forecasts \\
-Hybrid & 7 & zero correction gives the ensemble, on validation and test; out-of-fold folds \\
-Maps & 2 & map shapes; maps average to the regression MAE \\
-\midrule
-Total & 79 & 72 pass; 7 fail by design (see text) \\
+Persistence & 2.14 / 6.82 / 0.985 & 7.32 / 19.49 / 0.875 & 11.63 / 28.19 / 0.735 & 13.58 / 31.53 / 0.667 & 13.57 / 31.41 / 0.674 \\
+Seasonal naive & 11.78 / 27.42 / 0.751 & 11.72 / 27.26 / 0.755 & 11.55 / 26.84 / 0.760 & 11.38 / 26.40 / 0.767 & 11.31 / 26.22 / 0.773 \\
+Ridge & 1.58 / 5.59 / 0.990 & 6.60 / 17.07 / 0.904 & 9.68 / 23.20 / 0.821 & 10.50 / 24.71 / 0.796 & 11.00 / 25.67 / 0.782 \\
+AFNO V4, 5 seeds & 1.49 / 5.48 / 0.990 & 4.81 / 14.77 / 0.928 & 7.71 / 20.94 / 0.854 & 9.12 / 22.85 / 0.825 & 9.85 / 23.89 / 0.811 \\
+ResGRU-UNet, 5 seeds & 1.32 / 4.91 / 0.992 & 4.27 / 13.27 / 0.942 & 6.87 / 19.04 / 0.879 & 8.20 / 21.33 / 0.848 & 9.12 / 23.09 / 0.824 \\
 \bottomrule
 \end{tabular}
-\end{table}
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.85\columnwidth]{fig_ridge_weights.pdf}
-\caption{Ridge weights on the predicted log change by lead hour, for the six inputs with the largest weights (inputs standardized per cell). The other 23 weights stay within $\pm0.11$.}
-\label{fig:ridge}
-\end{figure}
-
-\begin{table}[H]
-\centering
-\caption{Mean SMAPE of the five-seed ensembles in each decile of cells, ranked by mean \PM{} (\ugm)}
-\label{tab:deciles}
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}clccc@{}}
-\toprule
-Decile & Cell mean & AFNO V4 & ResGRU-UNet & Difference \\
-\midrule
-1 & 3.0 to 5.4 & 0.232 & 0.212 & $-$0.020 \\
-2 & 5.4 to 10.4 & 0.266 & 0.245 & $-$0.021 \\
-3 & 10.4 to 13.9 & 0.199 & 0.184 & $-$0.015 \\
-4 & 13.9 to 17.4 & 0.193 & 0.178 & $-$0.015 \\
-5 & 17.4 to 24.1 & 0.218 & 0.198 & $-$0.020 \\
-6 & 24.1 to 35.5 & 0.189 & 0.170 & $-$0.019 \\
-7 & 35.5 to 45.0 & 0.161 & 0.146 & $-$0.016 \\
-8 & 45.0 to 61.2 & 0.181 & 0.166 & $-$0.015 \\
-9 & 61.2 to 82.7 & 0.181 & 0.163 & $-$0.017 \\
-10 & 82.7 to 294.5 & 0.237 & 0.218 & $-$0.019 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\renewcommand{\dblfloatpagefraction}{0.5}
+\end{table*}
 
 \begin{figure*}[tp]
 \centering
-\includegraphics[width=0.78\textwidth]{fig_case.pdf}
-\caption{The validation window with the most episode cells (December): truth with episode cells outlined (top), AFNO V4 (middle) and ResGRU-UNet (bottom) at lead hours 1, 6, 11 and 16, in grid coordinates on a log color scale. Both smooth the episode structure; ResGRU-UNet scores higher on this window (0.9132 against 0.9078) but has the lower episode correlation (0.935 against 0.940).}
+\includegraphics[width=\textwidth]{fig_hybrid.pdf}
+\caption{The hybrid of the network and a gradient-boosted correction. (a) Score in each held-out month: the correction lowers it every time. (b) RMSE in each held-out month: lower in April and October, higher in July and December. (c) The twelve features with the largest share of LightGBM's split gain, from a fit on all four months.}
+\label{fig:hybrid}
+\end{figure*}
+
+\begin{figure*}[tp]
+\centering
+\includegraphics[width=0.96\textwidth]{fig_case.pdf}
+\caption{The validation window with the most episode cells (December): truth (top, episode cells outlined in orange), AFNO V4 (middle) and ResGRU-UNet (bottom), the leak-free five-seed means, at lead hours 1, 6, 11 and 16, on a log color scale. Both smooth the episode structure; ResGRU-UNet scores higher on this window (0.9132 against 0.9078) but has the lower episode correlation (0.935 against 0.940).}
 \label{fig:case}
 \end{figure*}
 
@@ -1292,6 +1242,60 @@ Date & Forecast & Public & Private (test) \\
 \bottomrule
 \end{tabular}
 \end{table*}
+
+\balance
+
+\begin{table}[H]
+\centering
+\caption{Automated checks in the run records}
+\label{tab:checks}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrp{0.55\columnwidth}@{}}
+\toprule
+Stage & Checks & Examples \\
+\midrule
+Leak audit & 19 & 17 models reproduce their logged scores before the input is corrected; ensembles reproduced \\
+Analysis & 20 & ten seeds' validation scores; ten seeds' test forecasts \\
+Regression & 25 & 17 runs (7 not retrained: by design, see text), the ensembles and calibration, persistence, truth against itself \\
+Baselines & 3 & 24-h lag inside the month; loader truth equals the raw series \\
+Ridge & 3 & zero weights give persistence; valid test forecasts \\
+Hybrid & 7 & zero correction gives the ensemble, on validation and test; out-of-fold folds \\
+Maps & 2 & map shapes; maps average to the regression MAE \\
+\midrule
+Total & 79 & 72 pass; 7 fail by design (see text) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\columnwidth]{fig_ridge_weights.pdf}
+\caption{Ridge weights on the predicted log change by lead hour, for the six inputs with the largest weights (inputs standardized per cell). The other 23 weights stay within $\pm0.11$.}
+\label{fig:ridge}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Mean SMAPE of the five-seed ensembles in each decile of cells, ranked by mean \PM{} (\ugm)}
+\label{tab:deciles}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}clccc@{}}
+\toprule
+Decile & Cell mean & AFNO V4 & ResGRU-UNet & Difference \\
+\midrule
+1 & 3.0 to 5.4 & 0.232 & 0.212 & $-$0.020 \\
+2 & 5.4 to 10.4 & 0.266 & 0.245 & $-$0.021 \\
+3 & 10.4 to 13.9 & 0.199 & 0.184 & $-$0.015 \\
+4 & 13.9 to 17.4 & 0.193 & 0.178 & $-$0.015 \\
+5 & 17.4 to 24.1 & 0.218 & 0.198 & $-$0.020 \\
+6 & 24.1 to 35.5 & 0.189 & 0.170 & $-$0.019 \\
+7 & 35.5 to 45.0 & 0.161 & 0.146 & $-$0.016 \\
+8 & 45.0 to 61.2 & 0.181 & 0.166 & $-$0.015 \\
+9 & 61.2 to 82.7 & 0.181 & 0.163 & $-$0.017 \\
+10 & 82.7 to 294.5 & 0.237 & 0.218 & $-$0.019 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \FloatBarrier
 \end{document}

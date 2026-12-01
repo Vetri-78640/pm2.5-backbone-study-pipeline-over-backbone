@@ -1,0 +1,18 @@
+device: cpu  backbone: resgru
+  APRIL_16: T=715  ep_ratio=0.0196
+  JULY_16: T=739  ep_ratio=0.0184
+  OCT_16: T=739  ep_ratio=0.0192
+  DEC_16: T=739  ep_ratio=0.0228
+  val hour estimation: <=1h 0.977
+  val: 214 windows  ep_density mean=0.0182
+afnov4 42 done
+afnov4 1337 done
+afnov4 1 done
+afnov4 2 done
+afnov4 3 done
+resgru 42 done
+resgru 1337 done
+resgru 1 done
+resgru 2 done
+resgru 3 done
+window 160 DEC_16 606 {'afnov4': {'score': 0.90776, 'gsmape': 0.23897, 'esmape': 0.25402, 'ecorr': 0.93955}, 'resgru': {'score': 0.91318, 'gsmape': 0.22344, 'esmape': 0.23226, 'ecorr': 0.93478}}
