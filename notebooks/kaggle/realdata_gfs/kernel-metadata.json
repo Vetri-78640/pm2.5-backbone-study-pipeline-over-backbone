@@ -1,0 +1,15 @@
+{
+  "id": "imvetri0/code4cleanair-real-data-gfs",
+  "title": "Code4CleanAir Real Data GFS",
+  "code_file": "realdata_gfs.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}
