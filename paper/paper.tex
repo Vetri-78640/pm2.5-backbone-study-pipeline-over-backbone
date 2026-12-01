@@ -970,6 +970,31 @@ Table~\ref{tab:lead} gives the regression metrics at five lead hours, and Table~
 
 Fig.~\ref{fig:calibscales} shows the fitted calibration factors and Fig.~\ref{fig:hybrid} the hybrid by held-out month with its feature importance. Fig.~\ref{fig:ridge} shows the ridge weights and Fig.~\ref{fig:case} the validation window with the most episode cells. Fig.~\ref{fig:terms} splits the score into its three terms by lead hour, and Fig.~\ref{fig:smape} maps the SMAPE of both ensembles.
 
+
+\begin{table*}[tp]
+\centering
+\caption{Validation MAE / RMSE (\ugm) / $R^2$ at five lead hours (no calibration)}
+\label{tab:lead}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Model & $h=1$ & $h=4$ & $h=8$ & $h=12$ & $h=16$ \\
+\midrule
+Persistence & 2.14 / 6.82 / 0.985 & 7.32 / 19.49 / 0.875 & 11.63 / 28.19 / 0.735 & 13.58 / 31.53 / 0.667 & 13.57 / 31.41 / 0.674 \\
+Seasonal naive & 11.78 / 27.42 / 0.751 & 11.72 / 27.26 / 0.755 & 11.55 / 26.84 / 0.760 & 11.38 / 26.40 / 0.767 & 11.31 / 26.22 / 0.773 \\
+Ridge & 1.58 / 5.59 / 0.990 & 6.60 / 17.07 / 0.904 & 9.68 / 23.20 / 0.821 & 10.50 / 24.71 / 0.796 & 11.00 / 25.67 / 0.782 \\
+AFNO V4, 5 seeds & 1.49 / 5.48 / 0.990 & 4.81 / 14.77 / 0.928 & 7.71 / 20.94 / 0.854 & 9.12 / 22.85 / 0.825 & 9.85 / 23.89 / 0.811 \\
+ResGRU-UNet, 5 seeds & 1.32 / 4.91 / 0.992 & 4.27 / 13.27 / 0.942 & 6.87 / 19.04 / 0.879 & 8.20 / 21.33 / 0.848 & 9.12 / 23.09 / 0.824 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[tp]
+\centering
+\includegraphics[width=\textwidth]{fig_hybrid.pdf}
+\caption{The hybrid of the network and a gradient-boosted correction. (a) Score in each held-out month: the correction lowers it every time. (b) RMSE in each held-out month: lower in April and October, higher in July and December. (c) The twelve features with the largest share of LightGBM's split gain, from a fit on all four months.}
+\label{fig:hybrid}
+\end{figure*}
+
 \begin{table}[H]
 \centering
 \caption{Every seed of each finalist: validation, the private test (reported as test throughout) and the public test. No ensemble or calibration}
@@ -1105,30 +1130,6 @@ Total & 79 & 72 pass; 7 fail by design (see text) \\
 \end{tabular}
 \end{table}
 
-\begin{table*}[tp]
-\centering
-\caption{Validation MAE / RMSE (\ugm) / $R^2$ at five lead hours (no calibration)}
-\label{tab:lead}
-\begin{tabular}{@{}lccccc@{}}
-\toprule
-Model & $h=1$ & $h=4$ & $h=8$ & $h=12$ & $h=16$ \\
-\midrule
-Persistence & 2.14 / 6.82 / 0.985 & 7.32 / 19.49 / 0.875 & 11.63 / 28.19 / 0.735 & 13.58 / 31.53 / 0.667 & 13.57 / 31.41 / 0.674 \\
-Seasonal naive & 11.78 / 27.42 / 0.751 & 11.72 / 27.26 / 0.755 & 11.55 / 26.84 / 0.760 & 11.38 / 26.40 / 0.767 & 11.31 / 26.22 / 0.773 \\
-Ridge & 1.58 / 5.59 / 0.990 & 6.60 / 17.07 / 0.904 & 9.68 / 23.20 / 0.821 & 10.50 / 24.71 / 0.796 & 11.00 / 25.67 / 0.782 \\
-AFNO V4, 5 seeds & 1.49 / 5.48 / 0.990 & 4.81 / 14.77 / 0.928 & 7.71 / 20.94 / 0.854 & 9.12 / 22.85 / 0.825 & 9.85 / 23.89 / 0.811 \\
-ResGRU-UNet, 5 seeds & 1.32 / 4.91 / 0.992 & 4.27 / 13.27 / 0.942 & 6.87 / 19.04 / 0.879 & 8.20 / 21.33 / 0.848 & 9.12 / 23.09 / 0.824 \\
-\bottomrule
-\end{tabular}
-\end{table*}
-
-\begin{figure*}[tp]
-\centering
-\includegraphics[width=\textwidth]{fig_hybrid.pdf}
-\caption{The hybrid of the network and a gradient-boosted correction. (a) Score in each held-out month: the correction lowers it every time. (b) RMSE in each held-out month: lower in April and October, higher in July and December. (c) The twelve features with the largest share of LightGBM's split gain, from a fit on all four months.}
-\label{fig:hybrid}
-\end{figure*}
-
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.85\columnwidth]{fig_ridge_weights.pdf}
@@ -1159,6 +1160,8 @@ Decile & Cell mean & AFNO V4 & ResGRU-UNet & Difference \\
 \end{tabular}
 \end{table}
 
+\renewcommand{\dblfloatpagefraction}{0.5}
+
 \begin{figure*}[tp]
 \centering
 \includegraphics[width=0.78\textwidth]{fig_case.pdf}
@@ -1166,7 +1169,12 @@ Decile & Cell mean & AFNO V4 & ResGRU-UNet & Difference \\
 \label{fig:case}
 \end{figure*}
 
-\renewcommand{\dblfloatpagefraction}{0.5}
+\begin{figure*}[tp]
+\centering
+\includegraphics[width=0.9\textwidth]{fig_smape_maps.pdf}
+\caption{Mean SMAPE per cell for the five-seed ensembles of AFNO V4 (a) and ResGRU-UNet (b), and their difference (c). ResGRU-UNet is lower in 96.0\% of cells.}
+\label{fig:smape}
+\end{figure*}
 
 \begin{table*}[tp]
 \centering
@@ -1218,6 +1226,13 @@ ResGRU-UNet, 5 seeds & 6.34 & 18.20 & 0.890 & 0.168 & 0.273 & 0.952 & 0.951 & 31
 \bottomrule
 \end{tabular}
 \end{table*}
+
+\begin{figure*}[tp]
+\centering
+\includegraphics[width=\textwidth]{fig_terms_by_hour.pdf}
+\caption{The three terms of the benchmark score and the score itself by lead hour, on validation. Thin lines: single seeds; thick lines: five-seed ensembles.}
+\label{fig:terms}
+\end{figure*}
 
 \begin{table*}[tp]
 \centering
@@ -1277,20 +1292,6 @@ Date & Forecast & Public & Private (test) \\
 \bottomrule
 \end{tabular}
 \end{table*}
-
-\begin{figure*}[tp]
-\centering
-\includegraphics[width=\textwidth]{fig_terms_by_hour.pdf}
-\caption{The three terms of the benchmark score and the score itself by lead hour, on validation. Thin lines: single seeds; thick lines: five-seed ensembles.}
-\label{fig:terms}
-\end{figure*}
-
-\begin{figure*}[tp]
-\centering
-\includegraphics[width=0.9\textwidth]{fig_smape_maps.pdf}
-\caption{Mean SMAPE per cell for the five-seed ensembles of AFNO V4 (a) and ResGRU-UNet (b), and their difference (c). ResGRU-UNet is lower in 96.0\% of cells.}
-\label{fig:smape}
-\end{figure*}
 
 \FloatBarrier
 \end{document}
