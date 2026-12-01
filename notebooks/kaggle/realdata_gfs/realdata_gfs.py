@@ -107,7 +107,8 @@ for y, m in MONTHS:
     while t.month == m:
         hours.append(t)
         t += dt.timedelta(hours=1)
-    arr = np.stack([np.load(os.path.join(tmp, h.strftime('%Y%m%d%H') + '.npy')) for h in hours]).astype(np.float16)
+    arr = np.stack([np.load(os.path.join(tmp, h.strftime('%Y%m%d%H') + '.npy')) for h in hours]).astype(np.float32)
+    assert np.isfinite(arr).all(), 'non-finite GFS values'
     np.savez_compressed(name, wx=arr, first_hour=hours[0].strftime('%Y-%m-%dT%H'), order=np.array(ORDER), lat=LAT[LI], lon=LON[LJ])
     for f in os.listdir(tmp):
         os.remove(os.path.join(tmp, f))

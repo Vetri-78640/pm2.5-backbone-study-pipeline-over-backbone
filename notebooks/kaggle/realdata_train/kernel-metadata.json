@@ -1,0 +1,23 @@
+{
+  "id": "imvetri0/code4cleanair-real-data-train",
+  "title": "Code4CleanAir Real Data Train",
+  "code_file": "realdata_train.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [
+    "imvetri0/code4cleanair-real-data-assemble",
+    "imvetri0/code4cleanair-real-data-masks",
+    "imvetri0/code4cleanair-leak-free-resgru-seeds-42-1337-1-2-3",
+    "imvetri0/code4cleanair-backbone-study-leak-check"
+  ],
+  "model_sources": [
+    "imvetri0/resgru-unet-pm25/PyTorch/default/3"
+  ],
+  "machine_shape": "NvidiaTeslaT4"
+}

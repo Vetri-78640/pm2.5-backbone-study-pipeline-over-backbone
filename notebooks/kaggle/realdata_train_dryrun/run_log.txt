@@ -1,0 +1,58 @@
+device: cpu  backbone: resgru
+  train: 339 windows from ['DEC_25', 'JAN_26', 'FEB_26', 'MAR_26', 'APR_26', 'MAY_26', 'JUN_26', 'JUL_26', 'AUG_26']
+  val: 34 windows from ['SEP_26', 'OCT_26']
+  test: 39 windows from ['NOV_26']
+PASS the spread channel uses the 9 training months only
+PASS every window comes from a month of its own role
+PASS the last training windows end 12 hours before validation
+PASS the last validation windows end 12 hours before the test
+PASS input windows are finite with 20 channels
+PASS static channels are the training-month maps
+PASS hour channels equal the true hour of every split
+PASS normalization means equal the training-month average
+============================================================ 
+STEP 1: statistics, STL files, datasets
+ ============================================================
+  train: 339 windows from ['DEC_25', 'JAN_26', 'FEB_26', 'MAR_26', 'APR_26', 'MAY_26', 'JUN_26', 'JUL_26', 'AUG_26']
+  val: 34 windows from ['SEP_26', 'OCT_26']
+  test: 10 windows from ['NOV_26']
+============================================================ 
+STEP 2: persistence
+ ============================================================
+  persistence val: {'score': 0.65801, 'gsmape': 0.52518, 'esmape': 0.52547, 'ecorr': -0.0013, 'mae': 20.785098125965064, 'rmse': 28.36512419686898, 'r2': -1.0032975165294178, 'bias': -0.0350377472413678}
+  persistence test: {'score': 0.65896, 'gsmape': 0.52456, 'esmape': 0.52391, 'ecorr': 0.00224, 'mae': 20.747808313800306, 'rmse': 28.294919106346008, 'r2': -1.001659009782915, 'bias': 0.04579270536174423}
+============================================================ 
+STEP 3: finetune
+ ============================================================
+[real_finetune_s42] 84 optimizer steps per epoch, micro-batch 4 x 1
+  [real_finetune_s42 E1 0/84] loss=0.5129 gsm=0.5238 esm=0.5229 ec=-0.0046 lr=2.61e-05
+[real_finetune_s42] E1/1 (1339s, peak 0.0 GB, ~0 min left)
+  train | loss=0.5042 gsmape=0.5137 esmape=0.5139 ecorr=-0.0009
+  val   | score=0.6643  NormGlobalSMAPE=0.7469 NormEpisodeCorr=0.4993 NormEpisodeSMAPE=0.7468  (raw: gsm=0.5062 esm=0.5064 ec=-0.0013)  *BEST -> saved*
+  finetune val: {'name': 'finetune val', 'n_windows': 34, 'score': 0.66435, 'gsmape': 0.50617, 'esmape': 0.50643, 'ecorr': -0.00132, 'mae': 19.805141427621116, 'rmse': 26.879639512940567, 'r2': -0.7989659933464415, 'bias': -0.6581446770740954, 'best_epoch': 1}
+  finetune test: {'name': 'finetune test', 'n_windows': 10, 'score': 0.66538, 'gsmape': 0.5055, 'esmape': 0.50494, 'ecorr': 0.00269, 'mae': 19.765673466675874, 'rmse': 26.80951962664307, 'r2': -0.7970131168620957, 'bias': -0.5772531470335368, 'best_epoch': 1}
+============================================================ 
+STEP 3: scratch
+ ============================================================
+[real_scratch_s42] 84 optimizer steps per epoch, micro-batch 4 x 1
+  [real_scratch_s42 E1 0/84] loss=0.5129 gsm=0.5238 esm=0.5229 ec=-0.0046 lr=6.53e-05
+[real_scratch_s42] E1/1 (1340s, peak 0.0 GB, ~0 min left)
+  train | loss=0.4759 gsmape=0.4774 esmape=0.4775 ecorr=0.0005
+  val   | score=0.6836  NormGlobalSMAPE=0.7761 NormEpisodeCorr=0.4988 NormEpisodeSMAPE=0.7760  (raw: gsm=0.4479 esm=0.4481 ec=-0.0025)  *BEST -> saved*
+  scratch val: {'name': 'scratch val', 'n_windows': 34, 'score': 0.6836, 'gsmape': 0.44786, 'esmape': 0.44808, 'ecorr': -0.00249, 'mae': 16.88989280838755, 'rmse': 23.014402434912896, 'r2': -0.3187894969341458, 'bias': -2.887450596812141, 'best_epoch': 1}
+  scratch test: {'name': 'scratch test', 'n_windows': 10, 'score': 0.68467, 'gsmape': 0.4474, 'esmape': 0.44683, 'ecorr': 0.00228, 'mae': 16.863143344076548, 'rmse': 22.961442997660704, 'r2': -0.3181703464683572, 'bias': -2.7978657662628157, 'best_epoch': 1}
+============================================================ 
+STEP 4: the study network without retraining (its own 2016 statistics and static maps)
+ ============================================================
+  val: 34 windows from ['SEP_26', 'OCT_26']
+  study network val: {'name': 'study network val', 'n_windows': 34, 'score': 0.65801, 'gsmape': 0.52518, 'esmape': 0.52547, 'ecorr': -0.0013, 'mae': 20.785098124677923, 'rmse': 28.365124201782425, 'r2': -1.0032975172234453, 'bias': -0.035037749619736935}
+  test: 10 windows from ['NOV_26']
+  study network test: {'name': 'study network test', 'n_windows': 10, 'score': 0.65896, 'gsmape': 0.52456, 'esmape': 0.52391, 'ecorr': 0.00224, 'mae': 20.747808306147153, 'rmse': 28.29491910478499, 'r2': -1.0016590095620543, 'bias': 0.04579269429917709}
+finished 47.8 minutes
+PASS all four models reported: ['finetune', 'persistence', 'scratch', 'study_network_no_retraining']
+PASS finetune: scores, 16 factors and the cell report are present
+PASS scratch: scores, 16 factors and the cell report are present
+PASS persistence and the study network are scored
+PASS real_results.json written
+======================================================================
+DRY RUN PASSED

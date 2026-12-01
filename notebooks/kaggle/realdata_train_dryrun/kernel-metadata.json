@@ -1,0 +1,15 @@
+{
+  "id": "imvetri0/code4cleanair-real-data-train-dry-run",
+  "title": "Code4CleanAir Real Data Train Dry Run",
+  "code_file": "realdata_train_dryrun.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

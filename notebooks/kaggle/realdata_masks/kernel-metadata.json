@@ -1,0 +1,17 @@
+{
+  "id": "imvetri0/code4cleanair-real-data-masks",
+  "title": "Code4CleanAir Real Data Masks",
+  "code_file": "realdata_masks.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [
+    "imvetri0/code4cleanair-real-data-assemble"
+  ],
+  "model_sources": []
+}

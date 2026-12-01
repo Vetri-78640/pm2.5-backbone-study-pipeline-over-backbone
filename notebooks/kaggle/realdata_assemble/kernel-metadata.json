@@ -1,0 +1,19 @@
+{
+  "id": "imvetri0/code4cleanair-real-data-assemble",
+  "title": "Code4CleanAir Real Data Assemble",
+  "code_file": "realdata_assemble.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [
+    "imvetri0/cams-pm25-india-2025-12-to-2026-11"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [
+    "imvetri0/code4cleanair-real-data-gfs"
+  ],
+  "model_sources": []
+}
