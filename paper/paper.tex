@@ -737,7 +737,7 @@ For controlled comparisons of spatio-temporal forecasters we suggest:
 
 \section{Threats to Validity}
 \label{sec:threats}
-\textbf{External validity.} The data are simulations, not measurements, and skill on WRF-Chem fields need not carry over to monitored \PM. Training covers one month per season of one year, and the test set comes from the following year on the same grid.
+\textbf{External validity.} The data are simulations, not measurements, and skill on WRF-Chem fields need not carry over to monitored \PM. Training covers one month per season of one year, and the test set comes from the following year on the same grid. Appendix~\ref{app:real} reports a check on real GFS and CAMS inputs for one network; its truth is CAMS, not monitors, so this threat stands.
 
 \textbf{Internal validity.} The recipe was tuned for AFNO V4, which if anything favors it; ResGRU-UNet was not tuned. The later rounds were designed after round one's result. The pipeline gain bundles several changes that we did not separate for the three networks of Table~\ref{tab:samepipe}, patch AFNO's gain includes its bug fix, and ResGRU-UNet's the fix of an hour-of-day mismatch at test time. The step from V3 to V4 also added the multiscale block, which changes the network.
 
@@ -758,6 +758,7 @@ The code is at \url{https://github.com/Vetri-78640/pm2.5-backbone-study-pipeline
 \item the notebook builders and Kaggle tools (\texttt{scripts/}) and the dry runs, port check and config test (\texttt{tests/});
 \item six notebooks with outputs (\texttt{notebooks/}), and the Kaggle notebooks exactly as they ran, with their run logs (\texttt{notebooks/kaggle/});
 \item the study settings (\texttt{configs/}) and the run records (\texttt{results/}), including the leak audit and the leak-free retraining;
+\item the real-data stage and the live demonstration (\texttt{live/}, \texttt{src/realtrain.py}, \texttt{src/downscale.py}) with their run records (\texttt{results/real\_data/}, \texttt{results/downscale/});
 \item the AFNO V4 script and the original notebooks of the ported networks (\texttt{reference/}), and this paper with its figures (\texttt{paper/}).
 \end{itemize}
 The tables and figures of Sections~\ref{sec:results} and~\ref{sec:analysis} and Appendices~\ref{app:arch} and~\ref{app:supp} are built from the files in \texttt{results/}. The data exploration (Section~\ref{sec:eda} and Appendix~\ref{app:eda}) comes from notebooks 01 and 02, and the episode statistics of Section~\ref{sec:theory} from an earlier analysis of the training data that is not part of the repository. The data are not included; see \texttt{data/README.md}. The five leak-free ResGRU-UNet networks, with their calibration factors and normalization statistics, are at \url{https://www.kaggle.com/models/imvetri0/resgru-unet-pm25} (version 3); with the challenge data they reproduce the submitted forecasts exactly.
@@ -959,6 +960,38 @@ ConvLSTM step & $Nk^2(d_x+d_h)\,4d_h$ & $+(k-1)/2$ cells \\
 \end{table}
 
 \FloatBarrier
+\section{Real-Data Check and Live Demonstration}
+\label{app:real}
+
+The study uses simulated fields from one year. To see what the winning network does on real inputs, we fine-tuned ResGRU-UNet on weather from NOAA GFS and \PM{} from the Copernicus CAMS global forecasts for December 2025 to November 2026, and built a live demonstration from it. This check is separate from the controlled comparison: it uses one network, one seed and one test month, and its truth is CAMS, not a monitor. The conclusions of the paper do not rest on it.
+
+\textbf{Data and split.} The seven weather fields come from GFS at 0.25 degrees; \PM{} comes from the first 12 hours of the 00 and 12 UTC CAMS runs, which cover every hour once. Both were interpolated bilinearly to the 140 $\times$ 124 grid of the study. December to August trained, September and October validated and November tested, with 12-hour gaps between the roles. Normalization statistics, the climatology, the hour templates and the STL spread came from training months only; the episodes of each month came from its own STL and enter only the loss weights of training months and the score. The hour of day is the true UTC hour in every split. The fine-tuned network starts from the study's seed-42 weights (learning rate $10^{-4}$, 8 epochs); a second network trained from scratch (16 epochs) serves as a check.
+
+\begin{table}[!htb]
+\centering
+\caption{November 2026 test (695 windows, scored once against CAMS): persistence, the study network without retraining, and the two retrained networks. No calibration}
+\label{tab:real}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Model & Score & MAE & RMSE & $R^2$ \\
+\midrule
+Persistence & 0.8479 & 7.55 & 15.60 & 0.750 \\
+Study network, not retrained & 0.8725 & 6.26 & 12.37 & 0.843 \\
+Fine-tuned & \textbf{0.9014} & 4.90 & 9.44 & 0.909 \\
+Trained from scratch & 0.8988 & \textbf{4.82} & \textbf{9.30} & \textbf{0.911} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Results.} Table~\ref{tab:real} shows that the network trained only on 2016 simulation is better than persistence on real inputs (RMSE 12.4 against 15.6 \ugm) but far from what retraining gives (9.4). The clearest failure was over Delhi: 12 hours ahead, with CAMS at 126 \ugm, the study network forecast 283 and the fine-tuned network 136 (mean absolute error 162 and 28, against 50 for persistence). A calibration fitted on validation raised the fine-tuned score to 0.9048 but worsened MAE and RMSE to 5.57 and 10.64, so the demonstration does not use it.
+
+\textbf{Limits.} There is one seed, and the fine-tuned and from-scratch networks differ by 0.003 in score and in the opposite direction in MAE and RMSE, so we treat them as tied. Validation peaked at epoch 1 for the fine-tuned network and epoch 3 for the other, which points to the nine months of data as the limit. CAMS is also the source of the \PM{} inputs, so persistence is a strong baseline, and agreement with CAMS is not agreement with monitors. Only one winter is covered.
+
+\textbf{Live demonstration.} A job run twice a day builds the last 10 hours of GFS and CAMS inputs (CAMS through the Open-Meteo service on a 0.5 degree lattice), runs the network and publishes the forecast on a web page marked experimental. Open-Meteo is not the Copernicus download used in training, so we compared them on the 336 hours from 14 to 27 November 2026 on the model grid: mean \PM{} 26.00 against 26.09 \ugm, a per-hour log-space correlation of 0.9955 and 5\% less fine-scale gradient.
+
+\textbf{Learned sharpening.} CAMS is coarser (about 40 to 50 km) than the 25 km simulation, so the live maps are smoother than the training maps. We trained a small U-Net on the WRF-Chem fields to rebuild the 25 km field from a coarsened copy made with the live pipeline's own operator (blur, sampling on the 0.5 degree lattice, interpolation back), and rescale its output to average back to the input map. On the validation hours of the four 2016 months, which it never trained on, and with a blur of 1.2 grid cells, it lowered the RMSE of the coarse map from 7.95 to 5.74 \ugm{} and the MAE from 2.64 to 2.05, and recovered 77\% of the fine-scale power against 60\% for the coarse map; an independent CPU run gave 5.76 and 2.06. These numbers test simulated coarsening only. On real CAMS there is no fine-scale truth, so the added structure is learned from 2016 and not measured, and the page labels it so. The code and run records are in \texttt{live/}, \texttt{src/realtrain.py}, \texttt{src/downscale.py}, \texttt{results/real\_data/} and \texttt{results/downscale/}.
+
 \section{Full Results}
 \label{app:regfull}\label{app:tests}\label{app:checks}\label{app:extra}\label{app:supp}
 
