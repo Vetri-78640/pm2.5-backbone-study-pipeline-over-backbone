@@ -1,4 +1,5 @@
-import os
+import os, sys, subprocess
+subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'netCDF4'], check=True)
 
 
 def find_dir(root, must, depth=6):

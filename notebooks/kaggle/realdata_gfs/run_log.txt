@@ -1,0 +1,13 @@
+2025-12: (744, 8, 133, 129) in 143 s, finite True
+2026-01: (744, 8, 133, 129) in 136 s, finite True
+2026-02: (672, 8, 133, 129) in 127 s, finite True
+2026-03: (744, 8, 133, 129) in 135 s, finite True
+2026-04: (720, 8, 133, 129) in 131 s, finite True
+2026-05: (744, 8, 133, 129) in 137 s, finite True
+2026-06: (720, 8, 133, 129) in 133 s, finite True
+2026-07: (744, 8, 133, 129) in 139 s, finite True
+2026-08: (744, 8, 133, 129) in 139 s, finite True
+2026-09: (720, 8, 133, 129) in 133 s, finite True
+2026-10: (744, 8, 133, 129) in 136 s, finite True
+2026-11: (720, 8, 133, 129) in 129 s, finite True
+done

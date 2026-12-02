@@ -7,7 +7,7 @@
   "is_private": true,
   "enable_gpu": false,
   "enable_tpu": false,
-  "enable_internet": false,
+  "enable_internet": true,
   "dataset_sources": [
     "imvetri0/cams-pm25-india-2025-12-to-2026-11"
   ],

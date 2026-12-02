@@ -1,0 +1,86 @@
+device: cpu  backbone: resgru
+  WARNING: no cached mask for DEC_25, computing STL (about 14 min)...
+    DEC_25: 1/34 chunks  98s
+    DEC_25: 9/34 chunks  280s
+    DEC_25: 17/34 chunks  466s
+    DEC_25: 25/34 chunks  650s
+    DEC_25: 33/34 chunks  805s
+  DEC_25: episode ratio=0.0207  (812s)
+  WARNING: no cached mask for JAN_26, computing STL (about 14 min)...
+    JAN_26: 1/34 chunks  94s
+    JAN_26: 9/34 chunks  278s
+    JAN_26: 17/34 chunks  461s
+    JAN_26: 25/34 chunks  644s
+    JAN_26: 33/34 chunks  800s
+  JAN_26: episode ratio=0.0201  (807s)
+  WARNING: no cached mask for FEB_26, computing STL (about 14 min)...
+    FEB_26: 1/34 chunks  85s
+    FEB_26: 9/34 chunks  250s
+    FEB_26: 17/34 chunks  416s
+    FEB_26: 25/34 chunks  583s
+    FEB_26: 33/34 chunks  727s
+  FEB_26: episode ratio=0.0211  (733s)
+  WARNING: no cached mask for MAR_26, computing STL (about 14 min)...
+    MAR_26: 1/34 chunks  96s
+    MAR_26: 9/34 chunks  290s
+    MAR_26: 17/34 chunks  479s
+    MAR_26: 25/34 chunks  668s
+    MAR_26: 33/34 chunks  826s
+  MAR_26: episode ratio=0.0201  (832s)
+  WARNING: no cached mask for APR_26, computing STL (about 14 min)...
+    APR_26: 1/34 chunks  91s
+    APR_26: 9/34 chunks  267s
+    APR_26: 17/34 chunks  446s
+    APR_26: 25/34 chunks  624s
+    APR_26: 33/34 chunks  774s
+  APR_26: episode ratio=0.0217  (779s)
+  WARNING: no cached mask for MAY_26, computing STL (about 14 min)...
+    MAY_26: 1/34 chunks  96s
+    MAY_26: 9/34 chunks  279s
+    MAY_26: 17/34 chunks  462s
+    MAY_26: 25/34 chunks  646s
+    MAY_26: 33/34 chunks  804s
+  MAY_26: episode ratio=0.0224  (808s)
+  WARNING: no cached mask for JUN_26, computing STL (about 14 min)...
+    JUN_26: 1/34 chunks  90s
+    JUN_26: 9/34 chunks  264s
+    JUN_26: 17/34 chunks  439s
+    JUN_26: 25/34 chunks  614s
+    JUN_26: 33/34 chunks  763s
+  JUN_26: episode ratio=0.0218  (769s)
+  WARNING: no cached mask for JUL_26, computing STL (about 14 min)...
+    JUL_26: 1/34 chunks  100s
+    JUL_26: 9/34 chunks  287s
+    JUL_26: 17/34 chunks  471s
+    JUL_26: 25/34 chunks  657s
+    JUL_26: 33/34 chunks  814s
+  JUL_26: episode ratio=0.0218  (820s)
+  WARNING: no cached mask for AUG_26, computing STL (about 14 min)...
+    AUG_26: 1/34 chunks  96s
+    AUG_26: 9/34 chunks  281s
+    AUG_26: 17/34 chunks  465s
+    AUG_26: 25/34 chunks  647s
+    AUG_26: 33/34 chunks  802s
+  AUG_26: episode ratio=0.0208  (808s)
+  WARNING: no cached mask for SEP_26, computing STL (about 14 min)...
+    SEP_26: 1/34 chunks  90s
+    SEP_26: 9/34 chunks  266s
+    SEP_26: 17/34 chunks  442s
+    SEP_26: 25/34 chunks  620s
+    SEP_26: 33/34 chunks  768s
+  SEP_26: episode ratio=0.0222  (774s)
+  WARNING: no cached mask for OCT_26, computing STL (about 14 min)...
+    OCT_26: 1/34 chunks  93s
+    OCT_26: 9/34 chunks  277s
+    OCT_26: 17/34 chunks  462s
+    OCT_26: 25/34 chunks  647s
+    OCT_26: 33/34 chunks  803s
+  OCT_26: episode ratio=0.0218  (810s)
+  WARNING: no cached mask for NOV_26, computing STL (about 14 min)...
+    NOV_26: 1/34 chunks  91s
+    NOV_26: 9/34 chunks  268s
+    NOV_26: 17/34 chunks  443s
+    NOV_26: 25/34 chunks  620s
+    NOV_26: 33/34 chunks  771s
+  NOV_26: episode ratio=0.0210  (776s)
+done

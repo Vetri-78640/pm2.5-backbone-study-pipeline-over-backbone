@@ -1,0 +1,283 @@
+{
+ "seed": 42,
+ "roles": {
+  "DEC_25": "train",
+  "JAN_26": "train",
+  "FEB_26": "train",
+  "MAR_26": "train",
+  "APR_26": "train",
+  "MAY_26": "train",
+  "JUN_26": "train",
+  "JUL_26": "train",
+  "AUG_26": "train",
+  "SEP_26": "val",
+  "OCT_26": "val",
+  "NOV_26": "test"
+ },
+ "windows": {
+  "train": 6339,
+  "val": 702,
+  "test": 695
+ },
+ "models": {
+  "persistence": {
+   "val": {
+    "score": 0.82867,
+    "gsmape": 0.37577,
+    "esmape": 0.51013,
+    "ecorr": 0.85791,
+    "mae": 5.113190899643446,
+    "rmse": 10.183801019939501,
+    "r2": 0.6950284946587384,
+    "bias": -0.01856409518226597
+   },
+   "test": {
+    "score": 0.84792,
+    "gsmape": 0.37353,
+    "esmape": 0.45363,
+    "ecorr": 0.91471,
+    "mae": 7.553139879583,
+    "rmse": 15.598259889651885,
+    "r2": 0.7503844468281529,
+    "bias": -0.13056982372522125
+   }
+  },
+  "finetune": {
+   "val": {
+    "name": "finetune val",
+    "n_windows": 702,
+    "score": 0.88649,
+    "gsmape": 0.29074,
+    "esmape": 0.31696,
+    "ecorr": 0.92666,
+    "mae": 3.8789782359643596,
+    "rmse": 7.63207296171109,
+    "r2": 0.8287129695201747,
+    "bias": 1.2534954025836256,
+    "best_epoch": 1
+   },
+   "test": {
+    "name": "finetune test",
+    "n_windows": 695,
+    "score": 0.90142,
+    "gsmape": 0.27137,
+    "esmape": 0.28082,
+    "ecorr": 0.96072,
+    "mae": 4.902059964173929,
+    "rmse": 9.443400993419997,
+    "r2": 0.9085094578969223,
+    "bias": 1.2197769674561378,
+    "best_epoch": 1
+   },
+   "val_calibrated": {
+    "score": 0.89005,
+    "gsmape": 0.31138,
+    "esmape": 0.27498,
+    "ecorr": 0.92666,
+    "mae": 4.392289429121271,
+    "rmse": 8.550639641459284,
+    "r2": 0.7850008905484447,
+    "bias": 2.5482993469921618
+   },
+   "test_calibrated": {
+    "score": 0.90482,
+    "gsmape": 0.29168,
+    "esmape": 0.2401,
+    "ecorr": 0.96072,
+    "mae": 5.571058761037986,
+    "rmse": 10.639734389811874,
+    "r2": 0.8838602436061138,
+    "bias": 3.100756237796987
+   },
+   "scales": [
+    1.01,
+    1.01,
+    1.02,
+    1.02,
+    1.05,
+    1.06,
+    1.08,
+    1.09,
+    1.1,
+    1.1,
+    1.1,
+    1.1,
+    1.1,
+    1.1,
+    1.1,
+    1.1
+   ],
+   "cells_test": {
+    "lead6": {
+     "delhi_truth": 124.63603973388672,
+     "delhi_model": 134.1367950439453,
+     "delhi_mae_model": 24.952383041381836,
+     "delhi_mae_persistence": 41.92919158935547,
+     "hot_mae_model": 21.323734283447266,
+     "hot_mae_persistence": 41.70429992675781
+    },
+    "lead12": {
+     "delhi_truth": 125.58804321289062,
+     "delhi_model": 135.64414978027344,
+     "delhi_mae_model": 28.060083389282227,
+     "delhi_mae_persistence": 49.98709487915039,
+     "hot_mae_model": 27.25953483581543,
+     "hot_mae_persistence": 55.230247497558594
+    },
+    "lead16": {
+     "delhi_truth": 125.99494171142578,
+     "delhi_model": 133.4706573486328,
+     "delhi_mae_model": 31.87413215637207,
+     "delhi_mae_persistence": 53.72074508666992,
+     "hot_mae_model": 29.786529541015625,
+     "hot_mae_persistence": 53.81237030029297
+    }
+   }
+  },
+  "scratch": {
+   "val": {
+    "name": "scratch val",
+    "n_windows": 702,
+    "score": 0.88509,
+    "gsmape": 0.2889,
+    "esmape": 0.32491,
+    "ecorr": 0.92436,
+    "mae": 3.8513221125677544,
+    "rmse": 7.60339031475819,
+    "r2": 0.82999800271145,
+    "bias": 0.9969452040507705,
+    "best_epoch": 3
+   },
+   "test": {
+    "name": "scratch test",
+    "n_windows": 695,
+    "score": 0.89884,
+    "gsmape": 0.26842,
+    "esmape": 0.2999,
+    "ecorr": 0.96136,
+    "mae": 4.818959133763485,
+    "rmse": 9.298979815690132,
+    "r2": 0.9112864521305013,
+    "bias": 0.7238540836118824,
+    "best_epoch": 3
+   },
+   "val_calibrated": {
+    "score": 0.8894,
+    "gsmape": 0.3069,
+    "esmape": 0.28109,
+    "ecorr": 0.92436,
+    "mae": 4.3001118245932926,
+    "rmse": 8.435163439264308,
+    "r2": 0.7907687946413694,
+    "bias": 2.3119089413338156
+   },
+   "test_calibrated": {
+    "score": 0.90374,
+    "gsmape": 0.2857,
+    "esmape": 0.25324,
+    "ecorr": 0.96136,
+    "mae": 5.357707491301973,
+    "rmse": 10.234344908714222,
+    "r2": 0.8925418310220836,
+    "bias": 2.6258622243475407
+   },
+   "scales": [
+    1.01,
+    1.01,
+    1.02,
+    1.03,
+    1.05,
+    1.07,
+    1.09,
+    1.1,
+    1.1,
+    1.1,
+    1.1,
+    1.1,
+    1.1,
+    1.1,
+    1.1,
+    1.1
+   ],
+   "cells_test": {
+    "lead6": {
+     "delhi_truth": 124.63603973388672,
+     "delhi_model": 130.7982177734375,
+     "delhi_mae_model": 23.73678970336914,
+     "delhi_mae_persistence": 41.92919158935547,
+     "hot_mae_model": 20.260223388671875,
+     "hot_mae_persistence": 41.70429992675781
+    },
+    "lead12": {
+     "delhi_truth": 125.58804321289062,
+     "delhi_model": 132.81369018554688,
+     "delhi_mae_model": 26.354249954223633,
+     "delhi_mae_persistence": 49.98709487915039,
+     "hot_mae_model": 26.552980422973633,
+     "hot_mae_persistence": 55.230247497558594
+    },
+    "lead16": {
+     "delhi_truth": 125.99494171142578,
+     "delhi_model": 133.19960021972656,
+     "delhi_mae_model": 31.048307418823242,
+     "delhi_mae_persistence": 53.72074508666992,
+     "hot_mae_model": 29.60689926147461,
+     "hot_mae_persistence": 53.81237030029297
+    }
+   }
+  },
+  "study_network_no_retraining": {
+   "val": {
+    "name": "study network val",
+    "n_windows": 702,
+    "score": 0.85494,
+    "gsmape": 0.33566,
+    "esmape": 0.41115,
+    "ecorr": 0.87644,
+    "mae": 4.470314311595471,
+    "rmse": 8.752392667696972,
+    "r2": 0.7747353522002295,
+    "bias": 0.5612441236512784
+   },
+   "test": {
+    "name": "study network test",
+    "n_windows": 695,
+    "score": 0.87249,
+    "gsmape": 0.33159,
+    "esmape": 0.36327,
+    "ecorr": 0.92981,
+    "mae": 6.257510039548699,
+    "rmse": 12.373624384186837,
+    "r2": 0.8429227842123203,
+    "bias": 0.8331510711936826
+   },
+   "cells_test": {
+    "lead6": {
+     "delhi_truth": 124.63603973388672,
+     "delhi_model": 278.7106018066406,
+     "delhi_mae_model": 156.14913940429688,
+     "delhi_mae_persistence": 41.92919158935547,
+     "hot_mae_model": 31.5974063873291,
+     "hot_mae_persistence": 41.70429992675781
+    },
+    "lead12": {
+     "delhi_truth": 125.58804321289062,
+     "delhi_model": 282.63128662109375,
+     "delhi_mae_model": 162.34408569335938,
+     "delhi_mae_persistence": 49.98709487915039,
+     "hot_mae_model": 36.86482620239258,
+     "hot_mae_persistence": 55.230247497558594
+    },
+    "lead16": {
+     "delhi_truth": 125.99494171142578,
+     "delhi_model": 245.47378540039062,
+     "delhi_mae_model": 123.80029296875,
+     "delhi_mae_persistence": 53.72074508666992,
+     "hot_mae_model": 35.46583938598633,
+     "hot_mae_persistence": 53.81237030029297
+    }
+   }
+  }
+ },
+ "minutes": 233.7
+}

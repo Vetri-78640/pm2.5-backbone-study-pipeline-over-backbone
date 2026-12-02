@@ -1,0 +1,13 @@
+DEC_25 744 hours; PM2.5 mean 28.41
+JAN_26 744 hours; PM2.5 mean 31.81
+FEB_26 672 hours; PM2.5 mean 28.33
+MAR_26 744 hours; PM2.5 mean 22.51
+APR_26 720 hours; PM2.5 mean 18.98
+MAY_26 744 hours; PM2.5 mean 18.99
+JUN_26 720 hours; PM2.5 mean 19.23
+JUL_26 744 hours; PM2.5 mean 16.26
+AUG_26 744 hours; PM2.5 mean 14.92
+SEP_26 720 hours; PM2.5 mean 13.72
+OCT_26 744 hours; PM2.5 mean 19.6
+NOV_26 720 hours; PM2.5 mean 24.79
+done
