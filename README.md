@@ -113,6 +113,24 @@ The windows never shared hours, but two inputs did read validation hours: the st
 
 All result tables: [`results/README.md`](results/README.md).
 
+### Real-data check and live demonstration
+
+Separate from the controlled comparison (Appendix D of the paper): ResGRU-UNet fine-tuned on real NOAA GFS weather and Copernicus CAMS PM<sub>2.5</sub> for December 2025 to November 2026, tested once on November 2026 against CAMS (not monitoring stations).
+
+| Model | Score | MAE | RMSE | R<sup>2</sup> |
+|:--|--:|--:|--:|--:|
+| Persistence | 0.8479 | 7.55 | 15.60 | 0.750 |
+| Study network, not retrained | 0.8725 | 6.26 | 12.37 | 0.843 |
+| Fine-tuned on real data | **0.9014** | 4.90 | 9.44 | 0.909 |
+| Trained from scratch | 0.8988 | **4.82** | **9.30** | **0.911** |
+
+Over Delhi, 12 hours ahead, CAMS gave 126 ug/m3: the fine-tuned network 136, the study network 283. One seed, nine training months, one winter; treat it as a check, not a result of the study.
+
+- Live page (experimental, refreshed twice a day): https://huggingface.co/spaces/imvetri/pm25-live-india
+- Model: https://huggingface.co/imvetri/resgru-unet-pm25-live; latest input and forecast: https://huggingface.co/datasets/imvetri/pm25-live
+- A learned sharpener (`src/downscale.py`, trained on the WRF-Chem fields) adds fine detail to the coarser CAMS-based maps as a labelled option; on held-out 2016 hours it lowered the RMSE of the coarse map from 7.95 to 5.74 ug/m3. The added structure is learned from 2016, not measured.
+- Code and records: `live/`, `src/realtrain.py`, `results/real_data/`, `results/downscale/`.
+
 ## Method
 
 <p align="center">
