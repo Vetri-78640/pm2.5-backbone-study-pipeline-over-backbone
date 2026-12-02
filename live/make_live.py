@@ -1,18 +1,20 @@
 """Build the latest live input for the model: the last 10 hours of GFS weather and CAMS PM2.5 over India on
-the model's 140 x 124 grid, in the format of example_input.npz, plus latest.json with the times.
-With --upload it replaces latest.npz and latest.json in the Hugging Face dataset imvetri/pm25-live
+the model's 140 x 124 grid, in the format of example_input.npz, run the real-data ResGRU-UNet on it, and write
+latest.npz (input), forecast.npy (16, 140, 124 in ug/m3) and latest.json (times).
+With --upload it replaces those three files in the Hugging Face dataset imvetri/pm25-live
 (token from the HF_TOKEN environment variable or the local Hugging Face login).
 usage: python make_live.py OUT_DIR [--upload]
 """
 import os, sys, json, time, datetime as dt, urllib.request, urllib.error, tempfile
 import numpy as np, requests
 from scipy.interpolate import RegularGridInterpolator
-from huggingface_hub import hf_hub_download, HfApi
+from huggingface_hub import snapshot_download, HfApi
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gfs_fetch as G
 
 REPO = 'imvetri/pm25-live'
+MODEL = 'imvetri/resgru-unet-pm25-live'
 FEATS = ['cpm25', 'q2', 't2', 'u10', 'v10', 'pblh', 'psfc', 'swdown', 'rain']
 
 
@@ -68,7 +70,10 @@ def cams_pm(hours):
 def main():
     out = sys.argv[1]
     os.makedirs(out, exist_ok=True)
-    st = np.load(hf_hub_download('imvetri/resgru-unet-pm25', 'stats.npz'))
+    mdir = snapshot_download(MODEL, allow_patterns=['*.py', '*.npz', '*.npy', '*.safetensors'])
+    sys.path.insert(0, mdir)
+    import model as M
+    st = np.load(os.path.join(mdir, 'stats.npz'))
     pts = np.stack([st['lat'].ravel(), st['lon'].ravel()], -1)
     shape = st['lat'].shape
     c = latest_cycle(dt.datetime.now(dt.timezone.utc).replace(tzinfo=None))
@@ -86,17 +91,21 @@ def main():
     raw['cpm25'] = np.maximum(regrid(pm, la, lo, pts, shape), 0)
     assert all(raw[f].shape == (10, *shape) and np.isfinite(raw[f]).all() for f in FEATS)
     np.savez_compressed(os.path.join(out, 'latest.npz'), **{f: raw[f] for f in FEATS})
+    fc, _ = M.Forecaster(mdir)(raw, start_hour=hours[0].hour)
+    assert fc.shape == (16, *shape) and np.isfinite(fc).all() and fc.min() >= 0
+    np.save(os.path.join(out, 'forecast.npy'), fc.astype(np.float32))
     info = dict(first_hour_utc=hours[0].strftime('%Y-%m-%dT%H:00Z'), last_hour_utc=hours[-1].strftime('%Y-%m-%dT%H:00Z'),
                 start_hour=hours[0].hour, gfs_cycle=c.strftime('%Y-%m-%dT%H:00Z'),
                 created_utc=dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'),
                 sources=dict(weather='NOAA GFS 0.25 deg, 1- to 6-hour forecasts of the last two cycles',
                              pm25='CAMS global atmospheric composition forecasts (Copernicus) via Open-Meteo, 0.5 deg'),
-                pm25_mean_now=round(float(raw['cpm25'][-1].mean()), 2))
+                pm25_mean_now=round(float(raw['cpm25'][-1].mean()), 2), forecast_mean=[round(float(x), 2) for x in fc.mean((1, 2))],
+                model=MODEL)
     json.dump(info, open(os.path.join(out, 'latest.json'), 'w'), indent=1)
     print(json.dumps(info), flush=True)
     if '--upload' in sys.argv:
         api = HfApi(token=os.environ.get('HF_TOKEN') or None)
-        for f in ('latest.npz', 'latest.json'):
+        for f in ('latest.npz', 'forecast.npy', 'latest.json'):
             api.upload_file(path_or_fileobj=os.path.join(out, f), path_in_repo=f, repo_id=REPO, repo_type='dataset',
                             commit_message=f'Live input {info["last_hour_utc"]}')
         api.super_squash_history(repo_id=REPO, repo_type='dataset', commit_message='Latest live input only')

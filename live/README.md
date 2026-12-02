@@ -55,3 +55,10 @@ python evaluate.py data <folder of imvetri/resgru-unet-pm25> <that folder>/stats
 ```
 
 Data attribution: CAMS global forecasts (Copernicus Atmosphere Monitoring Service) via Open-Meteo; GFS from NOAA.
+
+## Live deployment (experimental)
+
+- Model: https://huggingface.co/imvetri/resgru-unet-pm25-live (fine-tuned on real GFS and CAMS data, no calibration). `export/` holds the scripts that built it from the Kaggle training output (`build_repo.py` static channels and weights, `export_onnx.py` and `fp16.py` for ONNX, `parity.py` checks it against `src/study.py`: identical inputs and forecasts).
+- `make_live.py OUT --upload` builds the last 10 hours of inputs, runs the model and replaces `latest.npz`, `forecast.npy` and `latest.json` in the dataset `imvetri/pm25-live`.
+- `.github/workflows/live.yml` runs it at 05:30 and 17:30 UTC and needs the repository secret `HF_TOKEN` (write access to `imvetri/pm25-live` only).
+- Page: https://huggingface.co/spaces/imvetri/pm25-live-india. It only draws the latest files and is checked against CAMS, not monitoring stations.

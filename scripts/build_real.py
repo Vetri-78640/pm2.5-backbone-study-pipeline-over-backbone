@@ -49,7 +49,8 @@ A = find_dir('/kaggle/input', ['cams_pm25_2025-12_to_2026-11.nc'])
 sys.argv = ['x', G, A, os.path.join(A, 'grid.npz'), '/kaggle/working']
 main()
 '''
-    helper = '''import os
+    helper = '''import os, sys, subprocess
+subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'netCDF4'], check=True)
 
 
 def find_dir(root, must, depth=6):
@@ -63,7 +64,7 @@ def find_dir(root, must, depth=6):
 
 '''
     write('assemble', helper + build + run,
-          meta('code4cleanair-real-data-assemble', 'Code4CleanAir Real Data Assemble', 'realdata_assemble.py', False, [GFS_K], [CAMS_DS]))
+          meta('code4cleanair-real-data-assemble', 'Code4CleanAir Real Data Assemble', 'realdata_assemble.py', False, [GFS_K], [CAMS_DS], internet=True))
 
 
 def masks():

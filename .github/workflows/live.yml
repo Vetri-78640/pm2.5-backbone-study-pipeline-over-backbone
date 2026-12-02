@@ -1,0 +1,19 @@
+name: live forecast
+on:
+  schedule:
+    - cron: '30 5,17 * * *'
+  workflow_dispatch:
+jobs:
+  forecast:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy scipy requests eccodes huggingface_hub safetensors
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: python live/make_live.py out --upload
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
