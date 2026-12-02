@@ -62,3 +62,9 @@ Data attribution: CAMS global forecasts (Copernicus Atmosphere Monitoring Servic
 - `make_live.py OUT --upload` builds the last 10 hours of inputs, runs the model and replaces `latest.npz`, `forecast.npy` and `latest.json` in the dataset `imvetri/pm25-live`.
 - `.github/workflows/live.yml` runs it at 05:30 and 17:30 UTC and needs the repository secret `HF_TOKEN` (write access to `imvetri/pm25-live` only).
 - Page: https://huggingface.co/spaces/imvetri/pm25-live-india. It only draws the latest files and is checked against CAMS, not monitoring stations.
+
+## Sharpened view (learned from simulation)
+
+The live forecast is built on CAMS PM2.5, which is coarser (about 40 to 50 km) than the 25 km WRF-Chem fields of the study. `src/downscale.py` trains a small U-Net on those fields to sharpen coarse maps: the coarse input is made from a WRF-Chem frame with the live pipeline's own operator (blur, sample on the 0.5 degree lattice, interpolate back), and the output is rescaled so that it averages back to the input map. `sharpen.py` applies it; `make_live.py` writes `sharp.npy` (10 input hours and 16 forecast hours); the page shows it as a switch, on by default and labelled.
+
+Validation on 2016 simulation hours held out from training (`results/downscale/sharpener_results.json`, coarse blur of 1.2 cells): RMSE 7.95 to 5.74 ug/m3, MAE 2.64 to 2.05, fine-scale detail 60% to 77% of the truth's. This was tested on simulated coarsening, not on real CAMS against observations; the added structure is learned from 2016, not measured.

@@ -12,6 +12,7 @@ from huggingface_hub import snapshot_download, HfApi
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gfs_fetch as G
+import sharpen as SH
 
 REPO = 'imvetri/pm25-live'
 MODEL = 'imvetri/resgru-unet-pm25-live'
@@ -70,7 +71,7 @@ def cams_pm(hours):
 def main():
     out = sys.argv[1]
     os.makedirs(out, exist_ok=True)
-    mdir = snapshot_download(MODEL, allow_patterns=['*.py', '*.npz', '*.npy', '*.safetensors'])
+    mdir = snapshot_download(MODEL, allow_patterns=['*.py', '*.npz', '*.npy', '*.safetensors', '*.pt'])
     sys.path.insert(0, mdir)
     import model as M
     st = np.load(os.path.join(mdir, 'stats.npz'))
@@ -94,18 +95,30 @@ def main():
     fc, _ = M.Forecaster(mdir)(raw, start_hour=hours[0].hour)
     assert fc.shape == (16, *shape) and np.isfinite(fc).all() and fc.min() >= 0
     np.save(os.path.join(out, 'forecast.npy'), fc.astype(np.float32))
+    try:
+        sharp = SH.sharpen_maps(np.concatenate([raw['cpm25'], fc]), hours[-1].month, os.path.join(mdir, 'sharpener'))
+        np.save(os.path.join(out, 'sharp.npy'), sharp)
+    except Exception as e:
+        sharp = None
+        print('sharpening failed, the page will show the plain forecast only:', repr(e), flush=True)
     info = dict(first_hour_utc=hours[0].strftime('%Y-%m-%dT%H:00Z'), last_hour_utc=hours[-1].strftime('%Y-%m-%dT%H:00Z'),
                 start_hour=hours[0].hour, gfs_cycle=c.strftime('%Y-%m-%dT%H:00Z'),
                 created_utc=dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'),
                 sources=dict(weather='NOAA GFS 0.25 deg, 1- to 6-hour forecasts of the last two cycles',
                              pm25='CAMS global atmospheric composition forecasts (Copernicus) via Open-Meteo, 0.5 deg'),
                 pm25_mean_now=round(float(raw['cpm25'][-1].mean()), 2), forecast_mean=[round(float(x), 2) for x in fc.mean((1, 2))],
-                model=MODEL)
+                model=MODEL, sharpened=sharp is not None)
     json.dump(info, open(os.path.join(out, 'latest.json'), 'w'), indent=1)
     print(json.dumps(info), flush=True)
     if '--upload' in sys.argv:
         api = HfApi(token=os.environ.get('HF_TOKEN') or None)
-        for f in ('latest.npz', 'forecast.npy', 'latest.json'):
+        files = ['latest.npz', 'forecast.npy', 'latest.json'] + (['sharp.npy'] if sharp is not None else [])
+        if sharp is None:
+            try:
+                api.delete_file('sharp.npy', repo_id=REPO, repo_type='dataset', commit_message='Remove stale sharpened maps')
+            except Exception:
+                pass
+        for f in files:
             api.upload_file(path_or_fileobj=os.path.join(out, f), path_in_repo=f, repo_id=REPO, repo_type='dataset',
                             commit_message=f'Live input {info["last_hour_utc"]}')
         api.super_squash_history(repo_id=REPO, repo_type='dataset', commit_message='Latest live input only')
