@@ -126,6 +126,8 @@ Separate from the controlled comparison (Appendix D of the paper): ResGRU-UNet f
 
 Over Delhi, 12 hours ahead, CAMS gave 126 ug/m3: the fine-tuned network 136, the study network 283. One seed, nine training months, one winter; treat it as a check, not a result of the study.
 
+Against 361 Indian monitoring stations (OpenAQ, November 2026, `results/station_eval/`) it is about as accurate as CAMS itself: MAE 38.5 and RMSE 65.1 ug/m3, against 38.6 and 65.8 for CAMS and 41.9 and 69.8 for persistence (8% lower RMSE than persistence at +16 h). It forecasts too low where pollution is high (highest-reading quarter of stations: observed 135, forecast 99 ug/m3). The 39% above is measured against CAMS, not against stations.
+
 - Live page (experimental, refreshed twice a day): https://huggingface.co/spaces/imvetri/pm25-live-india
 - Model: https://huggingface.co/imvetri/resgru-unet-pm25-live; latest input and forecast: https://huggingface.co/datasets/imvetri/pm25-live
 - A learned sharpener (`src/downscale.py`, trained on the WRF-Chem fields) adds fine detail to the coarser CAMS-based maps as a labelled option; on held-out 2016 hours it lowered the RMSE of the coarse map from 7.95 to 5.74 ug/m3. The added structure is learned from 2016, not measured.

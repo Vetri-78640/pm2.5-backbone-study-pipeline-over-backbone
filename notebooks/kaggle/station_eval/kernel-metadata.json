@@ -1,0 +1,21 @@
+{
+  "id": "imvetri0/code4cleanair-station-eval",
+  "title": "Code4CleanAir Station Eval",
+  "code_file": "station_eval.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [
+    "imvetri0/openaq-india-nov-2026"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [
+    "imvetri0/code4cleanair-real-data-assemble",
+    "imvetri0/code4cleanair-real-data-masks",
+    "imvetri0/code4cleanair-real-data-train"
+  ],
+  "model_sources": []
+}
