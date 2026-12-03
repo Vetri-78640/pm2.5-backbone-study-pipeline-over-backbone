@@ -1,19 +1,32 @@
 name: live forecast
 on:
   schedule:
-    - cron: '30 5,17 * * *'
+    - cron: '17 2,8,14,20 * * *'
   workflow_dispatch:
+concurrency:
+  group: live-forecast
+  cancel-in-progress: false
 jobs:
   forecast:
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - id: chk
+        run: |
+          age=$(curl -sL https://huggingface.co/datasets/imvetri/pm25-live/resolve/main/latest.json | python3 -c "import json,sys,datetime as d; j=json.load(sys.stdin); print(int((d.datetime.utcnow()-d.datetime.strptime(j['created_utc'],'%Y-%m-%dT%H:%MZ')).total_seconds()/3600))" || echo 999)
+          echo "data age in hours: $age"
+          if [ "$age" -lt 5 ] && [ "${{ github.event_name }}" = "schedule" ]; then echo "fresh=true" >> "$GITHUB_OUTPUT"; fi
+      - if: steps.chk.outputs.fresh != 'true'
+        uses: actions/checkout@v4
+      - if: steps.chk.outputs.fresh != 'true'
+        uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install numpy scipy requests eccodes huggingface_hub safetensors
-      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
-      - run: python live/make_live.py out --upload
+      - if: steps.chk.outputs.fresh != 'true'
+        run: pip install numpy scipy requests eccodes huggingface_hub safetensors
+      - if: steps.chk.outputs.fresh != 'true'
+        run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - if: steps.chk.outputs.fresh != 'true'
+        run: python live/make_live.py out --upload
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
