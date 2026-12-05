@@ -55,9 +55,13 @@ def cams_pm(hours):
                 d = json.load(urllib.request.urlopen(q, timeout=120))
                 break
             except urllib.error.HTTPError as e:
-                if e.code != 429 or attempt == 7:
+                if e.code not in (429, 500, 502, 503, 504) or attempt == 7:
                     raise
                 time.sleep(20 * (attempt + 1))
+            except (urllib.error.URLError, OSError, ValueError):
+                if attempt == 7:
+                    raise
+                time.sleep(10 * (attempt + 1))
         for r in (d if isinstance(d, list) else [d]):
             idx = [r['hourly']['time'].index(w) for w in want]
             v = [r['hourly']['pm2_5'][j] for j in idx]
