@@ -71,6 +71,21 @@ Validation on 2016 simulation hours held out from training (`results/downscale/s
 
 ## Station correction (monitoring stations)
 
-Against 356 OpenAQ stations, the live network forecast of 10 to 17 December 2026 (29 runs rebuilt with this code, identical to the published files for the runs still online) had RMSE 48.2 ug/m3, CAMS at the target hour 47.1 and persistence 50.8; it was too high in the cleanest places and too low in the most polluted. `station_correction.py` corrects each run with the stations' latest readings: for each station the log error of the CAMS input at its cell, at the latest hour 3 to 5 hours before the last input hour (the readings the job has at run time), is spread over the grid with a Gaussian kernel (L = 50 km, kappa = 0.1, so the correction fades to zero away from stations), and lead hour k gets `w_k` times that field as a log offset (`station_correction.json`, w from 0.67 at +1 h to about 0.37 at +16 h). The job writes it as `nudge.npy` (16 maps of log offsets); `forecast.npy` stays the network's own output, so the in-browser re-run still checks the published weights, and the page applies the offsets behind a switch, on by default. If OpenAQ fails or fewer than 50 stations report, the run is published without it.
+Against 356 OpenAQ stations, the live network forecast of 10 to 17 December 2026 (29 runs rebuilt with this code, identical to the published files for the runs still online) had RMSE 48.2 ug/m3, CAMS at the target hour 47.1 and persistence 50.8; it was too high in the cleanest places and too low in the most polluted.
 
-Test (leave-one-station-out, each half of the week fitted on the other): RMSE 50.2 to 47.6 (fit 10 to 13, test 14 to 17 December) and 47.4 to 43.8 (fit 14 to 17, test 10 to 13); correlation 0.45 to 0.53 and 0.38 to 0.49; the bias in the most polluted quarter of readings shrank from -42 to -33 and from -31 to -23 ug/m3. At the stations' own cells RMSE fell to 46.2 and 42.0. Only one week of December was tested, and stations are mostly in cities, so away from them the map is the network's forecast.
+`station_correction.py` corrects each run with the stations' readings. Station error e = log(1 + observed) - log(1 + CAMS at its cell); readings are labelled by the UTC hour their period starts in (Indian stations report on IST boundaries, 01:30 to 02:30 UTC is labelled 01 UTC). Two fields are spread over the grid with a Gaussian kernel (L = 50 km, kappa = 0.1, so they fade to zero away from stations): N from each station's latest error 3 to 5 hours before the last input hour (the readings the job has at run time), and H_k from each station's mean error at the hour of day of lead hour k over the last 48 hours. Lead hour k gets `a_k N + b_k H_k` as a log offset (`station_correction.json`; a falls from 0.44 at +1 h to 0.09 at +16 h, b rises from 0.44 to 0.69); without usable history it uses `w_k N` alone. The job writes it as `nudge.npy`; `forecast.npy` stays the network's own output, so the in-browser re-run still checks the published weights, and the page applies the offsets behind a switch, on by default. If OpenAQ fails or fewer than 50 stations report, the run is published without it.
+
+Tests, each station scored without its own reading (`station_tests/`, `results/station_correction/`):
+
+| Test | network | latest error only | latest + daily pattern |
+|---|---|---|---|
+| fitted on 10 to 13, tested on 14 to 17 December (latest only: L and kappa chosen on the fit half) | 50.2 | 47.6 | |
+| fitted on 14 to 17, tested on 10 to 13 December | 47.4 | 43.8 | |
+| daily pattern: fitted on 11 to 13, tested on 14 to 17 December | 50.2 | 48.4 | 46.7 |
+| daily pattern: fitted on 14 to 17, tested on 11 to 13 December | 44.5 | 38.8 | 37.4 |
+
+At the stations' own cells the latest + daily correction gives 43.8 and 34.1. Only one week of December was tested, and stations are mostly in cities, so away from them the map is the network's forecast.
+
+## Running record
+
+`record.py`: every run keeps its forecast at the station cells (network, corrected, persistence) in `archive/<last input hour>.npz` of the dataset; a later run whose 48 hours of station history cover all 16 target hours scores it against the stations, next to CAMS at the target hour, and appends a line to `scores.csv` (RMSE, MAE, bias and correlation of each). The page shows the last 7 days pooled. Archive files are kept 14 days; `scores.csv` is kept. The scoring was checked against an independent calculation on a rebuilt run (5,376 station-hours, network RMSE 51.13 in both).

@@ -21,21 +21,74 @@
  ],
  "clip": 1.2,
  "min_stations": 50,
- "fitted_on": "29 rebuilt live runs, GFS cycles 2026-12-10 00Z to 2026-12-17 00Z, 356 OpenAQ stations, station hours now-3 to now-5; L and kappa chosen on each half of the week and tested on the other; w fitted on all runs",
+ "fitted_on": "Rebuilt live runs, GFS cycles 2026-12-10 00Z to 2026-12-17 00Z, 356 OpenAQ stations. L and kappa chosen on each half of the week and tested on the other. w (latest error only, used when there is no 48-hour history): fitted on all 29 runs. a, b (latest error and daily pattern from 48 hours): fitted on the 21 runs with 48 hours of history.",
  "test": {
-  "fit_10_13_test_14_17_dec": {
-   "rmse_network": 50.21,
-   "rmse_corrected_leave_one_out": 47.62,
-   "rmse_corrected_station_included": 46.2,
-   "r_network": 0.449,
-   "r_corrected_leave_one_out": 0.527
+  "latest_only": {
+   "fit_10_13_test_14_17_dec": {
+    "rmse_network": 50.21,
+    "rmse_corrected_leave_one_out": 47.62,
+    "rmse_corrected_station_included": 46.2,
+    "r_network": 0.449,
+    "r_corrected_leave_one_out": 0.527
+   },
+   "fit_14_17_test_10_13_dec": {
+    "rmse_network": 47.4,
+    "rmse_corrected_leave_one_out": 43.84,
+    "rmse_corrected_station_included": 42.01,
+    "r_network": 0.375,
+    "r_corrected_leave_one_out": 0.491
+   }
   },
-  "fit_14_17_test_10_13_dec": {
-   "rmse_network": 47.4,
-   "rmse_corrected_leave_one_out": 43.84,
-   "rmse_corrected_station_included": 42.01,
-   "r_network": 0.375,
-   "r_corrected_leave_one_out": 0.491
+  "latest_plus_daily_48h": {
+   "fit_early_test_14_17_dec": {
+    "rmse_network": 50.21,
+    "rmse_latest_only": 48.37,
+    "rmse_latest_plus_daily": 46.67,
+    "station_cells_latest_plus_daily": 43.82
+   },
+   "fit_late_test_11_13_dec": {
+    "rmse_network": 44.49,
+    "rmse_latest_only": 38.77,
+    "rmse_latest_plus_daily": 37.37,
+    "station_cells_latest_plus_daily": 34.14
+   },
+   "note": "leave one station out unless marked station_cells; fold 1 fitted on 5 runs, fold 2 on 13"
   }
- }
+ },
+ "a": [
+  0.444,
+  0.394,
+  0.374,
+  0.202,
+  0.194,
+  0.201,
+  0.204,
+  0.221,
+  0.223,
+  0.186,
+  0.157,
+  0.133,
+  0.111,
+  0.092,
+  0.085,
+  0.091
+ ],
+ "b": [
+  0.441,
+  0.468,
+  0.461,
+  0.554,
+  0.548,
+  0.543,
+  0.565,
+  0.559,
+  0.542,
+  0.566,
+  0.583,
+  0.598,
+  0.644,
+  0.681,
+  0.681,
+  0.69
+ ]
 }

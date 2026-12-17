@@ -1,7 +1,8 @@
 """Build the latest live input for the model: the last 10 hours of GFS weather and CAMS PM2.5 over India on
 the model's 140 x 124 grid, in the format of example_input.npz, run the real-data ResGRU-UNet on it, and write
 latest.npz (input), forecast.npy (16, 140, 124 in ug/m3), sharp.npy (sharpened maps), nudge.npy (station correction,
-log offsets per lead hour, see station_correction.py) and latest.json (times).
+log offsets per lead hour, see station_correction.py), latest.json (times), and the running record against stations
+(archive/<hour>.npz and scores.csv, see record.py).
 With --upload it replaces those files, in one commit, in the Hugging Face dataset imvetri/pm25-live
 (token from the HF_TOKEN environment variable or the local Hugging Face login).
 usage: python make_live.py OUT_DIR [--upload]
@@ -15,6 +16,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gfs_fetch as G
 import sharpen as SH
 import station_correction as SC
+import record as RC
 
 REPO = 'imvetri/pm25-live'
 MODEL = 'imvetri/resgru-unet-pm25-live'
@@ -94,20 +96,28 @@ def main():
     raw = {n: wx[:, k] for k, n in enumerate(G.ORDER)}
     raw['rain'] = np.maximum(raw['rain'], 0)
     raw['swdown'] = np.maximum(raw['swdown'], 0)
-    pm, la, lo = cams_pm(hours)
-    raw['cpm25'] = np.maximum(regrid(pm, la, lo, pts, shape), 0)
+    chours = [hours[-1] - dt.timedelta(hours=SC.HIST + 2 - k) for k in range(SC.HIST + 3)]
+    try:
+        pm, la, lo = cams_pm(chours)
+    except Exception as e:
+        print('CAMS history failed, the station correction will use the latest readings only:', repr(e), flush=True)
+        chours = hours
+        pm, la, lo = cams_pm(chours)
+    cams_all = np.maximum(regrid(pm, la, lo, pts, shape), 0)
+    raw['cpm25'] = cams_all[-10:]
     assert all(raw[f].shape == (10, *shape) and np.isfinite(raw[f]).all() for f in FEATS)
     np.savez_compressed(os.path.join(out, 'latest.npz'), **{f: raw[f] for f in FEATS})
     fc, _ = M.Forecaster(mdir)(raw, start_hour=hours[0].hour)
     assert fc.shape == (16, *shape) and np.isfinite(fc).all() and fc.min() >= 0
     np.save(os.path.join(out, 'forecast.npy'), fc.astype(np.float32))
-    corr = None
+    corr = ctx = arch = None
     try:
         key = SC.api_key()
         if not key:
             raise RuntimeError('no OpenAQ key')
-        off, corr = SC.correction(raw['cpm25'], hours, st['lat'], st['lon'], key)
+        off, corr, ctx = SC.correction(cams_all, chours, st['lat'], st['lon'], key)
         np.save(os.path.join(out, 'nudge.npy'), off.astype(np.float32))
+        arch = RC.save_run(out, hours[-1], ctx, fc, off, raw['cpm25'][-1])
         print('station correction:', json.dumps(corr), flush=True)
     except Exception as e:
         print('station correction skipped, the page will show the network forecast only:', repr(e), flush=True)
@@ -132,6 +142,17 @@ def main():
         have = set(api.list_repo_files(REPO, repo_type='dataset'))
         ops = [CommitOperationAdd(path_in_repo=f, path_or_fileobj=os.path.join(out, f)) for f in names]
         ops += [CommitOperationDelete(path_in_repo=f) for f in ('sharp.npy', 'nudge.npy') if f in have and f not in names]
+        if arch:
+            ops.append(CommitOperationAdd(path_in_repo=arch, path_or_fileobj=os.path.join(out, arch)))
+            try:
+                text, old = RC.score(api, REPO, ctx, hours[-1])
+                if text:
+                    open(os.path.join(out, 'scores.csv'), 'w').write(text)
+                    ops.append(CommitOperationAdd(path_in_repo='scores.csv', path_or_fileobj=os.path.join(out, 'scores.csv')))
+                    print('scored, record now', text.count('\n') - 1, 'runs', flush=True)
+                ops += [CommitOperationDelete(path_in_repo=f) for f in old]
+            except Exception as e:
+                print('scoring skipped:', repr(e), flush=True)
         api.create_commit(repo_id=REPO, repo_type='dataset', operations=ops, commit_message=f'Live input {info["last_hour_utc"]}')
         api.super_squash_history(repo_id=REPO, repo_type='dataset', commit_message='Latest live input only')
         print('uploaded to', REPO, flush=True)

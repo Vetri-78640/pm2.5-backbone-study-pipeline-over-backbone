@@ -1,16 +1,20 @@
-"""Station correction of the live forecast with the latest hourly PM2.5 of Indian monitoring stations (OpenAQ).
+"""Station correction of the live forecast with hourly PM2.5 of Indian monitoring stations (OpenAQ).
 
-For each station, e = log(1 + observed) - log(1 + CAMS input at its cell), at its latest hour among the last input hour
-minus 3, 4 and 5 hours (an hourly reading is labelled by the UTC hour its period starts in; Indian stations report
-periods on IST boundaries, e.g. 01:30-02:30 UTC is labelled 01 UTC, as in the fit). These errors are spread over the grid with a Gaussian kernel that fades to zero away from
-stations, N(x) = sum g e / (sum g + kappa), g = exp(-(d / L)^2), and lead hour k gets the log offset clip(w_k N(x)).
+Station error e = log(1 + observed) - log(1 + CAMS at the station's grid cell). Readings are labelled by the UTC hour
+their period starts in (Indian stations report periods on IST boundaries, e.g. 01:30-02:30 UTC is labelled 01 UTC).
+Two error fields are spread over the grid with a Gaussian kernel that fades to zero away from stations,
+F(x) = sum g e / (sum g + kappa), g = exp(-(d / L)^2):
+  N   from each station's latest error among the last input hour minus 3, 4 and 5 hours;
+  H_k from each station's mean error at the hour of day of lead hour k over the 48 hours ending at minus 3 hours.
+Lead hour k gets the log offset clip(a_k N + b_k H_k); with no usable history it falls back to clip(w_k N).
 The page applies it as (1 + y) * exp(offset) - 1. Parameters (station_correction.json) were fitted on rebuilt live runs
-of December 2026 and tested on later runs. The network's own forecast (forecast.npy) is not changed.
+of December 2026 and tested on other runs. The network's own forecast (forecast.npy) is not changed.
 """
 import os, json, time, datetime as dt, urllib.request, urllib.error
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+HIST = 48
 
 
 def api_key():
@@ -45,7 +49,7 @@ def fetch(stations, t_from, t_to, key, budget_s=720):
     for s in stations:
         if time.time() > t_end:
             break
-        d = get(f"https://api.openaq.org/v3/sensors/{s['sensor']}/hours?datetime_from={a}&datetime_to={b}&limit=100", key)
+        d = get(f"https://api.openaq.org/v3/sensors/{s['sensor']}/hours?datetime_from={a}&datetime_to={b}&limit=200", key)
         v = {}
         for r in d.get('results', []):
             x = r.get('value')
@@ -57,33 +61,62 @@ def fetch(stations, t_from, t_to, key, budget_s=720):
     return out
 
 
-def correction(cams_in, hours, lat2d, lon2d, key, n_lead=16):
-    """cams_in: (10, H, W) CAMS input in ug/m3 for the UTC hours `hours` (oldest first). Returns (offsets (n_lead, H, W), info)."""
+def spread(lat2d, lon2d, slat, slon, e, L, kappa):
+    ok = np.isfinite(e)
+    if not ok.any():
+        return np.zeros(lat2d.shape)
+    la, lo, ee = slat[ok], slon[ok], e[ok]
+    km = 111 * np.sqrt((lat2d.ravel()[:, None] - la[None]) ** 2 + ((lon2d.ravel()[:, None] - lo[None]) * np.cos(np.radians(lat2d.ravel()[:, None]))) ** 2)
+    g = np.exp(-(km / L) ** 2)
+    return ((g * ee).sum(1) / (g.sum(1) + kappa)).reshape(lat2d.shape)
+
+
+def correction(cams, chours, lat2d, lon2d, key, n_lead=16):
+    """cams: (T, H, W) CAMS in ug/m3 for the UTC hours `chours` (oldest first; the last one is the last input hour;
+    HIST + 3 hours or more for the daily term). Returns (offsets (n_lead, H, W), info, ctx), ctx = station data used."""
     P = json.load(open(os.path.join(HERE, 'station_correction.json')))
     stations = json.load(open(os.path.join(HERE, 'stations.json')))
-    now = hours[-1]
-    want = [now - dt.timedelta(hours=b) for b in (3, 4, 5)]
-    obs = fetch(stations, want[-1], want[0], key)
-    lat, lon, err = [], [], []
+    now = chours[-1]
+    t1 = now - dt.timedelta(hours=3)
+    hh = [t1 - dt.timedelta(hours=HIST - 1 - j) for j in range(HIST)]
+    obs = fetch(stations, hh[0], t1, key)
+    sel = []
     for s in stations:
-        v = obs.get(s['sensor'], {})
-        t = next((t for t in want if t in v), None)
-        if t is None:
-            continue
         d2 = (lat2d - s['lat']) ** 2 + ((lon2d - s['lon']) * np.cos(np.radians(s['lat']))) ** 2
         i = np.unravel_index(np.argmin(d2), d2.shape)
-        if np.sqrt(d2[i]) * 111 > 30:
-            continue
-        lat.append(s['lat']); lon.append(s['lon'])
-        err.append(np.log1p(v[t]) - np.log1p(cams_in[hours.index(t)][i]))
-    if len(err) < P['min_stations']:
-        raise RuntimeError(f'only {len(err)} stations reported in the last hours')
-    lat, lon, err = np.array(lat), np.array(lon), np.array(err)
-    km = 111 * np.sqrt((lat2d.ravel()[:, None] - lat[None]) ** 2 + ((lon2d.ravel()[:, None] - lon[None]) * np.cos(np.radians(lat2d.ravel()[:, None]))) ** 2)
-    g = np.exp(-(km / P['L_km']) ** 2)
-    N = ((g * err).sum(1) / (g.sum(1) + P['kappa'])).reshape(lat2d.shape)
-    w = np.array(P['w'])[:n_lead]
-    off = np.clip(w[:, None, None] * N[None], -P['clip'], P['clip']).astype(np.float32)
-    info = dict(stations=int(len(err)), stations_listed=len(stations), hours_utc=[t.strftime('%Y-%m-%dT%H:00Z') for t in want[::-1]],
-                median_station_log_error=round(float(np.median(err)), 3))
-    return off, info
+        if np.sqrt(d2[i]) * 111 <= 30 and obs.get(s['sensor']):
+            sel.append((s, int(i[0]), int(i[1])))
+    S = len(sel)
+    slat, slon = np.array([s['lat'] for s, _, _ in sel]), np.array([s['lon'] for s, _, _ in sel])
+    ri, ci = np.array([r for _, r, _ in sel], int), np.array([c for _, _, c in sel], int)
+    idx = {t: j for j, t in enumerate(chours)}
+    O = np.array([[obs[s['sensor']].get(t, np.nan) for t in hh] for s, _, _ in sel]).reshape(S, HIST)
+    C = np.stack([cams[idx[t]][ri, ci] if t in idx else np.full(S, np.nan) for t in hh], 1)
+    E = np.log1p(O) - np.log1p(C)
+    e = np.full(S, np.nan)
+    for b in (3, 4, 5):
+        j = hh.index(now - dt.timedelta(hours=b))
+        m = np.isnan(e) & np.isfinite(E[:, j])
+        e[m] = E[m, j]
+    if np.isfinite(e).sum() < P['min_stations']:
+        raise RuntimeError(f'only {int(np.isfinite(e).sum())} stations reported in the last hours')
+    N = spread(lat2d, lon2d, slat, slon, e, P['L_km'], P['kappa'])
+    hod = np.array([t.hour for t in hh])
+    B = np.full((S, 24), np.nan)
+    for h in range(24):
+        x = E[:, hod == h]
+        n = np.isfinite(x).sum(1) > 0
+        B[n, h] = np.nanmean(x[n], 1)
+    use_hist = int((np.isfinite(B).sum(1) >= 20).sum()) >= P['min_stations']
+    off = np.zeros((n_lead, *lat2d.shape), np.float32)
+    for k in range(n_lead):
+        if use_hist:
+            Hk = spread(lat2d, lon2d, slat, slon, B[:, (now + dt.timedelta(hours=k + 1)).hour], P['L_km'], P['kappa'])
+            off[k] = np.clip(P['a'][k] * N + P['b'][k] * Hk, -P['clip'], P['clip'])
+        else:
+            off[k] = np.clip(P['w'][k] * N, -P['clip'], P['clip'])
+    info = dict(stations=int(np.isfinite(e).sum()), stations_listed=len(stations), daily_pattern=bool(use_hist),
+                hours_utc=[(now - dt.timedelta(hours=b)).strftime('%Y-%m-%dT%H:00Z') for b in (5, 4, 3)],
+                median_station_log_error=round(float(np.nanmedian(e)), 3))
+    ctx = dict(sensors=np.array([s['sensor'] for s, _, _ in sel]), ri=ri, ci=ci, hours=hh, obs=O, cams=C)
+    return off, info, ctx
