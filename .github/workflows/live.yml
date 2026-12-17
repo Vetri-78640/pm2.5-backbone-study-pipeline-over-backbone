@@ -13,7 +13,7 @@ concurrency:
 jobs:
   forecast:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 75
     steps:
       - id: chk
         run: |
@@ -35,3 +35,4 @@ jobs:
           for i in 1 2 3; do python live/make_live.py out --upload && exit 0; echo "attempt $i failed"; sleep 120; done; exit 1
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          OPENAQ_KEY: ${{ secrets.OPENAQ_KEY }}

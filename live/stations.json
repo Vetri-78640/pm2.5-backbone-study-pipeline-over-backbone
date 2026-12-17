@@ -1,0 +1,2890 @@
+[
+{
+"location": 301,
+"sensor": 14258988,
+"name": "Vikas Sadan, Gurugram - HSPCB",
+"lat": 28.45012,
+"lon": 77.02631,
+"provider": "CPCB"
+},
+{
+"location": 407,
+"sensor": 12235583,
+"name": "Zoo Park, Hyderabad - TSPCB",
+"lat": 17.34969,
+"lon": 78.45144,
+"provider": "CPCB"
+},
+{
+"location": 2586,
+"sensor": 12235653,
+"name": "Manali, Chennai - CPCB",
+"lat": 13.16454,
+"lon": 80.26285,
+"provider": "CPCB"
+},
+{
+"location": 5408,
+"sensor": 12234948,
+"name": "Secretariat, Amaravati - APPCB",
+"lat": 16.51508,
+"lon": 80.51817,
+"provider": "CPCB"
+},
+{
+"location": 5541,
+"sensor": 12234684,
+"name": "Burari Crossing, New Delhi - IMD",
+"lat": 28.72565,
+"lon": 77.20116,
+"provider": "CPCB"
+},
+{
+"location": 5546,
+"sensor": 12242974,
+"name": "Tata Stadium - Jorapokhar - JSPCB",
+"lat": 23.70791,
+"lon": 86.41467,
+"provider": "CPCB"
+},
+{
+"location": 5548,
+"sensor": 12235361,
+"name": "BTM Layout, Bengaluru - CPCB",
+"lat": 12.91352,
+"lon": 77.59508,
+"provider": "CPCB"
+},
+{
+"location": 5551,
+"sensor": 12235443,
+"name": "Golden Temple, Amritsar - PPCB",
+"lat": 31.62,
+"lon": 74.87651,
+"provider": "CPCB"
+},
+{
+"location": 5559,
+"sensor": 12235352,
+"name": "Collectorate, Gaya - BSPCB",
+"lat": 24.7955,
+"lon": 84.9994,
+"provider": "CPCB"
+},
+{
+"location": 5566,
+"sensor": 12234957,
+"name": "Talcher Coalfields,Talcher - OSPCB",
+"lat": 20.93607,
+"lon": 85.1707,
+"provider": "CPCB"
+},
+{
+"location": 5570,
+"sensor": 12234708,
+"name": "Aya Nagar, New Delhi - IMD",
+"lat": 28.47426,
+"lon": 77.13161,
+"provider": "CPCB"
+},
+{
+"location": 5576,
+"sensor": 12234823,
+"name": "Moti Doongri, Alwar - RSPCB",
+"lat": 27.55479,
+"lon": 76.61154,
+"provider": "CPCB"
+},
+{
+"location": 5586,
+"sensor": 12234769,
+"name": "Sirifort, Delhi - CPCB",
+"lat": 28.55042,
+"lon": 77.21594,
+"provider": "CPCB"
+},
+{
+"location": 5588,
+"sensor": 12234832,
+"name": "RIICO Ind. Area III, Bhiwadi - RSPCB",
+"lat": 28.19491,
+"lon": 76.8623,
+"provider": "CPCB"
+},
+{
+"location": 5592,
+"sensor": 12235635,
+"name": "Gangapur Road, Nashik - MPCB",
+"lat": 20.00733,
+"lon": 73.77624,
+"provider": "CPCB"
+},
+{
+"location": 5598,
+"sensor": 12235187,
+"name": "Sector - 125, Noida, UP - UPPCB",
+"lat": 28.54476,
+"lon": 77.32313,
+"provider": "CPCB"
+},
+{
+"location": 5603,
+"sensor": 12234921,
+"name": "Sector-2 Industrial Area, Pithampur - MPPCB",
+"lat": 22.62476,
+"lon": 75.67524,
+"provider": "CPCB"
+},
+{
+"location": 5608,
+"sensor": 12234966,
+"name": "GM Office, Brajrajnagar - OSPCB",
+"lat": 21.8005,
+"lon": 83.8397,
+"provider": "CPCB"
+},
+{
+"location": 5609,
+"sensor": 12234894,
+"name": "Anam Kala Kendram, Rajamahendravaram - APPCB",
+"lat": 16.98729,
+"lon": 81.73632,
+"provider": "CPCB"
+},
+{
+"location": 5612,
+"sensor": 12234876,
+"name": "Shastri Nagar, Jaipur - RSPCB",
+"lat": 26.95029,
+"lon": 75.73094,
+"provider": "CPCB"
+},
+{
+"location": 5615,
+"sensor": 12235592,
+"name": "Sidhu Kanhu Indoor Stadium, Durgapur - WBPCB",
+"lat": 23.54044,
+"lon": 87.28922,
+"provider": "CPCB"
+},
+{
+"location": 5616,
+"sensor": 12234720,
+"name": "Sector - 62, Noida, UP - IMD",
+"lat": 28.62455,
+"lon": 77.35771,
+"provider": "CPCB"
+},
+{
+"location": 5624,
+"sensor": 12235505,
+"name": "IDA Pashamylaram, Hyderabad - TSPCB",
+"lat": 17.53169,
+"lon": 78.21894,
+"provider": "CPCB"
+},
+{
+"location": 5631,
+"sensor": 12235671,
+"name": "Maninagar, Ahmedabad - GPCB",
+"lat": 23.00266,
+"lon": 72.59191,
+"provider": "CPCB"
+},
+{
+"location": 5632,
+"sensor": 12234930,
+"name": "Sector-D Industrial Area, Mandideep - MPPCB",
+"lat": 23.10844,
+"lon": 77.51143,
+"provider": "CPCB"
+},
+{
+"location": 5638,
+"sensor": 12234867,
+"name": "Indira Colony Vistar, Pali - RSPCB",
+"lat": 25.77106,
+"lon": 73.34023,
+"provider": "CPCB"
+},
+{
+"location": 5646,
+"sensor": 12235417,
+"name": "Plammoodu, Thiruvananthapuram - Kerala PCB",
+"lat": 8.51491,
+"lon": 76.94359,
+"provider": "CPCB"
+},
+{
+"location": 5647,
+"sensor": 12242129,
+"name": "Sanathnagar, Hyderabad - TSPCB",
+"lat": 17.45595,
+"lon": 78.43322,
+"provider": "CPCB"
+},
+{
+"location": 5648,
+"sensor": 12234993,
+"name": "Ward-32 Bapupara, Siliguri - WBPCB",
+"lat": 26.6883,
+"lon": 88.41267,
+"provider": "CPCB"
+},
+{
+"location": 5649,
+"sensor": 12235451,
+"name": "Tirumala, Tirupati - APPCB",
+"lat": 13.67,
+"lon": 79.35,
+"provider": "CPCB"
+},
+{
+"location": 5650,
+"sensor": 12234696,
+"name": "IGI Airport (T3), Delhi - IMD",
+"lat": 28.56278,
+"lon": 77.11801,
+"provider": "CPCB"
+},
+{
+"location": 5659,
+"sensor": 12235522,
+"name": "Lalbagh, Lucknow - CPCB",
+"lat": 26.84588,
+"lon": 80.93655,
+"provider": "CPCB"
+},
+{
+"location": 5665,
+"sensor": 12235160,
+"name": "Vasundhara, Ghaziabad - UPPCB",
+"lat": 28.66033,
+"lon": 77.35726,
+"provider": "CPCB"
+},
+{
+"location": 6356,
+"sensor": 12235321,
+"name": "Pusa, Delhi - DPCC",
+"lat": 28.63965,
+"lon": 77.14626,
+"provider": "CPCB"
+},
+{
+"location": 6359,
+"sensor": 12234735,
+"name": "IHBAS, Dilshad Garden,New Delhi - CPCB",
+"lat": 28.68117,
+"lon": 77.30252,
+"provider": "CPCB"
+},
+{
+"location": 6923,
+"sensor": 12235222,
+"name": "New Mandi, Muzaffarnagar - UPPCB",
+"lat": 29.47235,
+"lon": 77.7194,
+"provider": "CPCB"
+},
+{
+"location": 6924,
+"sensor": 12235779,
+"name": "Indirapuram, Ghaziabad - UPPCB",
+"lat": 28.64623,
+"lon": 77.35807,
+"provider": "CPCB"
+},
+{
+"location": 6933,
+"sensor": 12235715,
+"name": "Shasthri Nagar, Ratlam - IPCA Lab",
+"lat": 23.33173,
+"lon": 75.04598,
+"provider": "CPCB"
+},
+{
+"location": 6935,
+"sensor": 14414782,
+"name": "Urban Estate-II, Hisar - HSPCB",
+"lat": 29.14056,
+"lon": 75.74494,
+"provider": "CPCB"
+},
+{
+"location": 6940,
+"sensor": 12235178,
+"name": "Kalal Majra, Khanna - PPCB",
+"lat": 30.73606,
+"lon": 76.20969,
+"provider": "CPCB"
+},
+{
+"location": 6945,
+"sensor": 12235834,
+"name": "Kurla, Mumbai - MPCB",
+"lat": 19.0863,
+"lon": 72.8888,
+"provider": "CPCB"
+},
+{
+"location": 6946,
+"sensor": 12235814,
+"name": "Belur Math, Howrah - WBPCB",
+"lat": 22.6298,
+"lon": 88.35202,
+"provider": "CPCB"
+},
+{
+"location": 6949,
+"sensor": 14291091,
+"name": "Municipal Corporation Office, Dharuhera -  HSPCB",
+"lat": 28.2068,
+"lon": 76.7997,
+"provider": "CPCB"
+},
+{
+"location": 6951,
+"sensor": 14258143,
+"name": "Murthal, Sonipat - HSPCB",
+"lat": 29.0272,
+"lon": 77.0621,
+"provider": "CPCB"
+},
+{
+"location": 6952,
+"sensor": 13604856,
+"name": "F-Block, Sirsa - HSPCB",
+"lat": 29.5364,
+"lon": 75.0158,
+"provider": "CPCB"
+},
+{
+"location": 6953,
+"sensor": 14250045,
+"name": "Sector-2 IMT, Manesar - HSPCB",
+"lat": 28.3607,
+"lon": 76.93609,
+"provider": "CPCB"
+},
+{
+"location": 6954,
+"sensor": 12235276,
+"name": "Chikkaballapur Rural, Chikkaballapur - KSPCB",
+"lat": 13.42883,
+"lon": 77.73142,
+"provider": "CPCB"
+},
+{
+"location": 6956,
+"sensor": 12235896,
+"name": "Powai, Mumbai - MPCB",
+"lat": 19.1375,
+"lon": 72.91506,
+"provider": "CPCB"
+},
+{
+"location": 6959,
+"sensor": 12236435,
+"name": "Siddharth Nagar-Worli, Mumbai - IITM",
+"lat": 19.00008,
+"lon": 72.81399,
+"provider": "CPCB"
+},
+{
+"location": 6960,
+"sensor": 12235101,
+"name": "Patparganj, Delhi - DPCC",
+"lat": 28.62375,
+"lon": 77.28721,
+"provider": "CPCB"
+},
+{
+"location": 6962,
+"sensor": 12235722,
+"name": "GIDC, Ankleshwar - GPCB",
+"lat": 21.61327,
+"lon": 73.01055,
+"provider": "CPCB"
+},
+{
+"location": 6964,
+"sensor": 14258997,
+"name": "Patti Mehar, Ambala - HSPCB",
+"lat": 30.37959,
+"lon": 76.77833,
+"provider": "CPCB"
+},
+{
+"location": 6966,
+"sensor": 12235842,
+"name": "Udyogamandal, Eloor - Kerala PCB",
+"lat": 10.07323,
+"lon": 76.30276,
+"provider": "CPCB"
+},
+{
+"location": 6968,
+"sensor": 12235752,
+"name": "Phase-1 GIDC, Vapi - GPCB",
+"lat": 20.36242,
+"lon": 72.91801,
+"provider": "CPCB"
+},
+{
+"location": 6970,
+"sensor": 14224812,
+"name": "Shastri Nagar, Narnaul - HSPCB",
+"lat": 28.06025,
+"lon": 76.11311,
+"provider": "CPCB"
+},
+{
+"location": 6974,
+"sensor": 12235240,
+"name": "Bapuji Nagar, Bengaluru - KSPCB",
+"lat": 12.95191,
+"lon": 77.53978,
+"provider": "CPCB"
+},
+{
+"location": 6976,
+"sensor": 12235869,
+"name": "Jai Bhim Nagar, Meerut - UPPCB",
+"lat": 28.95359,
+"lon": 77.76229,
+"provider": "CPCB"
+},
+{
+"location": 6978,
+"sensor": 12235196,
+"name": "Knowledge Park - III, Greater Noida - UPPCB",
+"lat": 28.47272,
+"lon": 77.482,
+"provider": "CPCB"
+},
+{
+"location": 6983,
+"sensor": 12235258,
+"name": "Hombegowda Nagar, Bengaluru - KSPCB",
+"lat": 12.93854,
+"lon": 77.5901,
+"provider": "CPCB"
+},
+{
+"location": 6988,
+"sensor": 12235942,
+"name": "Sector-116, Noida - UPPCB",
+"lat": 28.56923,
+"lon": 77.39385,
+"provider": "CPCB"
+},
+{
+"location": 7140,
+"sensor": 12235985,
+"name": "Gomti Nagar, Lucknow - UPPCB",
+"lat": 26.86812,
+"lon": 81.00512,
+"provider": "CPCB"
+},
+{
+"location": 7280,
+"sensor": 14249204,
+"name": "Shyam Nagar, Palwal - HSPCB",
+"lat": 28.14856,
+"lon": 77.33207,
+"provider": "CPCB"
+},
+{
+"location": 7289,
+"sensor": 12241384,
+"name": "Hebbal 1st Stage, Mysuru - KSPCB",
+"lat": 12.21041,
+"lon": 76.37376,
+"provider": "CPCB"
+},
+{
+"location": 7495,
+"sensor": 12236191,
+"name": "DRM Office Danapur, Patna - BSPCB",
+"lat": 25.58656,
+"lon": 85.04359,
+"provider": "CPCB"
+},
+{
+"location": 7752,
+"sensor": 12235920,
+"name": "Khadakpada, Kalyan - MPCB",
+"lat": 19.25292,
+"lon": 73.14202,
+"provider": "CPCB"
+},
+{
+"location": 7979,
+"sensor": 12236146,
+"name": "Deen Dayal Nagar, Sagar - MPPCB",
+"lat": 23.86402,
+"lon": 78.80289,
+"provider": "CPCB"
+},
+{
+"location": 8039,
+"sensor": 23320,
+"name": "Mumbai",
+"lat": 19.07283,
+"lon": 72.88261,
+"provider": "AirNow"
+},
+{
+"location": 8118,
+"sensor": 23534,
+"name": "New Delhi",
+"lat": 28.63576,
+"lon": 77.22445,
+"provider": "AirNow"
+},
+{
+"location": 8190,
+"sensor": 12236173,
+"name": "Kariavattom, Thiruvananthapuram - Kerala PCB",
+"lat": 8.5637,
+"lon": 76.8865,
+"provider": "CPCB"
+},
+{
+"location": 8239,
+"sensor": 12235074,
+"name": "Okhla Phase-2, Delhi - DPCC",
+"lat": 28.53079,
+"lon": 77.27125,
+"provider": "CPCB"
+},
+{
+"location": 8365,
+"sensor": 12235083,
+"name": "Nehru Nagar, Delhi - DPCC",
+"lat": 28.56789,
+"lon": 77.25051,
+"provider": "CPCB"
+},
+{
+"location": 8472,
+"sensor": 12235294,
+"name": "Bawana, Delhi - DPCC",
+"lat": 28.7762,
+"lon": 77.05107,
+"provider": "CPCB"
+},
+{
+"location": 10485,
+"sensor": 12235056,
+"name": "Narela, Delhi - DPCC",
+"lat": 28.82284,
+"lon": 77.10198,
+"provider": "CPCB"
+},
+{
+"location": 10488,
+"sensor": 12235065,
+"name": "Najafgarh, Delhi - DPCC",
+"lat": 28.57017,
+"lon": 76.93376,
+"provider": "CPCB"
+},
+{
+"location": 10630,
+"sensor": 12236182,
+"name": "Govt. High School Shikarpur, Patna - BSPCB",
+"lat": 25.59254,
+"lon": 85.22716,
+"provider": "CPCB"
+},
+{
+"location": 10670,
+"sensor": 12236093,
+"name": "Muradpur, Patna - BSPCB",
+"lat": 25.61965,
+"lon": 85.14738,
+"provider": "CPCB"
+},
+{
+"location": 10747,
+"sensor": 12241390,
+"name": "Thavakkara, Kannur - Kerala PCB",
+"lat": 11.875,
+"lon": 75.3732,
+"provider": "CPCB"
+},
+{
+"location": 10820,
+"sensor": 12236236,
+"name": "Sector 30, Faridabad - HSPCB",
+"lat": 28.4417,
+"lon": 77.3217,
+"provider": "CPCB"
+},
+{
+"location": 10831,
+"sensor": 12235092,
+"name": "Rohini, Delhi - DPCC",
+"lat": 28.73253,
+"lon": 77.11992,
+"provider": "CPCB"
+},
+{
+"location": 10900,
+"sensor": 12236251,
+"name": "Teri Gram, Gurugram - HSPCB",
+"lat": 28.4275,
+"lon": 77.1465,
+"provider": "CPCB"
+},
+{
+"location": 10901,
+"sensor": 12236334,
+"name": "PWD Juction, Kohima - NPCB",
+"lat": 25.66354,
+"lon": 94.09899,
+"provider": "CPCB"
+},
+{
+"location": 10903,
+"sensor": 12235761,
+"name": "Railway Colony, Guwahati - APCB",
+"lat": 26.18174,
+"lon": 91.78063,
+"provider": "CPCB"
+},
+{
+"location": 10904,
+"sensor": 12235967,
+"name": "Rabindra Sarobar, Kolkata - WBPCB",
+"lat": 22.51106,
+"lon": 88.35142,
+"provider": "CPCB"
+},
+{
+"location": 10911,
+"sensor": 12236039,
+"name": "Marhatal, Jabalpur - MPPCB",
+"lat": 23.16861,
+"lon": 79.93225,
+"provider": "CPCB"
+},
+{
+"location": 10913,
+"sensor": 12236021,
+"name": "T T Nagar, Bhopal - MPPCB",
+"lat": 23.23358,
+"lon": 77.40057,
+"provider": "CPCB"
+},
+{
+"location": 10914,
+"sensor": 12235976,
+"name": "Sector-25, Chandigarh - CPCC",
+"lat": 30.75146,
+"lon": 76.76288,
+"provider": "CPCB"
+},
+{
+"location": 10918,
+"sensor": 12236012,
+"name": "Ballygunge, Kolkata - WBPCB",
+"lat": 22.53675,
+"lon": 88.3638,
+"provider": "CPCB"
+},
+{
+"location": 10919,
+"sensor": 12235770,
+"name": "Sanjay Nagar, Ghaziabad - UPPCB",
+"lat": 28.68538,
+"lon": 77.45384,
+"provider": "CPCB"
+},
+{
+"location": 10920,
+"sensor": 12236227,
+"name": "New Industrial Town, Faridabad - HSPCB",
+"lat": 28.39072,
+"lon": 77.30059,
+"provider": "CPCB"
+},
+{
+"location": 11577,
+"sensor": 12236129,
+"name": "Vinoba Nagara, Shivamogga - KSPCB",
+"lat": 13.94,
+"lon": 75.55592,
+"provider": "CPCB"
+},
+{
+"location": 11581,
+"sensor": 12236274,
+"name": "Arumbakkam, Chennai - TNPCB",
+"lat": 13.0664,
+"lon": 80.2112,
+"provider": "CPCB"
+},
+{
+"location": 11582,
+"sensor": 12236352,
+"name": "Stuart Hill, Madikeri - KSPCB",
+"lat": 12.41591,
+"lon": 75.73505,
+"provider": "CPCB"
+},
+{
+"location": 11609,
+"sensor": 12236443,
+"name": "Mhada Colony, Pune - IITM",
+"lat": 18.57304,
+"lon": 73.92772,
+"provider": "CPCB"
+},
+{
+"location": 11610,
+"sensor": 12236457,
+"name": "Transport Nagar-Nigdi, Pune - IITM",
+"lat": 18.66428,
+"lon": 73.76397,
+"provider": "CPCB"
+},
+{
+"location": 12024,
+"sensor": 12442196,
+"name": "Chakala-Andheri East, Mumbai - IITM",
+"lat": 19.11074,
+"lon": 72.86084,
+"provider": "CPCB"
+},
+{
+"location": 12039,
+"sensor": 12236394,
+"name": "Khindipada-Bhandup West, Mumbai - IITM",
+"lat": 19.16439,
+"lon": 72.9283,
+"provider": "CPCB"
+},
+{
+"location": 12040,
+"sensor": 12236481,
+"name": "Mulund West, Mumbai - MPCB",
+"lat": 19.175,
+"lon": 72.9419,
+"provider": "CPCB"
+},
+{
+"location": 12046,
+"sensor": 12236290,
+"name": "Perungudi, Chennai - TNPCB",
+"lat": 12.9533,
+"lon": 80.2357,
+"provider": "CPCB"
+},
+{
+"location": 44513,
+"sensor": 12236497,
+"name": "Kadri, Mangalore - KSPCB",
+"lat": 12.88925,
+"lon": 74.853,
+"provider": "CPCB"
+},
+{
+"location": 44515,
+"sensor": 12522111,
+"name": "Panchal Nagar, Gadag - KSPCB",
+"lat": 15.41146,
+"lon": 75.63813,
+"provider": "CPCB"
+},
+{
+"location": 45008,
+"sensor": 12236281,
+"name": "Anthoni Pillai Nagar, Gummidipoondi - TNPCB",
+"lat": 13.4127,
+"lon": 80.1081,
+"provider": "CPCB"
+},
+{
+"location": 60658,
+"sensor": 12236449,
+"name": "Hadapsar, Pune - IITM",
+"lat": 18.50179,
+"lon": 73.92753,
+"provider": "CPCB"
+},
+{
+"location": 60659,
+"sensor": 12236504,
+"name": "Jawahar Nagar, Puducherry - PPCC",
+"lat": 11.9309,
+"lon": 79.8027,
+"provider": "CPCB"
+},
+{
+"location": 220353,
+"sensor": 12272605,
+"name": "Brahmagiri, Udupi - KSPCB",
+"lat": 13.34194,
+"lon": 74.74694,
+"provider": "CPCB"
+},
+{
+"location": 223146,
+"sensor": 12242146,
+"name": "Naharlagun, Naharlagun - APSPCB",
+"lat": 27.10336,
+"lon": 93.67964,
+"provider": "CPCB"
+},
+{
+"location": 227384,
+"sensor": 12243939,
+"name": "Jhunsi, Prayagraj - UPPCB",
+"lat": 25.4256,
+"lon": 81.91715,
+"provider": "CPCB"
+},
+{
+"location": 227534,
+"sensor": 12236531,
+"name": "Gyaspur, Ahmedabad - IITM",
+"lat": 22.97713,
+"lon": 72.55302,
+"provider": "CPCB"
+},
+{
+"location": 227535,
+"sensor": 12236648,
+"name": "Manoharpur, Agra - UPPCB",
+"lat": 27.23711,
+"lon": 78.01936,
+"provider": "CPCB"
+},
+{
+"location": 228300,
+"sensor": 12236576,
+"name": "SAC ISRO Satellite, Ahmedabad - IITM",
+"lat": 23.02339,
+"lon": 72.5152,
+"provider": "CPCB"
+},
+{
+"location": 228301,
+"sensor": 12236594,
+"name": "IIPHG Lekawada, Gandhinagar - IITM",
+"lat": 23.24364,
+"lon": 72.68994,
+"provider": "CPCB"
+},
+{
+"location": 228303,
+"sensor": 12236567,
+"name": "SAC ISRO Bopal, Ahmedabad - IITM",
+"lat": 23.04114,
+"lon": 72.45669,
+"provider": "CPCB"
+},
+{
+"location": 228397,
+"sensor": 12236666,
+"name": "IESD Banaras Hindu University, Varanasi - UPPCB",
+"lat": 25.26233,
+"lon": 82.99541,
+"provider": "CPCB"
+},
+{
+"location": 228403,
+"sensor": 12236675,
+"name": "Bhelupur, Varanasi - UPPCB",
+"lat": 25.30178,
+"lon": 82.99679,
+"provider": "CPCB"
+},
+{
+"location": 229195,
+"sensor": 12236702,
+"name": "Maldahiya, Varanasi - UPPCB",
+"lat": 25.32393,
+"lon": 82.99687,
+"provider": "CPCB"
+},
+{
+"location": 233414,
+"sensor": 12236761,
+"name": "Omex Eternity, Vrindavan - UPPCB",
+"lat": 27.57141,
+"lon": 77.65576,
+"provider": "CPCB"
+},
+{
+"location": 270697,
+"sensor": 12241402,
+"name": "Employment Office, Moradabad - UPPCB",
+"lat": 28.88528,
+"lon": 78.7388,
+"provider": "CPCB"
+},
+{
+"location": 270708,
+"sensor": 12236841,
+"name": "Civic Center, Bhilai - Bhilai Steel Plant",
+"lat": 21.18557,
+"lon": 81.34318,
+"provider": "CPCB"
+},
+{
+"location": 270720,
+"sensor": 12236919,
+"name": "Mirchaibari, Katihar - BSPCB",
+"lat": 25.56008,
+"lon": 87.55326,
+"provider": "CPCB"
+},
+{
+"location": 270721,
+"sensor": 12236875,
+"name": "Mayaganj, Bhagalpur - BSPCB",
+"lat": 25.26519,
+"lon": 87.01295,
+"provider": "CPCB"
+},
+{
+"location": 270723,
+"sensor": 12236893,
+"name": "DM Office_Kachari Chowk, Bhagalpur - BSPCB",
+"lat": 25.25101,
+"lon": 86.989,
+"provider": "CPCB"
+},
+{
+"location": 270725,
+"sensor": 12236945,
+"name": "Mariam Nagar, Purnia - BSPCB",
+"lat": 25.76566,
+"lon": 87.46683,
+"provider": "CPCB"
+},
+{
+"location": 270729,
+"sensor": 12236911,
+"name": "Darshan Nagar, Chhapra - BSPCB",
+"lat": 25.78083,
+"lon": 84.74468,
+"provider": "CPCB"
+},
+{
+"location": 270737,
+"sensor": 12236954,
+"name": "Forest Rest House, Manguraha - BSPCB",
+"lat": 27.30777,
+"lon": 84.52911,
+"provider": "CPCB"
+},
+{
+"location": 270771,
+"sensor": 12236981,
+"name": "Buddhi Vihar, Moradabad - UPPCB",
+"lat": 28.83526,
+"lon": 78.7446,
+"provider": "CPCB"
+},
+{
+"location": 270774,
+"sensor": 12236848,
+"name": "New DM Office, Arrah - BSPCB",
+"lat": 25.56261,
+"lon": 84.66326,
+"provider": "CPCB"
+},
+{
+"location": 270775,
+"sensor": 12236857,
+"name": "Kharahiya Basti, Araria - BSPCB",
+"lat": 26.14653,
+"lon": 87.45418,
+"provider": "CPCB"
+},
+{
+"location": 270877,
+"sensor": 12236999,
+"name": "Eco Herbal Park, Moradabad - UPPCB",
+"lat": 28.84074,
+"lon": 78.69753,
+"provider": "CPCB"
+},
+{
+"location": 278159,
+"sensor": 12236752,
+"name": "Rohta, Agra - UPPCB",
+"lat": 27.10697,
+"lon": 78.00011,
+"provider": "CPCB"
+},
+{
+"location": 301387,
+"sensor": 12236549,
+"name": "Raikhad, Ahmedabad - IITM",
+"lat": 23.02051,
+"lon": 72.57926,
+"provider": "CPCB"
+},
+{
+"location": 301389,
+"sensor": 12237044,
+"name": "HIMUDA Complex Phase-1, Baddi - HPPCB",
+"lat": 30.94389,
+"lon": 76.80199,
+"provider": "CPCB"
+},
+{
+"location": 301391,
+"sensor": 12236972,
+"name": "DM Office_Kasipur, Samastipur - BSPCB",
+"lat": 25.85966,
+"lon": 85.77944,
+"provider": "CPCB"
+},
+{
+"location": 301670,
+"sensor": 12236057,
+"name": "Collector Office, Yadgir - KSPCB",
+"lat": 16.7602,
+"lon": 77.1428,
+"provider": "CPCB"
+},
+{
+"location": 304956,
+"sensor": 12236902,
+"name": "Gurdeo Nagar, Aurangabad - BSPCB",
+"lat": 24.75746,
+"lon": 84.36621,
+"provider": "CPCB"
+},
+{
+"location": 317035,
+"sensor": 12237080,
+"name": "Doon University, Dehradun - UKPCB",
+"lat": 30.26944,
+"lon": 78.04417,
+"provider": "CPCB"
+},
+{
+"location": 344104,
+"sensor": 12237125,
+"name": "Kompally Municipal Office, Hyderabad - TSPCB",
+"lat": 17.5449,
+"lon": 78.48695,
+"provider": "CPCB"
+},
+{
+"location": 344142,
+"sensor": 12237134,
+"name": "Nacharam_TSIIC IALA, Hyderabad - TSPCB",
+"lat": 17.4294,
+"lon": 78.56935,
+"provider": "CPCB"
+},
+{
+"location": 344144,
+"sensor": 12237107,
+"name": "IITH Kandi, Hyderabad - TSPCB",
+"lat": 17.5857,
+"lon": 78.1262,
+"provider": "CPCB"
+},
+{
+"location": 346258,
+"sensor": 12237161,
+"name": "Kokapet, Hyderabad - TSPCB",
+"lat": 17.39356,
+"lon": 78.33919,
+"provider": "CPCB"
+},
+{
+"location": 346439,
+"sensor": 12237152,
+"name": "Kalindi Kunj, Khurja - UPPCB",
+"lat": 28.23489,
+"lon": 77.8683,
+"provider": "CPCB"
+},
+{
+"location": 352777,
+"sensor": 12237271,
+"name": "Kashiram Nagar, Moradabad - UPPCB",
+"lat": 28.8494,
+"lon": 78.74236,
+"provider": "CPCB"
+},
+{
+"location": 358467,
+"sensor": 12237325,
+"name": "Civil Lines, Bareilly - UPPCB",
+"lat": 28.35958,
+"lon": 79.41446,
+"provider": "CPCB"
+},
+{
+"location": 361378,
+"sensor": 12237358,
+"name": "Paryavaran Parisar, Bhopal - MPPCB",
+"lat": 23.21049,
+"lon": 77.42541,
+"provider": "CPCB"
+},
+{
+"location": 363601,
+"sensor": 12237412,
+"name": "Girls College, Sivasagar - PCBA",
+"lat": 26.98763,
+"lon": 94.63657,
+"provider": "CPCB"
+},
+{
+"location": 2860223,
+"sensor": 9320367,
+"name": "GK1 (Oberoi Terrace)",
+"lat": 28.55,
+"lon": 77.24311,
+"provider": "AirGradient"
+},
+{
+"location": 3024966,
+"sensor": 10326358,
+"name": "NASA GSFC Rutgers Calib. N8",
+"lat": 28.31733,
+"lon": 76.91603,
+"provider": "Clarity"
+},
+{
+"location": 3409317,
+"sensor": 12235469,
+"name": "Chauhan Colony, Chandrapur - MPCB",
+"lat": 19.9629,
+"lon": 79.29871,
+"provider": "CPCB"
+},
+{
+"location": 3409318,
+"sensor": 12235478,
+"name": "Central School, Lucknow - CPCB",
+"lat": 26.8821,
+"lon": 80.93028,
+"provider": "CPCB"
+},
+{
+"location": 3409320,
+"sensor": 12235565,
+"name": "Rabindra Bharati University, Kolkata - WBPCB",
+"lat": 22.62787,
+"lon": 88.3804,
+"provider": "CPCB"
+},
+{
+"location": 3409321,
+"sensor": 12235601,
+"name": "Haldia - WBSPCB",
+"lat": 22.06047,
+"lon": 88.10974,
+"provider": "CPCB"
+},
+{
+"location": 3409322,
+"sensor": 12235644,
+"name": "Pimpleshwar Mandir, Thane - MPCB",
+"lat": 19.19206,
+"lon": 72.95852,
+"provider": "CPCB"
+},
+{
+"location": 3409323,
+"sensor": 12235914,
+"name": "Worli, Mumbai - MPCB",
+"lat": 18.99362,
+"lon": 72.81281,
+"provider": "CPCB"
+},
+{
+"location": 3409328,
+"sensor": 12708246,
+"name": "Bandra Kurla Complex, Mumbai - IITM",
+"lat": 19.0627,
+"lon": 72.84614,
+"provider": "CPCB"
+},
+{
+"location": 3409329,
+"sensor": 12236385,
+"name": "Deonar, Mumbai - IITM",
+"lat": 19.04946,
+"lon": 72.923,
+"provider": "CPCB"
+},
+{
+"location": 3409331,
+"sensor": 12304615,
+"name": "Bhosari, Pune - IITM",
+"lat": 18.64005,
+"lon": 73.84896,
+"provider": "CPCB"
+},
+{
+"location": 3409336,
+"sensor": 12236603,
+"name": "GIFT City, Gandhinagar - IITM",
+"lat": 23.1638,
+"lon": 72.67777,
+"provider": "CPCB"
+},
+{
+"location": 3409338,
+"sensor": 12236866,
+"name": "DRCC Anandpur, Begusarai - BSPCB",
+"lat": 25.44427,
+"lon": 86.14017,
+"provider": "CPCB"
+},
+{
+"location": 3409339,
+"sensor": 12236884,
+"name": "Central Jail, Buxar - BSPCB",
+"lat": 25.5556,
+"lon": 83.95094,
+"provider": "CPCB"
+},
+{
+"location": 3409340,
+"sensor": 12237062,
+"name": "Zero Point GICI, Gangtok - SSPCB",
+"lat": 27.33853,
+"lon": 88.6141,
+"provider": "CPCB"
+},
+{
+"location": 3409359,
+"sensor": 12237349,
+"name": "Kalabhavan, Dharwad - KSPCB",
+"lat": 15.45971,
+"lon": 75.00838,
+"provider": "CPCB"
+},
+{
+"location": 3409360,
+"sensor": 12237367,
+"name": "IITG, Guwahati - PCBA",
+"lat": 26.20286,
+"lon": 91.70046,
+"provider": "CPCB"
+},
+{
+"location": 3409361,
+"sensor": 12237376,
+"name": "AIIMS, Raipur - CECB",
+"lat": 21.25881,
+"lon": 81.57898,
+"provider": "CPCB"
+},
+{
+"location": 3409362,
+"sensor": 12237385,
+"name": "Siltara Phase-II, Raipur - CECB",
+"lat": 21.37175,
+"lon": 81.66493,
+"provider": "CPCB"
+},
+{
+"location": 3409363,
+"sensor": 12237394,
+"name": "Krishak Nagar, Raipur - CECB",
+"lat": 21.23775,
+"lon": 81.7053,
+"provider": "CPCB"
+},
+{
+"location": 3409364,
+"sensor": 12263431,
+"name": "Bhatagaon New ISBT, Raipur - CECB",
+"lat": 21.21966,
+"lon": 81.63009,
+"provider": "CPCB"
+},
+{
+"location": 3409365,
+"sensor": 12242173,
+"name": "Rampur, Korba - CECB",
+"lat": 22.3682,
+"lon": 82.74643,
+"provider": "CPCB"
+},
+{
+"location": 3409366,
+"sensor": 12237403,
+"name": "Urja Nagar, Korba - CECB",
+"lat": 22.34844,
+"lon": 82.54961,
+"provider": "CPCB"
+},
+{
+"location": 3409367,
+"sensor": 12237421,
+"name": "Hathkhoj, Bhilai - CECB",
+"lat": 21.22423,
+"lon": 81.40835,
+"provider": "CPCB"
+},
+{
+"location": 3409368,
+"sensor": 12237430,
+"name": "32Bungalows, Bhilai - CECB",
+"lat": 21.19481,
+"lon": 81.31477,
+"provider": "CPCB"
+},
+{
+"location": 3409369,
+"sensor": 12237438,
+"name": "Maharaj Bada, Gwalior - MPPCB",
+"lat": 26.20039,
+"lon": 78.14771,
+"provider": "CPCB"
+},
+{
+"location": 3409370,
+"sensor": 12237447,
+"name": "Civil Lines, Sagar - MPPCB",
+"lat": 23.83859,
+"lon": 78.75943,
+"provider": "CPCB"
+},
+{
+"location": 3409371,
+"sensor": 12237455,
+"name": "Science Center, Surat - SMC",
+"lat": 21.17005,
+"lon": 72.79541,
+"provider": "CPCB"
+},
+{
+"location": 3409372,
+"sensor": 12237461,
+"name": "Gangineni Cheruvu, Chittoor - APPCB",
+"lat": 13.20488,
+"lon": 79.09789,
+"provider": "CPCB"
+},
+{
+"location": 3409373,
+"sensor": 12237467,
+"name": "Vaikuntapuram, Tirupathi - APPCB",
+"lat": 13.61539,
+"lon": 79.40923,
+"provider": "CPCB"
+},
+{
+"location": 3409374,
+"sensor": 12237476,
+"name": "Deen Dayal Nagar, Gwalior - MPPCB",
+"lat": 26.25924,
+"lon": 78.21643,
+"provider": "CPCB"
+},
+{
+"location": 3409375,
+"sensor": 12237485,
+"name": "Bata Chowk, Nalbari - PCBA",
+"lat": 26.44691,
+"lon": 91.43906,
+"provider": "CPCB"
+},
+{
+"location": 3409376,
+"sensor": 12237494,
+"name": "Central Academy for SFS, Byrnihat - PCBA",
+"lat": 26.07132,
+"lon": 91.87488,
+"provider": "CPCB"
+},
+{
+"location": 3409377,
+"sensor": 12237503,
+"name": "Meher Colony, Baripada - OSPCB",
+"lat": 21.94184,
+"lon": 86.72832,
+"provider": "CPCB"
+},
+{
+"location": 3409378,
+"sensor": 12237511,
+"name": "Jagamohanpur, Keonjhar - OSPCB",
+"lat": 21.6439,
+"lon": 85.59936,
+"provider": "CPCB"
+},
+{
+"location": 3409379,
+"sensor": 12237520,
+"name": "Divisional Forest Office, Rairangpur - OSPCB",
+"lat": 22.26582,
+"lon": 86.17483,
+"provider": "CPCB"
+},
+{
+"location": 3409380,
+"sensor": 12237529,
+"name": "Tata Township, Bileipada - OSPCB",
+"lat": 22.06157,
+"lon": 85.4741,
+"provider": "CPCB"
+},
+{
+"location": 3409381,
+"sensor": 12237538,
+"name": "Dabuna, Nayagarh - OSPCB",
+"lat": 21.84728,
+"lon": 85.4169,
+"provider": "CPCB"
+},
+{
+"location": 3409382,
+"sensor": 12237546,
+"name": "Raghunathpali, Rourkela - OSPCB",
+"lat": 22.22083,
+"lon": 84.80944,
+"provider": "CPCB"
+},
+{
+"location": 3409383,
+"sensor": 12237555,
+"name": "OMC Colony, Suakati - OSPCB",
+"lat": 21.60686,
+"lon": 85.51054,
+"provider": "CPCB"
+},
+{
+"location": 3409384,
+"sensor": 12237564,
+"name": "Barsua Iron Ore Mines, Tensa - OSPCB",
+"lat": 21.86998,
+"lon": 85.16702,
+"provider": "CPCB"
+},
+{
+"location": 3409386,
+"sensor": 12237582,
+"name": "Mahatma Basaveswar Colony, Kalaburgi - KSPCB",
+"lat": 17.33632,
+"lon": 76.8474,
+"provider": "CPCB"
+},
+{
+"location": 3409387,
+"sensor": 12237591,
+"name": "Lingaraj Nagar, Hubballi - KSPCB",
+"lat": 15.37148,
+"lon": 75.11602,
+"provider": "CPCB"
+},
+{
+"location": 3409390,
+"sensor": 12237618,
+"name": "LGBI Airport, Guwahati - PCBA",
+"lat": 26.10887,
+"lon": 91.58954,
+"provider": "CPCB"
+},
+{
+"location": 3409391,
+"sensor": 12237627,
+"name": "Tarapur, Silchar - PCBA",
+"lat": 24.82827,
+"lon": 92.79525,
+"provider": "CPCB"
+},
+{
+"location": 3409394,
+"sensor": 12237654,
+"name": "Fertilizer Township, Rourkela - OSPCB",
+"lat": 22.18972,
+"lon": 84.86278,
+"provider": "CPCB"
+},
+{
+"location": 3409395,
+"sensor": 12237660,
+"name": "Sector-2, Rourkela - OSPCB",
+"lat": 22.245,
+"lon": 84.88111,
+"provider": "CPCB"
+},
+{
+"location": 3409396,
+"sensor": 12237667,
+"name": "Nawapara SECL Colony, Chhal - CECB",
+"lat": 22.11812,
+"lon": 83.14061,
+"provider": "CPCB"
+},
+{
+"location": 3409397,
+"sensor": 12237676,
+"name": "OP Jindal School, Kunjemura - CECB",
+"lat": 22.12665,
+"lon": 83.48321,
+"provider": "CPCB"
+},
+{
+"location": 3409398,
+"sensor": 12237685,
+"name": "Govt. Higher Secondary School, Milupara - CECB",
+"lat": 22.19102,
+"lon": 83.5197,
+"provider": "CPCB"
+},
+{
+"location": 3409399,
+"sensor": 12237694,
+"name": "OP Jindal Industrial Park, Tumidih - CECB",
+"lat": 22.06631,
+"lon": 83.3382,
+"provider": "CPCB"
+},
+{
+"location": 3409400,
+"sensor": 12237703,
+"name": "Yerramukkapalli, Kadapa - APPCB",
+"lat": 14.46505,
+"lon": 78.82419,
+"provider": "CPCB"
+},
+{
+"location": 3409401,
+"sensor": 12237712,
+"name": "Samrat Ashok Udhyan, Jodhpur - RSPCB",
+"lat": 26.25338,
+"lon": 72.97657,
+"provider": "CPCB"
+},
+{
+"location": 3409402,
+"sensor": 12237721,
+"name": "Krishna Nagar, Bharatpur - RSPCB",
+"lat": 27.21542,
+"lon": 77.50873,
+"provider": "CPCB"
+},
+{
+"location": 3409403,
+"sensor": 12237730,
+"name": "MM Ground, Bikaner - RSPCB",
+"lat": 28.01879,
+"lon": 73.29266,
+"provider": "CPCB"
+},
+{
+"location": 3409404,
+"sensor": 12237739,
+"name": "Subash Chowk, Churu - RSPCB",
+"lat": 28.29614,
+"lon": 74.9617,
+"provider": "CPCB"
+},
+{
+"location": 3409405,
+"sensor": 12237748,
+"name": "Raja Ganj, Dholpur - RSPCB",
+"lat": 26.69956,
+"lon": 77.89888,
+"provider": "CPCB"
+},
+{
+"location": 3409406,
+"sensor": 12237757,
+"name": "Nayapura, Kota - RSPCB",
+"lat": 25.19602,
+"lon": 75.85567,
+"provider": "CPCB"
+},
+{
+"location": 3409407,
+"sensor": 12237766,
+"name": "Shastri Nagar, Tonk - RSPCB",
+"lat": 26.15993,
+"lon": 75.78052,
+"provider": "CPCB"
+},
+{
+"location": 3409408,
+"sensor": 12237775,
+"name": "Shivaji Nagar, Rishikesh - UKPCB",
+"lat": 30.07591,
+"lon": 78.28595,
+"provider": "CPCB"
+},
+{
+"location": 3409410,
+"sensor": 12237784,
+"name": "Vedhaynath Colony, Sirohi - RSPCB",
+"lat": 24.88526,
+"lon": 72.85755,
+"provider": "CPCB"
+},
+{
+"location": 3409411,
+"sensor": 12237793,
+"name": "Christianpatty, Nagaon - PCBA",
+"lat": 26.34908,
+"lon": 92.68449,
+"provider": "CPCB"
+},
+{
+"location": 3409412,
+"sensor": 12237802,
+"name": "Dhanmandi, Kota - RSPCB",
+"lat": 25.16409,
+"lon": 75.85814,
+"provider": "CPCB"
+},
+{
+"location": 3409413,
+"sensor": 12237811,
+"name": "Idgah Hills, Bhopal - MPPCB",
+"lat": 23.26476,
+"lon": 77.38157,
+"provider": "CPCB"
+},
+{
+"location": 3409416,
+"sensor": 12237825,
+"name": "Rati Talai, Banswara - RSPCB",
+"lat": 23.55519,
+"lon": 74.44001,
+"provider": "CPCB"
+},
+{
+"location": 3409417,
+"sensor": 12237834,
+"name": "Shastri Nagar, Chittorgarh - RSPCB",
+"lat": 24.89205,
+"lon": 74.62353,
+"provider": "CPCB"
+},
+{
+"location": 3409418,
+"sensor": 12237843,
+"name": "Khatikan Mohalla, Dausa - RSPCB",
+"lat": 26.89555,
+"lon": 76.33475,
+"provider": "CPCB"
+},
+{
+"location": 3409419,
+"sensor": 12237852,
+"name": "Railway Colony, Barmer - RSPCB",
+"lat": 25.7473,
+"lon": 71.39399,
+"provider": "CPCB"
+},
+{
+"location": 3409420,
+"sensor": 12237861,
+"name": "Housing Board, Hanumangarh - RSPCB",
+"lat": 29.61075,
+"lon": 74.28361,
+"provider": "CPCB"
+},
+{
+"location": 3409421,
+"sensor": 12237870,
+"name": "Sahu Nagar, Sawai Madhopur - RSPCB",
+"lat": 26.03144,
+"lon": 76.35933,
+"provider": "CPCB"
+},
+{
+"location": 3409422,
+"sensor": 12237879,
+"name": "Indra Nagar, Jhunjhunu - RSPCB",
+"lat": 28.10899,
+"lon": 75.38658,
+"provider": "CPCB"
+},
+{
+"location": 3409423,
+"sensor": 12237888,
+"name": "Dhoinda, Rajsamand - RSPCB",
+"lat": 25.03636,
+"lon": 73.8835,
+"provider": "CPCB"
+},
+{
+"location": 3409424,
+"sensor": 12237897,
+"name": "Old City, Sri Ganganagar - RSPCB",
+"lat": 29.93162,
+"lon": 73.86451,
+"provider": "CPCB"
+},
+{
+"location": 3409425,
+"sensor": 12237906,
+"name": "Jhalamand, Jodhpur - RSPCB",
+"lat": 26.21542,
+"lon": 73.07016,
+"provider": "CPCB"
+},
+{
+"location": 3409426,
+"sensor": 12237915,
+"name": "Pragati Nagar, Pratapgarh - RSPCB",
+"lat": 24.0412,
+"lon": 74.7807,
+"provider": "CPCB"
+},
+{
+"location": 3409427,
+"sensor": 12237924,
+"name": "Radhakishan Pura, Sikar - RSPCB",
+"lat": 27.60891,
+"lon": 75.1533,
+"provider": "CPCB"
+},
+{
+"location": 3409428,
+"sensor": 12237933,
+"name": "Satyawati Vihar, Karauli - RSPCB",
+"lat": 26.50618,
+"lon": 77.02599,
+"provider": "CPCB"
+},
+{
+"location": 3409429,
+"sensor": 12237942,
+"name": "Rajlaxmi Nagar, Jhalawar - RSPCB",
+"lat": 24.5884,
+"lon": 76.17278,
+"provider": "CPCB"
+},
+{
+"location": 3409430,
+"sensor": 12237951,
+"name": "Mansarovar Sector-12, Jaipur - RSPCB",
+"lat": 26.8437,
+"lon": 75.76689,
+"provider": "CPCB"
+},
+{
+"location": 3409431,
+"sensor": 12237960,
+"name": "Digari Kalan, Jodhpur - RSPCB",
+"lat": 26.29581,
+"lon": 73.08228,
+"provider": "CPCB"
+},
+{
+"location": 3409432,
+"sensor": 12237969,
+"name": "Sector-2 Murlipura, Jaipur - RSPCB",
+"lat": 26.96067,
+"lon": 75.77182,
+"provider": "CPCB"
+},
+{
+"location": 3409433,
+"sensor": 12237978,
+"name": "RIICO Sitapura, Jaipur - RSPCB",
+"lat": 26.78668,
+"lon": 75.82793,
+"provider": "CPCB"
+},
+{
+"location": 3409435,
+"sensor": 12237987,
+"name": "Gavalinagar, Pimpri Chinchwad - MPCB",
+"lat": 18.63673,
+"lon": 73.82487,
+"provider": "CPCB"
+},
+{
+"location": 3409436,
+"sensor": 12237996,
+"name": "Park Street Wakad, Pimpri Chinchwad - MPCB",
+"lat": 18.59051,
+"lon": 73.77946,
+"provider": "CPCB"
+},
+{
+"location": 3409437,
+"sensor": 12243017,
+"name": "Thergaon, Pimpri Chinchwad - MPCB",
+"lat": 18.61632,
+"lon": 73.7658,
+"provider": "CPCB"
+},
+{
+"location": 3409438,
+"sensor": 12248370,
+"name": "Katraj Dairy, Pune - MPCB",
+"lat": 18.45445,
+"lon": 73.85416,
+"provider": "CPCB"
+},
+{
+"location": 3409439,
+"sensor": 12238005,
+"name": "Savitribai Phule Pune University, Pune - MPCB",
+"lat": 18.54706,
+"lon": 73.82691,
+"provider": "CPCB"
+},
+{
+"location": 3409440,
+"sensor": 12238014,
+"name": "Shivaji University, Kolhapur - MPCB",
+"lat": 16.68704,
+"lon": 74.25059,
+"provider": "CPCB"
+},
+{
+"location": 3409441,
+"sensor": 12238023,
+"name": "Sinchan Bhavan, Kolhapur - MPCB",
+"lat": 16.71437,
+"lon": 74.24264,
+"provider": "CPCB"
+},
+{
+"location": 3409442,
+"sensor": 12238032,
+"name": "Pratap Nagar, Bhilwara - RSPCB",
+"lat": 25.3396,
+"lon": 74.61888,
+"provider": "CPCB"
+},
+{
+"location": 3409443,
+"sensor": 12238041,
+"name": "New Colony, Bundi - RSPCB",
+"lat": 25.43577,
+"lon": 75.64427,
+"provider": "CPCB"
+},
+{
+"location": 3409444,
+"sensor": 12238050,
+"name": "Sadar Bazar, Jaisalmer - RSPCB",
+"lat": 26.91233,
+"lon": 70.90917,
+"provider": "CPCB"
+},
+{
+"location": 3409445,
+"sensor": 12238059,
+"name": "Mandor, Jodhpur - RSPCB",
+"lat": 26.35881,
+"lon": 73.04744,
+"provider": "CPCB"
+},
+{
+"location": 3409446,
+"sensor": 12238068,
+"name": "Vijay Nagar, Sangli - MPCB",
+"lat": 16.84381,
+"lon": 74.61509,
+"provider": "CPCB"
+},
+{
+"location": 3409447,
+"sensor": 12238077,
+"name": "Bamboliya, Baran - RSPCB",
+"lat": 25.10601,
+"lon": 76.46995,
+"provider": "CPCB"
+},
+{
+"location": 3409448,
+"sensor": 12238086,
+"name": "Ratandeep Housing Society, Solapur - MPCB",
+"lat": 17.65439,
+"lon": 75.90649,
+"provider": "CPCB"
+},
+{
+"location": 3409449,
+"sensor": 12238095,
+"name": "Dnyaneshwar Nagar, Solapur - MPCB",
+"lat": 17.63363,
+"lon": 75.91325,
+"provider": "CPCB"
+},
+{
+"location": 3409450,
+"sensor": 12238104,
+"name": "Karni Colony, Nagaur - RSPCB",
+"lat": 27.21349,
+"lon": 73.73444,
+"provider": "CPCB"
+},
+{
+"location": 3409451,
+"sensor": 12238112,
+"name": "Pandav Nagari, Nashik - MPCB",
+"lat": 19.95913,
+"lon": 73.7788,
+"provider": "CPCB"
+},
+{
+"location": 3409452,
+"sensor": 12238121,
+"name": "Sawe Wadi, Latur - MPCB",
+"lat": 18.39963,
+"lon": 76.57452,
+"provider": "CPCB"
+},
+{
+"location": 3409453,
+"sensor": 12238130,
+"name": "MIDC Ambad, Nashik - MPCB",
+"lat": 19.95022,
+"lon": 73.73148,
+"provider": "CPCB"
+},
+{
+"location": 3409454,
+"sensor": 12238139,
+"name": "Hirawadi, Nashik - MPCB",
+"lat": 20.0215,
+"lon": 73.81384,
+"provider": "CPCB"
+},
+{
+"location": 3409455,
+"sensor": 12238148,
+"name": "Kamble Tarf Birwadi, Mahad - MPCB",
+"lat": 18.10234,
+"lon": 73.47837,
+"provider": "CPCB"
+},
+{
+"location": 3409456,
+"sensor": 12238157,
+"name": "Ramdaspeth, Akola - MPCB",
+"lat": 20.71952,
+"lon": 77.00025,
+"provider": "CPCB"
+},
+{
+"location": 3409457,
+"sensor": 12238162,
+"name": "Tarakpur, Ahmednagar - MPCB",
+"lat": 19.10122,
+"lon": 74.73339,
+"provider": "CPCB"
+},
+{
+"location": 3409458,
+"sensor": 12238168,
+"name": "Shivneri Colony, Amravati - MPCB",
+"lat": 20.94024,
+"lon": 77.78952,
+"provider": "CPCB"
+},
+{
+"location": 3409459,
+"sensor": 12238177,
+"name": "Shri Shivaji Science College, Amaravati - MPCB",
+"lat": 20.9392,
+"lon": 77.7657,
+"provider": "CPCB"
+},
+{
+"location": 3409460,
+"sensor": 12238186,
+"name": "MIDC Chilkalthana, Aurangabad - MPCB",
+"lat": 19.87562,
+"lon": 75.38731,
+"provider": "CPCB"
+},
+{
+"location": 3409461,
+"sensor": 12238195,
+"name": "Rachnakar Colony, Aurangabad - MPCB",
+"lat": 19.86376,
+"lon": 75.32119,
+"provider": "CPCB"
+},
+{
+"location": 3409462,
+"sensor": 12238204,
+"name": "Prabhat Colony, Jalgaon - MPCB",
+"lat": 21.00126,
+"lon": 75.5656,
+"provider": "CPCB"
+},
+{
+"location": 3409463,
+"sensor": 12250392,
+"name": "Old MIDC, Jalna - MPCB",
+"lat": 19.85462,
+"lon": 75.90589,
+"provider": "CPCB"
+},
+{
+"location": 3409464,
+"sensor": 12238213,
+"name": "Ambazari, Nagpur - MPCB",
+"lat": 21.1218,
+"lon": 79.04952,
+"provider": "CPCB"
+},
+{
+"location": 3409465,
+"sensor": 12238222,
+"name": "Ram Nagar, Nagpur - MPCB",
+"lat": 21.14338,
+"lon": 79.04891,
+"provider": "CPCB"
+},
+{
+"location": 3409466,
+"sensor": 12238231,
+"name": "Masoom Colony, Parbhani - MPCB",
+"lat": 19.26559,
+"lon": 76.76146,
+"provider": "CPCB"
+},
+{
+"location": 3409467,
+"sensor": 12238240,
+"name": "Sneh Nagar, Nanded - MPCB",
+"lat": 19.17385,
+"lon": 77.29629,
+"provider": "CPCB"
+},
+{
+"location": 3409468,
+"sensor": 12238249,
+"name": "Mahal, Nagpur - MPCB",
+"lat": 21.14472,
+"lon": 79.1076,
+"provider": "CPCB"
+},
+{
+"location": 3409469,
+"sensor": 12238258,
+"name": "Kasarvadavali, Thane - MPCB",
+"lat": 19.26777,
+"lon": 72.97182,
+"provider": "CPCB"
+},
+{
+"location": 3409470,
+"sensor": 12238267,
+"name": "Katrap, Badlapur - MPCB",
+"lat": 19.16485,
+"lon": 73.23409,
+"provider": "CPCB"
+},
+{
+"location": 3409471,
+"sensor": 12238276,
+"name": "Sector-2E Kalamboli, Navi Mumbai - MPCB",
+"lat": 19.02579,
+"lon": 73.10297,
+"provider": "CPCB"
+},
+{
+"location": 3409472,
+"sensor": 12238285,
+"name": "Upvan Fort, Thane - MPCB",
+"lat": 19.22228,
+"lon": 72.95798,
+"provider": "CPCB"
+},
+{
+"location": 3409473,
+"sensor": 12238294,
+"name": "Deopur, Dhule - MPCB",
+"lat": 20.91895,
+"lon": 74.77639,
+"provider": "CPCB"
+},
+{
+"location": 3409474,
+"sensor": 12238303,
+"name": "Mahesh Nagar, Malegaon - MPCB",
+"lat": 20.55571,
+"lon": 74.52924,
+"provider": "CPCB"
+},
+{
+"location": 3409475,
+"sensor": 12238312,
+"name": "Tondare-Taloja, Navi Mumbai - MPCB",
+"lat": 19.063,
+"lon": 73.1209,
+"provider": "CPCB"
+},
+{
+"location": 3409476,
+"sensor": 12238321,
+"name": "CBD Belapur, Belapur - MPCB",
+"lat": 19.02439,
+"lon": 73.04067,
+"provider": "CPCB"
+},
+{
+"location": 3409477,
+"sensor": 12238330,
+"name": "Kopripada-Vashi, Navi Mumbai - MPCB",
+"lat": 19.09034,
+"lon": 73.01423,
+"provider": "CPCB"
+},
+{
+"location": 3409478,
+"sensor": 12238339,
+"name": "Bhayandar West, Mira-Bhayandar - MPCB",
+"lat": 19.29648,
+"lon": 72.84092,
+"provider": "CPCB"
+},
+{
+"location": 3409479,
+"sensor": 12238348,
+"name": "Mindspace-Malad West, Mumbai - MPCB",
+"lat": 19.18787,
+"lon": 72.83041,
+"provider": "CPCB"
+},
+{
+"location": 3409480,
+"sensor": 12238357,
+"name": "Bolinj, Virar - MPCB",
+"lat": 19.44582,
+"lon": 72.79882,
+"provider": "CPCB"
+},
+{
+"location": 3409481,
+"sensor": 12238366,
+"name": "Khaira, Boisar - MPCB",
+"lat": 19.78609,
+"lon": 72.75797,
+"provider": "CPCB"
+},
+{
+"location": 3409482,
+"sensor": 12238375,
+"name": "Bandra Kurla Complex, Mumbai - MPCB",
+"lat": 19.06593,
+"lon": 72.86213,
+"provider": "CPCB"
+},
+{
+"location": 3409483,
+"sensor": 12238384,
+"name": "Chembur, Mumbai - MPCB",
+"lat": 19.03646,
+"lon": 72.89544,
+"provider": "CPCB"
+},
+{
+"location": 3409484,
+"sensor": 12238393,
+"name": "Sidhi Vinayak Nagar, Ulhasnagar - MPCB",
+"lat": 19.23558,
+"lon": 73.15912,
+"provider": "CPCB"
+},
+{
+"location": 3409485,
+"sensor": 12238402,
+"name": "Gokul Nagar, Bhiwandi - MPCB",
+"lat": 19.30907,
+"lon": 73.05722,
+"provider": "CPCB"
+},
+{
+"location": 3409486,
+"sensor": 12238411,
+"name": "Kherwadi_Bandra East, Mumbai - MPCB",
+"lat": 19.06321,
+"lon": 72.84563,
+"provider": "CPCB"
+},
+{
+"location": 3409487,
+"sensor": 12243949,
+"name": "Sanpada, Navi Mumbai - MPCB",
+"lat": 19.05758,
+"lon": 73.01514,
+"provider": "CPCB"
+},
+{
+"location": 3409488,
+"sensor": 12238420,
+"name": "Suhagi, Jabalpur - JMC",
+"lat": 23.21814,
+"lon": 79.95777,
+"provider": "CPCB"
+},
+{
+"location": 3409489,
+"sensor": 12238429,
+"name": "Gupteshwar, Jabalpur - JMC",
+"lat": 23.14289,
+"lon": 79.91615,
+"provider": "CPCB"
+},
+{
+"location": 3409492,
+"sensor": 12238438,
+"name": "HB Colony, Vijayawada - APPCB",
+"lat": 16.53611,
+"lon": 80.59423,
+"provider": "CPCB"
+},
+{
+"location": 3409493,
+"sensor": 12238447,
+"name": "Rajiv Gandhi Park, Vijayawada - APPCB",
+"lat": 16.50972,
+"lon": 80.61222,
+"provider": "CPCB"
+},
+{
+"location": 3409494,
+"sensor": 12238456,
+"name": "Bhoiwada, Dungarpur - RSPCB",
+"lat": 23.83779,
+"lon": 73.71493,
+"provider": "CPCB"
+},
+{
+"location": 3409495,
+"sensor": 12238465,
+"name": "Mudtra Sili, Jalore - RSPCB",
+"lat": 25.34469,
+"lon": 72.62621,
+"provider": "CPCB"
+},
+{
+"location": 3409498,
+"sensor": 12238477,
+"name": "Residency Area, Indore - IMC",
+"lat": 22.7084,
+"lon": 75.8815,
+"provider": "CPCB"
+},
+{
+"location": 3409500,
+"sensor": 12815122,
+"name": "Maguda Nagar, Indore - IMC",
+"lat": 22.7524,
+"lon": 75.8872,
+"provider": "CPCB"
+},
+{
+"location": 3409502,
+"sensor": 12243026,
+"name": "Kalidaspur, Balasore - OSPCB",
+"lat": 21.51161,
+"lon": 86.89088,
+"provider": "CPCB"
+},
+{
+"location": 3409503,
+"sensor": 12238504,
+"name": "Forest Office, Barbil - OSPCB",
+"lat": 22.11661,
+"lon": 85.39455,
+"provider": "CPCB"
+},
+{
+"location": 3409504,
+"sensor": 12238513,
+"name": "Hakimapada, Angul - OSPCB",
+"lat": 20.83287,
+"lon": 85.10408,
+"provider": "CPCB"
+},
+{
+"location": 3409505,
+"sensor": 12238522,
+"name": "Lingraj Mandir, Bhubaneswar - OSPCB",
+"lat": 20.24079,
+"lon": 85.83678,
+"provider": "CPCB"
+},
+{
+"location": 3409506,
+"sensor": 12238531,
+"name": "CDA Area, Cuttack - OSPCB",
+"lat": 20.48891,
+"lon": 85.84768,
+"provider": "CPCB"
+},
+{
+"location": 3409507,
+"sensor": 12238540,
+"name": "Ferro Chrome Colony, Byasanagar - OSPCB",
+"lat": 20.94185,
+"lon": 86.1151,
+"provider": "CPCB"
+},
+{
+"location": 3409509,
+"sensor": 12238558,
+"name": "SVSPA Campus, Barrackpore - WBPCB",
+"lat": 22.76056,
+"lon": 88.36176,
+"provider": "CPCB"
+},
+{
+"location": 3409510,
+"sensor": 12238567,
+"name": "Byculla, Mumbai - BMC",
+"lat": 18.9767,
+"lon": 72.838,
+"provider": "CPCB"
+},
+{
+"location": 3409511,
+"sensor": 12238576,
+"name": "Shivaji Nagar, Mumbai - BMC",
+"lat": 19.0605,
+"lon": 72.92336,
+"provider": "CPCB"
+},
+{
+"location": 3409512,
+"sensor": 12238585,
+"name": "Kandivali West, Mumbai - BMC",
+"lat": 19.21586,
+"lon": 72.83172,
+"provider": "CPCB"
+},
+{
+"location": 3409513,
+"sensor": 12238594,
+"name": "Sewri, Mumbai - BMC",
+"lat": 19.00008,
+"lon": 72.85673,
+"provider": "CPCB"
+},
+{
+"location": 3409514,
+"sensor": 12238603,
+"name": "Ghatkopar, Mumbai - BMC",
+"lat": 19.08369,
+"lon": 72.92097,
+"provider": "CPCB"
+},
+{
+"location": 3409515,
+"sensor": 12238612,
+"name": "Govindh Bhavan Colony, Jabalpur - MPPCB",
+"lat": 23.16317,
+"lon": 79.97306,
+"provider": "CPCB"
+},
+{
+"location": 3409518,
+"sensor": 12238631,
+"name": "Rajiv Nagar, Vijayawada - APPCB",
+"lat": 16.55473,
+"lon": 80.64911,
+"provider": "CPCB"
+},
+{
+"location": 3409519,
+"sensor": 12238640,
+"name": "Vasundhara Nagar_UIT, Bhiwadi - RSPCB",
+"lat": 28.20727,
+"lon": 76.82927,
+"provider": "CPCB"
+},
+{
+"location": 3409520,
+"sensor": 12238649,
+"name": "PCBL Residential Complex, Durgapur - WBPCB",
+"lat": 23.50876,
+"lon": 87.35444,
+"provider": "CPCB"
+},
+{
+"location": 3409521,
+"sensor": 12238658,
+"name": "Evelyn Lodge, Asansol - WBPCB",
+"lat": 23.69794,
+"lon": 86.9444,
+"provider": "CPCB"
+},
+{
+"location": 3409522,
+"sensor": 12238667,
+"name": "Mahabir Colliery, Asansol - WBPCB",
+"lat": 23.61818,
+"lon": 87.10572,
+"provider": "CPCB"
+},
+{
+"location": 3409523,
+"sensor": 12238676,
+"name": "Bhumkar Nagar, Pune - IITM",
+"lat": 18.60577,
+"lon": 73.74998,
+"provider": "CPCB"
+},
+{
+"location": 3409524,
+"sensor": 12243958,
+"name": "Botanical Garden, Howrah - WBPCB",
+"lat": 22.55495,
+"lon": 88.29257,
+"provider": "CPCB"
+},
+{
+"location": 3409525,
+"sensor": 12238684,
+"name": "Trivenidevi Bhalotia College, Asansol - WBPCB",
+"lat": 23.61651,
+"lon": 87.11913,
+"provider": "CPCB"
+},
+{
+"location": 3409526,
+"sensor": 12238693,
+"name": "Panchawati_Pashan, Pune - IITM",
+"lat": 18.53646,
+"lon": 73.80545,
+"provider": "CPCB"
+},
+{
+"location": 3409528,
+"sensor": 12238710,
+"name": "Savta Mali Nagar, Pimpri-Chinchwad - IITM",
+"lat": 18.61477,
+"lon": 73.79952,
+"provider": "CPCB"
+},
+{
+"location": 3409529,
+"sensor": 12243035,
+"name": "Mahishkapur Road_B-Zone, Durgapur - WBPCB",
+"lat": 23.56792,
+"lon": 87.30684,
+"provider": "CPCB"
+},
+{
+"location": 3409530,
+"sensor": 12244866,
+"name": "Dasnagar, Howrah - WBPCB",
+"lat": 22.60256,
+"lon": 88.31057,
+"provider": "CPCB"
+},
+{
+"location": 3410004,
+"sensor": 12238725,
+"name": "Amity University, Panchgaon - IITM",
+"lat": 28.3153,
+"lon": 76.9143,
+"provider": "N/A"
+},
+{
+"location": 3410005,
+"sensor": 12238734,
+"name": "Dhankawadi, Pune - IITM",
+"lat": 18.45988,
+"lon": 73.85219,
+"provider": "N/A"
+},
+{
+"location": 4663956,
+"sensor": 13273790,
+"name": "Santushti Apartments, Vasant Kunj",
+"lat": 28.5266,
+"lon": 77.1493,
+"provider": "AirGradient"
+},
+{
+"location": 4712609,
+"sensor": 15289075,
+"name": "Air Check",
+"lat": 28.62306,
+"lon": 77.23417,
+"provider": "AirGradient"
+},
+{
+"location": 4916349,
+"sensor": 13478101,
+"name": "CURAJ",
+"lat": 26.6236,
+"lon": 75.0273,
+"provider": "AirGradient"
+},
+{
+"location": 5057509,
+"sensor": 13587481,
+"name": "IIMA Ventures",
+"lat": 23.03457,
+"lon": 72.53288,
+"provider": "AirGradient"
+},
+{
+"location": 6013125,
+"sensor": 14285557,
+"name": "Kanipora",
+"lat": 34.01323,
+"lon": 74.8399,
+"provider": "AirGradient"
+},
+{
+"location": 6105800,
+"sensor": 14453757,
+"name": "Sector 1, Noida extension",
+"lat": 28.58349,
+"lon": 77.43171,
+"provider": "AirGradient"
+},
+{
+"location": 6112064,
+"sensor": 14499369,
+"name": "VNIT NAGPUR",
+"lat": 21.12323,
+"lon": 79.05286,
+"provider": "AirGradient"
+},
+{
+"location": 6125489,
+"sensor": 14598776,
+"name": "Uptitude Cloud Pvt Ltd - Sector 62, GGN",
+"lat": 28.40241,
+"lon": 77.08477,
+"provider": "AirGradient"
+},
+{
+"location": 6145551,
+"sensor": 14745878,
+"name": "Anand Lok",
+"lat": 28.5587,
+"lon": 77.21886,
+"provider": "AirGradient"
+},
+{
+"location": 6146812,
+"sensor": 14755255,
+"name": "Araria",
+"lat": 26.13799,
+"lon": 87.45777,
+"provider": "AirGradient"
+},
+{
+"location": 6148686,
+"sensor": 14769474,
+"name": "IIT Delhi, Delhi - IITM",
+"lat": 28.54246,
+"lon": 77.19165,
+"provider": "N/A"
+},
+{
+"location": 6167193,
+"sensor": 14908696,
+"name": "Khunmoh, Srinagar - JKPCC",
+"lat": 34.06313,
+"lon": 74.96017,
+"provider": "N/A"
+},
+{
+"location": 6167988,
+"sensor": 14914380,
+"name": "Khrew, Pampore - JKPCC",
+"lat": 34.03161,
+"lon": 75.00971,
+"provider": "N/A"
+},
+{
+"location": 6194938,
+"sensor": 15115536,
+"name": "Mahashweta Nagar, Ujjain - MPPCB",
+"lat": 23.16333,
+"lon": 75.80022,
+"provider": "N/A"
+},
+{
+"location": 6203210,
+"sensor": 15175974,
+"name": "Talab Tillo Jammu",
+"lat": 32.74011,
+"lon": 74.83178,
+"provider": "AirGradient"
+},
+{
+"location": 6206921,
+"sensor": 15203555,
+"name": "Koramangala",
+"lat": 12.93702,
+"lon": 77.61159,
+"provider": "AirGradient"
+},
+{
+"location": 6217492,
+"sensor": 15280440,
+"name": "Vidhyanagar, Bhavnagar - Nexteng Enviro",
+"lat": 21.75542,
+"lon": 72.13906,
+"provider": "N/A"
+},
+{
+"location": 6221294,
+"sensor": 15308618,
+"name": "Bapunagar, Vadodara - Nexteng Enviro",
+"lat": 22.32015,
+"lon": 73.21628,
+"provider": "N/A"
+},
+{
+"location": 6221295,
+"sensor": 15308630,
+"name": "Katargam, Surat - Nexteng Enviro",
+"lat": 21.21778,
+"lon": 72.83479,
+"provider": "N/A"
+},
+{
+"location": 6221395,
+"sensor": 15309407,
+"name": "Sadanand Nagar, Mehsana - Nexteng Enviro",
+"lat": 23.59315,
+"lon": 72.37279,
+"provider": "N/A"
+},
+{
+"location": 6221396,
+"sensor": 15309419,
+"name": "Mavdi, Rajkot - Nexteng Enviro",
+"lat": 22.24885,
+"lon": 70.77677,
+"provider": "N/A"
+},
+{
+"location": 6231999,
+"sensor": 15385944,
+"name": "Gandhi Nagar",
+"lat": 32.70158,
+"lon": 74.85911,
+"provider": "AirGradient"
+},
+{
+"location": 6250050,
+"sensor": 15520291,
+"name": "Industrial Area, Govindpura, Bhopal",
+"lat": 23.25854,
+"lon": 77.45447,
+"provider": "AirGradient"
+},
+{
+"location": 6250953,
+"sensor": 15527049,
+"name": "Elamkulam, Malappuram - Kerala ELWOIC",
+"lat": 10.89236,
+"lon": 76.2344,
+"provider": "AirGradient"
+},
+{
+"location": 6251997,
+"sensor": 15534762,
+"name": "Indira Nagar, Raebareli - NTPC Unchahar",
+"lat": 26.20778,
+"lon": 81.24557,
+"provider": "N/A"
+},
+{
+"location": 6254594,
+"sensor": 15554208,
+"name": "Talkatora Garden, Delhi - DPCC",
+"lat": 28.62181,
+"lon": 77.19446,
+"provider": "N/A"
+},
+{
+"location": 6254663,
+"sensor": 15554704,
+"name": "JNU, Delhi - DPCC",
+"lat": 28.54072,
+"lon": 77.16854,
+"provider": "N/A"
+},
+{
+"location": 6254664,
+"sensor": 15554716,
+"name": "NSUT Jaffarpur, Delhi - DPCC",
+"lat": 28.594,
+"lon": 76.90942,
+"provider": "N/A"
+},
+{
+"location": 6254665,
+"sensor": 15554728,
+"name": "Commonwealth Sports Complex, Delhi - DPCC",
+"lat": 28.61583,
+"lon": 77.27199,
+"provider": "N/A"
+},
+{
+"location": 6254666,
+"sensor": 15554740,
+"name": "IGNOU_Maidan Garhi, Delhi - DPCC",
+"lat": 28.49362,
+"lon": 77.20116,
+"provider": "N/A"
+},
+{
+"location": 6257818,
+"sensor": 15578291,
+"name": "Cantonment Area, Delhi - DPCC",
+"lat": 28.59417,
+"lon": 77.1251,
+"provider": "N/A"
+},
+{
+"location": 6258871,
+"sensor": 15586073,
+"name": "Vithalwadi, Ulhasnagar - MPCB",
+"lat": 19.23076,
+"lon": 73.15519,
+"provider": "N/A"
+},
+{
+"location": 6266792,
+"sensor": 15645477,
+"name": "Bir, Beed - MPCB",
+"lat": 18.98847,
+"lon": 75.75387,
+"provider": "N/A"
+},
+{
+"location": 6266793,
+"sensor": 15645489,
+"name": "Ashta Vinayak Nagar, Hingoli - MPCB",
+"lat": 19.71084,
+"lon": 77.15182,
+"provider": "N/A"
+},
+{
+"location": 6266794,
+"sensor": 15645501,
+"name": "Chinchpada, Ambernath - MPCB",
+"lat": 19.21578,
+"lon": 73.19978,
+"provider": "N/A"
+},
+{
+"location": 6266795,
+"sensor": 15645513,
+"name": "Kalu Nagar, Dombivli - MPCB",
+"lat": 19.22684,
+"lon": 73.07885,
+"provider": "N/A"
+},
+{
+"location": 6267806,
+"sensor": 15653084,
+"name": "Rajendra Nagar North, Guntur - APPCB",
+"lat": 16.31655,
+"lon": 80.4133,
+"provider": "N/A"
+},
+{
+"location": 6267807,
+"sensor": 15653092,
+"name": "Srinivas Nagar Colony, Machilipatnam - APPCB",
+"lat": 16.18655,
+"lon": 81.13219,
+"provider": "N/A"
+},
+{
+"location": 6267808,
+"sensor": 15653104,
+"name": "District Court, Eluru - APPCB",
+"lat": 16.71175,
+"lon": 81.0921,
+"provider": "N/A"
+},
+{
+"location": 6276317,
+"sensor": 15716127,
+"name": "Ambedkar Nagar, Nellore - APPCB",
+"lat": 14.43816,
+"lon": 79.96681,
+"provider": "N/A"
+},
+{
+"location": 6290075,
+"sensor": 15818173,
+"name": "15th Mile-Nongthymmai, Byrnihat - Meghalaya PCB",
+"lat": 26.07905,
+"lon": 91.87519,
+"provider": "N/A"
+},
+{
+"location": 6299494,
+"sensor": 15888918,
+"name": "Prashant Garden, Khora - UPPCB",
+"lat": 28.61119,
+"lon": 77.34206,
+"provider": "N/A"
+},
+{
+"location": 6299603,
+"sensor": 15889770,
+"name": "SRM University, Modinagar - UPPCB",
+"lat": 28.79817,
+"lon": 77.54024,
+"provider": "N/A"
+},
+{
+"location": 6299678,
+"sensor": 15890341,
+"name": "Ved Vihar-Loni, Ghaziabad - UPPCB",
+"lat": 28.73915,
+"lon": 77.27367,
+"provider": "N/A"
+},
+{
+"location": 6311324,
+"sensor": 15978433,
+"name": "Govindpuram, Ghaziabad - UPPCB",
+"lat": 28.69453,
+"lon": 77.4947,
+"provider": "N/A"
+},
+{
+"location": 6311325,
+"sensor": 15978445,
+"name": "MIET College, Meerut - UPPCB",
+"lat": 28.97268,
+"lon": 77.64102,
+"provider": "N/A"
+},
+{
+"location": 6314877,
+"sensor": 16005660,
+"name": "Koyana Nagar, Satara - MPCB",
+"lat": 17.69665,
+"lon": 74.00339,
+"provider": "N/A"
+},
+{
+"location": 6401376,
+"sensor": 16606024,
+"name": "Channi Himmat",
+"lat": 32.68978,
+"lon": 74.88602,
+"provider": "AirGradient"
+}
+]

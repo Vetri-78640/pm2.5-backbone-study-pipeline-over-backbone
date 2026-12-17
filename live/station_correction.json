@@ -1,0 +1,41 @@
+{
+ "L_km": 50,
+ "kappa": 0.1,
+ "w": [
+  0.67,
+  0.625,
+  0.593,
+  0.43,
+  0.409,
+  0.443,
+  0.458,
+  0.467,
+  0.456,
+  0.432,
+  0.406,
+  0.386,
+  0.385,
+  0.376,
+  0.367,
+  0.387
+ ],
+ "clip": 1.2,
+ "min_stations": 50,
+ "fitted_on": "29 rebuilt live runs, GFS cycles 2026-12-10 00Z to 2026-12-17 00Z, 356 OpenAQ stations, station hours now-3 to now-5; L and kappa chosen on each half of the week and tested on the other; w fitted on all runs",
+ "test": {
+  "fit_10_13_test_14_17_dec": {
+   "rmse_network": 50.21,
+   "rmse_corrected_leave_one_out": 47.62,
+   "rmse_corrected_station_included": 46.2,
+   "r_network": 0.449,
+   "r_corrected_leave_one_out": 0.527
+  },
+  "fit_14_17_test_10_13_dec": {
+   "rmse_network": 47.4,
+   "rmse_corrected_leave_one_out": 43.84,
+   "rmse_corrected_station_included": 42.01,
+   "r_network": 0.375,
+   "r_corrected_leave_one_out": 0.491
+  }
+ }
+}
