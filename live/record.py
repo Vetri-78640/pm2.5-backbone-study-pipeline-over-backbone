@@ -72,11 +72,11 @@ def score(api, repo, ctx, now):
             r += metrics(P[m], P['obs'])
         rows.append(dict(zip(COLS, r)))
         new += 1
-    if not new:
+    if not new and 'scores.csv' in files:
         return None, old
     rows.sort(key=lambda r: r['run_last_hour_utc'])
     buf = io.StringIO()
-    w = csv.DictWriter(buf, fieldnames=COLS)
+    w = csv.DictWriter(buf, fieldnames=COLS, lineterminator='\n')
     w.writeheader()
     w.writerows(rows)
     return buf.getvalue(), old
