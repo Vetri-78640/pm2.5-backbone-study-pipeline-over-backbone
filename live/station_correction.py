@@ -4,8 +4,9 @@ Station error e = log(1 + observed) - log(1 + CAMS at the station's grid cell). 
 their period starts in (Indian stations report periods on IST boundaries, e.g. 01:30-02:30 UTC is labelled 01 UTC).
 Two error fields are spread over the grid with a Gaussian kernel that fades to zero away from stations,
 F(x) = sum g e / (sum g + kappa), g = exp(-(d / L)^2):
-  N   from each station's latest error among the last input hour minus 3, 4 and 5 hours;
-  H_k from each station's mean error at the hour of day of lead hour k over the 48 hours ending at minus 3 hours.
+  N   from each station's latest error among the hours t1, t1 - 1 and t1 - 2, where t1 is 3 hours before the last
+      input hour or before the clock time, whichever is earlier (the last input hour can be ahead of the clock);
+  H_k from each station's mean error at the hour of day of lead hour k over the 48 hours ending at t1.
 Lead hour k gets the log offset clip(a_k N + b_k H_k); with no usable history it falls back to clip(w_k N).
 The page applies it as (1 + y) * exp(offset) - 1. Parameters (station_correction.json) were fitted on rebuilt live runs
 of December 2026 and tested on other runs. The network's own forecast (forecast.npy) is not changed.
@@ -77,7 +78,8 @@ def correction(cams, chours, lat2d, lon2d, key, n_lead=16):
     P = json.load(open(os.path.join(HERE, 'station_correction.json')))
     stations = json.load(open(os.path.join(HERE, 'stations.json')))
     now = chours[-1]
-    t1 = now - dt.timedelta(hours=3)
+    clock = dt.datetime.now(dt.timezone.utc).replace(tzinfo=None, minute=0, second=0, microsecond=0)
+    t1 = min(now, clock) - dt.timedelta(hours=3)
     hh = [t1 - dt.timedelta(hours=HIST - 1 - j) for j in range(HIST)]
     obs = fetch(stations, hh[0], t1, key)
     sel = []
@@ -94,8 +96,8 @@ def correction(cams, chours, lat2d, lon2d, key, n_lead=16):
     C = np.stack([cams[idx[t]][ri, ci] if t in idx else np.full(S, np.nan) for t in hh], 1)
     E = np.log1p(O) - np.log1p(C)
     e = np.full(S, np.nan)
-    for b in (3, 4, 5):
-        j = hh.index(now - dt.timedelta(hours=b))
+    for b in (0, 1, 2):
+        j = hh.index(t1 - dt.timedelta(hours=b))
         m = np.isnan(e) & np.isfinite(E[:, j])
         e[m] = E[m, j]
     if np.isfinite(e).sum() < P['min_stations']:
@@ -116,7 +118,7 @@ def correction(cams, chours, lat2d, lon2d, key, n_lead=16):
         else:
             off[k] = np.clip(P['w'][k] * N, -P['clip'], P['clip'])
     info = dict(stations=int(np.isfinite(e).sum()), stations_listed=len(stations), daily_pattern=bool(use_hist),
-                hours_utc=[(now - dt.timedelta(hours=b)).strftime('%Y-%m-%dT%H:00Z') for b in (5, 4, 3)],
+                hours_utc=[(t1 - dt.timedelta(hours=b)).strftime('%Y-%m-%dT%H:00Z') for b in (2, 1, 0)],
                 median_station_log_error=round(float(np.nanmedian(e)), 3))
     ctx = dict(sensors=np.array([s['sensor'] for s, _, _ in sel]), ri=ri, ci=ci, hours=hh, obs=O, cams=C)
     return off, info, ctx

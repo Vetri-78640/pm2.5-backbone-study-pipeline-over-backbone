@@ -2,7 +2,7 @@
 
 Each run keeps its forecast at the stations' grid cells (network, station-corrected, and persistence = CAMS at the
 last input hour) in archive/<last input hour>.npz of the dataset. Once all 16 target hours of an archived run fall
-inside the station history fetched by a later run (labels up to 3 hours before its last input hour), that later run
+inside the station history fetched by a later run (labels up to 3 hours before its last input hour or the clock time, whichever is earlier), that later run
 scores it against the stations, next to CAMS at the target hour, and appends one line to scores.csv.
 Archive files older than KEEP_DAYS are deleted; scores.csv is kept.
 """

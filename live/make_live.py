@@ -96,7 +96,7 @@ def main():
     raw = {n: wx[:, k] for k, n in enumerate(G.ORDER)}
     raw['rain'] = np.maximum(raw['rain'], 0)
     raw['swdown'] = np.maximum(raw['swdown'], 0)
-    chours = [hours[-1] - dt.timedelta(hours=SC.HIST + 2 - k) for k in range(SC.HIST + 3)]
+    chours = [hours[-1] - dt.timedelta(hours=SC.HIST + 5 - k) for k in range(SC.HIST + 6)]
     try:
         pm, la, lo = cams_pm(chours)
     except Exception as e:
