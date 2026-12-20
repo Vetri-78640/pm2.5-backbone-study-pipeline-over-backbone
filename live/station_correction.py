@@ -8,6 +8,7 @@ F(x) = sum g e / (sum g + kappa), g = exp(-(d / L)^2):
       input hour or before the clock time, whichever is earlier (the last input hour can be ahead of the clock);
   H_k from each station's mean error at the hour of day of lead hour k over the 48 hours ending at t1.
 Lead hour k gets the log offset clip(a_k N + b_k H_k); with no usable history it falls back to clip(w_k N).
+Readings pass a quality check first (qc_series: range, stuck sensors, spikes).
 The page applies it as (1 + y) * exp(offset) - 1. Parameters (station_correction.json) were fitted on rebuilt live runs
 of December 2026 and tested on other runs. The network's own forecast (forecast.npy) is not changed.
 """
@@ -62,6 +63,27 @@ def fetch(stations, t_from, t_to, key, budget_s=720):
     return out
 
 
+def qc_series(v):
+    """Same quality control as the station training (src/stationtrain.py): keep 1 to 999 ug/m3, drop runs of 6 or more
+    identical readings (stuck sensor) and single readings more than 3 times and 100 above both neighbours (spikes)."""
+    v = v.astype(np.float32).copy()
+    v[~((v >= 1) & (v < 1000))] = np.nan
+    T, i = len(v), 0
+    while i < T:
+        if np.isnan(v[i]):
+            i += 1
+            continue
+        j = i
+        while j + 1 < T and v[j + 1] == v[i]:
+            j += 1
+        if j - i + 1 >= 6:
+            v[i:j + 1] = np.nan
+        i = j + 1
+    nb = np.fmax(np.r_[np.nan, v[:-1]], np.r_[v[1:], np.nan])
+    v[np.isfinite(nb) & (v > 3 * nb) & (v - nb > 100)] = np.nan
+    return v
+
+
 def spread(lat2d, lon2d, slat, slon, e, L, kappa):
     ok = np.isfinite(e)
     if not ok.any():
@@ -92,7 +114,7 @@ def correction(cams, chours, lat2d, lon2d, key, n_lead=16):
     slat, slon = np.array([s['lat'] for s, _, _ in sel]), np.array([s['lon'] for s, _, _ in sel])
     ri, ci = np.array([r for _, r, _ in sel], int), np.array([c for _, _, c in sel], int)
     idx = {t: j for j, t in enumerate(chours)}
-    O = np.array([[obs[s['sensor']].get(t, np.nan) for t in hh] for s, _, _ in sel]).reshape(S, HIST)
+    O = np.array([qc_series(np.array([obs[s['sensor']].get(t, np.nan) for t in hh], np.float32)) for s, _, _ in sel]).reshape(S, HIST)
     C = np.stack([cams[idx[t]][ri, ci] if t in idx else np.full(S, np.nan) for t in hh], 1)
     E = np.log1p(O) - np.log1p(C)
     e = np.full(S, np.nan)

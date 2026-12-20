@@ -4,13 +4,15 @@ Each run keeps its forecast at the stations' grid cells (network, station-correc
 last input hour) in archive/<last input hour>.npz of the dataset. Once all 16 target hours of an archived run fall
 inside the station history fetched by a later run (labels up to 3 hours before its last input hour or the clock time, whichever is earlier), that later run
 scores it against the stations, next to CAMS at the target hour, and appends one line to scores.csv.
-Archive files older than KEEP_DAYS are deleted; scores.csv is kept.
+Each line also keeps the 10th and 90th percentiles of log(1 + observed) - log(1 + corrected), from which the page shows a
+likely range. Archive files older than KEEP_DAYS are deleted; scores.csv is kept.
 """
 import os, io, csv, datetime as dt
 import numpy as np
 
 KEEP_DAYS = 14
-COLS = ['run_last_hour_utc', 'scored_utc', 'pairs', 'stations'] + [f'{m}_{s}' for m in ('network', 'corrected', 'cams', 'persistence') for s in ('rmse', 'mae', 'bias', 'r')]
+COLS = (['run_last_hour_utc', 'scored_utc', 'pairs', 'stations'] + [f'{m}_{s}' for m in ('network', 'corrected', 'cams', 'persistence') for s in ('rmse', 'mae', 'bias', 'r')]
+        + ['corrected_lq10', 'corrected_lq90'])
 
 
 def save_run(out, last_hour, ctx, fc, off, cams_last):
@@ -70,6 +72,8 @@ def score(api, repo, ctx, now):
         r = [tag, now.strftime('%Y-%m-%dT%H:%MZ'), len(P['obs']), len(st)]
         for m in ('network', 'corrected', 'cams', 'persistence'):
             r += metrics(P[m], P['obs'])
+        lr = np.log1p(P['obs']) - np.log1p(P['corrected'])
+        r += [round(float(np.percentile(lr, 10)), 3), round(float(np.percentile(lr, 90)), 3)]
         rows.append(dict(zip(COLS, r)))
         new += 1
     if not new and 'scores.csv' in files:

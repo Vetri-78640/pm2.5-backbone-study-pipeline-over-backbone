@@ -1,0 +1,23 @@
+{
+  "id": "imvetri0/code4cleanair-station-train",
+  "title": "Code4CleanAir Station Train",
+  "code_file": "station_train.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [
+    "imvetri0/openaq-india-nov-2026",
+    "imvetri0/openaq-india-2025-12-to-2026-10"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [
+    "imvetri0/code4cleanair-real-data-assemble",
+    "imvetri0/code4cleanair-real-data-masks",
+    "imvetri0/code4cleanair-real-data-train"
+  ],
+  "model_sources": [],
+  "machine_shape": "NvidiaTeslaT4"
+}
