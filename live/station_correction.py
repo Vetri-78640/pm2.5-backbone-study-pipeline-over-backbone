@@ -142,5 +142,6 @@ def correction(cams, chours, lat2d, lon2d, key, n_lead=16):
     info = dict(stations=int(np.isfinite(e).sum()), stations_listed=len(stations), daily_pattern=bool(use_hist),
                 hours_utc=[(t1 - dt.timedelta(hours=b)).strftime('%Y-%m-%dT%H:00Z') for b in (2, 1, 0)],
                 median_station_log_error=round(float(np.nanmedian(e)), 3))
-    ctx = dict(sensors=np.array([s['sensor'] for s, _, _ in sel]), ri=ri, ci=ci, hours=hh, obs=O, cams=C)
+    ctx = dict(sensors=np.array([s['sensor'] for s, _, _ in sel]), locations=np.array([s['location'] for s, _, _ in sel]),
+               lat=slat, lon=slon, ri=ri, ci=ci, hours=hh, obs=O, cams=C)
     return off, info, ctx

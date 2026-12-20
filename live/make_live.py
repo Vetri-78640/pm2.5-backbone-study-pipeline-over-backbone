@@ -1,13 +1,13 @@
 """Build the latest live input for the model: the last 10 hours of GFS weather and CAMS PM2.5 over India on
 the model's 140 x 124 grid, in the format of example_input.npz, run the real-data ResGRU-UNet on it, and write
 latest.npz (input), forecast.npy (16, 140, 124 in ug/m3), sharp.npy (sharpened maps), nudge.npy (station correction,
-log offsets per lead hour, see station_correction.py), latest.json (times), and the running record against stations
+log offsets per lead hour, see station_correction.py), station_forecast.npy (station network, in shadow), latest.json (times), and the running record against stations
 (archive/<hour>.npz and scores.csv, see record.py).
 With --upload it replaces those files, in one commit, in the Hugging Face dataset imvetri/pm25-live
 (token from the HF_TOKEN environment variable or the local Hugging Face login).
 usage: python make_live.py OUT_DIR [--upload]
 """
-import os, sys, json, time, datetime as dt, urllib.request, urllib.error, tempfile
+import os, sys, json, time, datetime as dt, urllib.request, urllib.error, tempfile, importlib.util
 import numpy as np, requests
 from scipy.interpolate import RegularGridInterpolator
 from huggingface_hub import snapshot_download, HfApi, CommitOperationAdd, CommitOperationDelete
@@ -17,9 +17,11 @@ import gfs_fetch as G
 import sharpen as SH
 import station_correction as SC
 import record as RC
+import station_inputs as SI
 
 REPO = 'imvetri/pm25-live'
 MODEL = 'imvetri/resgru-unet-pm25-live'
+STATION_MODEL = 'imvetri/resgru-unet-pm25-stations'
 FEATS = ['cpm25', 'q2', 't2', 'u10', 'v10', 'pblh', 'psfc', 'swdown', 'rain']
 
 
@@ -76,6 +78,20 @@ def cams_pm(hours):
     return np.stack(cols, 1).reshape(len(hours), len(lat), len(lon)), lat, lon
 
 
+def station_network(raw, ctx, hours, st):
+    """Forecast of the station network (station readings as input, src/stationtrain.py), run in shadow next to the
+    live network: published as station_forecast.npy and scored in the record."""
+    sdir = snapshot_download(STATION_MODEL)
+    spec = importlib.util.spec_from_file_location('model_station', os.path.join(sdir, 'model.py'))
+    MS = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(MS)
+    blocked = json.load(open(os.path.join(sdir, 'station_blocklist.json')))
+    ch = SI.channels(ctx, hours, st['lat'], st['lon'], blocked)
+    fs, _ = MS.Forecaster(sdir)(raw, ch, start_hour=hours[0].hour)
+    assert fs.shape == (16, *st['lat'].shape) and np.isfinite(fs).all() and fs.min() >= 0
+    return fs.astype(np.float32)
+
+
 def main():
     out = sys.argv[1]
     os.makedirs(out, exist_ok=True)
@@ -110,15 +126,21 @@ def main():
     fc, _ = M.Forecaster(mdir)(raw, start_hour=hours[0].hour)
     assert fc.shape == (16, *shape) and np.isfinite(fc).all() and fc.min() >= 0
     np.save(os.path.join(out, 'forecast.npy'), fc.astype(np.float32))
-    corr = ctx = arch = None
+    corr = ctx = arch = fs = None
     try:
         key = SC.api_key()
         if not key:
             raise RuntimeError('no OpenAQ key')
         off, corr, ctx = SC.correction(cams_all, chours, st['lat'], st['lon'], key)
         np.save(os.path.join(out, 'nudge.npy'), off.astype(np.float32))
-        arch = RC.save_run(out, hours[-1], ctx, fc, off, raw['cpm25'][-1])
         print('station correction:', json.dumps(corr), flush=True)
+        try:
+            fs = station_network(raw, ctx, hours, st)
+            np.save(os.path.join(out, 'station_forecast.npy'), fs)
+            print('station network: mean', round(float(fs.mean()), 2), flush=True)
+        except Exception as e:
+            print('station network skipped:', repr(e), flush=True)
+        arch = RC.save_run(out, hours[-1], ctx, fc, off, raw['cpm25'][-1], fs)
     except Exception as e:
         print('station correction skipped, the page will show the network forecast only:', repr(e), flush=True)
     try:
@@ -133,15 +155,16 @@ def main():
                 sources=dict(weather='NOAA GFS 0.25 deg, 1- to 6-hour forecasts of the last two cycles',
                              pm25='CAMS global atmospheric composition forecasts (Copernicus) via Open-Meteo, 0.5 deg'),
                 pm25_mean_now=round(float(raw['cpm25'][-1].mean()), 2), forecast_mean=[round(float(x), 2) for x in fc.mean((1, 2))],
-                model=MODEL, sharpened=sharp is not None, station_correction=corr)
+                model=MODEL, sharpened=sharp is not None, station_correction=corr,
+                station_network=dict(model=STATION_MODEL, status='shadow: scored in the record, not shown') if fs is not None else None)
     json.dump(info, open(os.path.join(out, 'latest.json'), 'w'), indent=1)
     print(json.dumps(info), flush=True)
     if '--upload' in sys.argv:
         api = HfApi(token=os.environ.get('HF_TOKEN') or None)
-        names = ['latest.npz', 'forecast.npy'] + (['sharp.npy'] if sharp is not None else []) + (['nudge.npy'] if corr else []) + ['latest.json']
+        names = ['latest.npz', 'forecast.npy'] + (['sharp.npy'] if sharp is not None else []) + (['nudge.npy'] if corr else []) + (['station_forecast.npy'] if fs is not None else []) + ['latest.json']
         have = set(api.list_repo_files(REPO, repo_type='dataset'))
         ops = [CommitOperationAdd(path_in_repo=f, path_or_fileobj=os.path.join(out, f)) for f in names]
-        ops += [CommitOperationDelete(path_in_repo=f) for f in ('sharp.npy', 'nudge.npy') if f in have and f not in names]
+        ops += [CommitOperationDelete(path_in_repo=f) for f in ('sharp.npy', 'nudge.npy', 'station_forecast.npy') if f in have and f not in names]
         if arch:
             ops.append(CommitOperationAdd(path_in_repo=arch, path_or_fileobj=os.path.join(out, arch)))
             try:

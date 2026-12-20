@@ -4,6 +4,7 @@ Each run keeps its forecast at the stations' grid cells (network, station-correc
 last input hour) in archive/<last input hour>.npz of the dataset. Once all 16 target hours of an archived run fall
 inside the station history fetched by a later run (labels up to 3 hours before its last input hour or the clock time, whichever is earlier), that later run
 scores it against the stations, next to CAMS at the target hour, and appends one line to scores.csv.
+When the run also has the station network's forecast (in shadow), it is scored too (station_*).
 Each line also keeps the 10th and 90th percentiles of log(1 + observed) - log(1 + corrected), from which the page shows a
 likely range. Archive files older than KEEP_DAYS are deleted; scores.csv is kept.
 """
@@ -12,17 +13,18 @@ import numpy as np
 
 KEEP_DAYS = 14
 COLS = (['run_last_hour_utc', 'scored_utc', 'pairs', 'stations'] + [f'{m}_{s}' for m in ('network', 'corrected', 'cams', 'persistence') for s in ('rmse', 'mae', 'bias', 'r')]
-        + ['corrected_lq10', 'corrected_lq90'])
+        + ['corrected_lq10', 'corrected_lq90'] + [f'station_{s}' for s in ('rmse', 'mae', 'bias', 'r')])
 
 
-def save_run(out, last_hour, ctx, fc, off, cams_last):
+def save_run(out, last_hour, ctx, fc, off, cams_last, station=None):
     ri, ci = ctx['ri'], ctx['ci']
     net = fc[:, ri, ci]
     cor = np.maximum((1 + net) * np.exp(off[:, ri, ci]) - 1, 0)
     name = 'archive/' + last_hour.strftime('%Y%m%d%H') + '.npz'
     os.makedirs(os.path.join(out, 'archive'), exist_ok=True)
+    extra = {} if station is None else dict(station=station[:, ri, ci].astype(np.float32))
     np.savez_compressed(os.path.join(out, name), sensors=ctx['sensors'], network=net.astype(np.float32), corrected=cor.astype(np.float32),
-                        persistence=cams_last[ri, ci].astype(np.float32), last_hour=last_hour.strftime('%Y%m%d%H'))
+                        persistence=cams_last[ri, ci].astype(np.float32), last_hour=last_hour.strftime('%Y%m%d%H'), **extra)
     return name
 
 
@@ -52,7 +54,8 @@ def score(api, repo, ctx, now):
         if tag in done or not all(t in pos for t in tg):
             continue
         a = np.load(hf_hub_download(repo, f, repo_type='dataset'))
-        P = {m: [] for m in ('network', 'corrected', 'cams', 'persistence', 'obs')}
+        has_st = 'station' in a.files
+        P = {m: [] for m in ('network', 'corrected', 'cams', 'persistence', 'obs', 'station')}
         st = set()
         for j, s in enumerate(a['sensors'].tolist()):
             if s not in col:
@@ -66,14 +69,17 @@ def score(api, repo, ctx, now):
             P['obs'].append(o[ok]); P['cams'].append(c[ok])
             P['network'].append(a['network'][:, j][ok]); P['corrected'].append(a['corrected'][:, j][ok])
             P['persistence'].append(np.full(ok.sum(), a['persistence'][j]))
+            if has_st:
+                P['station'].append(a['station'][:, j][ok])
         if len(st) < 50:
             continue
-        P = {m: np.concatenate(v) for m, v in P.items()}
+        P = {m: np.concatenate(v) for m, v in P.items() if v}
         r = [tag, now.strftime('%Y-%m-%dT%H:%MZ'), len(P['obs']), len(st)]
         for m in ('network', 'corrected', 'cams', 'persistence'):
             r += metrics(P[m], P['obs'])
         lr = np.log1p(P['obs']) - np.log1p(P['corrected'])
         r += [round(float(np.percentile(lr, 10)), 3), round(float(np.percentile(lr, 90)), 3)]
+        r += metrics(P['station'], P['obs']) if has_st else ['', '', '', '']
         rows.append(dict(zip(COLS, r)))
         new += 1
     if not new and 'scores.csv' in files:
