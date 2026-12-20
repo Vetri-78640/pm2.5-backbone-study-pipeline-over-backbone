@@ -34,3 +34,27 @@ def error_dump(sdirs, stations_json, init_ckpt, sc_json):
         print(role, P.shape, round((time.time() - t0) / 60, 1), 'min', flush=True)
     np.savez_compressed(os.path.join(C.WORK, 'station_errors.npz'), **out)
     print('saved station_errors.npz', round((time.time() - t0) / 60, 1), 'min', flush=True)
+
+
+def net_dump(sdirs, stations_json, init_ckpt, stride=3):
+    """Live network forecasts at the station cells for every `stride`-th training window (Dec to Aug), for the MOS."""
+    t0 = time.time()
+    if C.IS_KAGGLE:
+        check_gpu()
+    stats = rt_stats()
+    months, sig = rt_load(stats)
+    static = build_static(stats, np.mean(sig, axis=0))
+    SD = st_load(sdirs, stations_json, stats, months)
+    base = ResGRUUNet(C_BASE).to(DEVICE)
+    base.load_state_dict(torch.load(init_ckpt, map_location='cpu', weights_only=False)['model'])
+    ds = StationWindows(months, static, stats, 'val', SD, lag=3)
+    ds.keys = [k for k in months if role_of(k) == 'train']
+    ds.samples = []
+    for k in ds.keys:
+        gap = C.GAP if next_role(k) not in (None, 'train') else 0
+        ds.samples += [(k, s) for s in range(0, months[k]['T'] - C.WIN - gap + 1, stride)]
+    P, _ = st_predict(base, ds, SD, base=True)
+    _, _, _, gs = st_obs_targets(ds, SD)
+    np.savez_compressed(os.path.join(C.WORK, 'station_net_train.npz'), train_gs=gs, train_net=P.astype(np.float32),
+                        locations=SD['locations'])
+    print('saved station_net_train.npz', P.shape, round((time.time() - t0) / 60, 1), 'min', flush=True)

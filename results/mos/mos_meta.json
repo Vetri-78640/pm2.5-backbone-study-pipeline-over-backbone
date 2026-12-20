@@ -1,0 +1,27 @@
+{
+ "features": [
+  "ln_net",
+  "ln_cams_t",
+  "ln_cams_last",
+  "lead",
+  "hod",
+  "pblh",
+  "ws",
+  "t2",
+  "q2",
+  "rain",
+  "sw",
+  "N",
+  "H",
+  "E7",
+  "lvl",
+  "W",
+  "dnear",
+  "lat",
+  "lon"
+ ],
+ "L_KM": 50.0,
+ "KAPPA": 0.1,
+ "lag": 3,
+ "rounds": 440
+}
