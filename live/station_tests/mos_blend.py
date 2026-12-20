@@ -1,0 +1,168 @@
+"""MOS blended with the deployed correction by station closeness W: weight on MOS alpha(W) per W band, chosen at the V
+stations in Sep-Oct with the Tweedie MOS fitted on Dec to Aug only (100 trees, as chosen in mos_mean.py). The
+November lines are for information only (November was used before); the decision test is December.
+
+Shared code from the first attempt (mos.py):
+
+Target: y = log1p(obs) - log1p(network forecast) at a station, lead 1 to 16. Model: LightGBM on
+- the forecast: log1p(network), log1p(CAMS) at the target hour, log1p(CAMS) at the last input hour, lead
+- the weather at the target hour at the station cell (GFS): boundary layer, wind, temperature, humidity, rain, sun;
+  hour of day (IST)
+- nearby stations, from the A stations only, readings up to the cut-off (last input hour - lag): kernel-spread latest
+  error (N), 48 h hour-of-day mean error at the target hour (H), 7-day mean error (E7), the nearby pollution level,
+  closeness W and the distance to the nearest station used
+- optionally latitude and longitude.
+Training targets are A stations with every station of their own grid cell left out of the station features, so the
+model learns places without a station (the test stations' cells have no A station by construction).
+Months: Dec to Aug fit, Sep-Oct selection at the V stations (loss, lat/lon on or off, number of trees), then one refit
+on Dec to Oct. November is a screening check only: it was used before (experiment 14 and the error breakdown) and
+informed the features. The decision test is December 2026 in shadow.
+Rule fixed before the November check: MOS RMSE and MAE at the T stations below the deployed correction's, and RMSE at
+the A stations (all A stations as input, as live) not above the deployed correction's.
+Usage: python mos.py station_errors.npz station_net_train.npz out_dir"""
+import json, os, sys
+import numpy as np
+import lightgbm as lgb
+
+L_KM, KAPPA, LAG = 50.0, 0.1, 3
+E, NT, OUT = np.load(sys.argv[1]), np.load(sys.argv[2]), sys.argv[3]
+os.makedirs(OUT, exist_ok=True)
+assert (E['locations'] == NT['locations']).all()
+obs, cams, grp = E['obs'], E['cams'], E['group']
+S = obs.shape[1]
+A, V, T = grp == 'A', grp == 'V', grp == 'T'
+lat, lon, cell = E['lat'], E['lon'], E['ri'] * 1000 + E['ci']
+err = np.log1p(obs) - np.log1p(cams)
+lnobs = np.log1p(obs)
+km = 111.0 * np.sqrt((lat[:, None] - lat[None]) ** 2 + ((lon[:, None] - lon[None]) * np.cos(np.radians(lat[:, None]))) ** 2)
+G = np.exp(-(km / L_KM) ** 2)
+ws = np.sqrt(E['met_u10'] ** 2 + E['met_v10'] ** 2)
+MET = dict(pblh=E['met_pblh'], ws=ws, t2=E['met_t2'], q2=E['met_q2'], rain=E['met_rain'], sw=E['met_swdown'])
+FEATS = ['ln_net', 'ln_cams_t', 'ln_cams_last', 'lead', 'hod', *MET, 'N', 'H', 'E7', 'lvl', 'W', 'dnear', 'lat', 'lon']
+
+
+def latest(x, cut):
+    v = np.full(S, np.nan, np.float32)
+    for b in (0, 1, 2):
+        m = np.isnan(v) & np.isfinite(x[cut - b])
+        v[m] = x[cut - b][m]
+    return v
+
+
+def spread(K, x, kappa=KAPPA):
+    m = np.isfinite(x)
+    num = K @ np.where(m, x, 0)
+    den = K @ m.astype(np.float64)
+    return num / (den + kappa), den
+
+
+def window(gs, net, targets, loo):
+    """Features (16, n_targets, F) and targets y (16, n_targets) for one window starting at gs."""
+    cut = gs + 9 - LAG
+    K = G[targets] * A[None]
+    if loo:
+        K = K * (cell[targets][:, None] != cell[None])
+    eN, lv = latest(err, cut), latest(lnobs, cut)
+    N, den = spread(K, eN)
+    W = den / (den + KAPPA)
+    lvl = np.where(den > 1e-3, (K @ np.nan_to_num(lv)) / np.maximum(K @ np.isfinite(lv), 1e-9), np.nan)
+    d = np.where((K > 0) & np.isfinite(eN)[None], km[targets], np.inf).min(1)
+    h7 = err[max(0, cut - 167):cut + 1]
+    n7 = np.isfinite(h7).sum(0)
+    e7 = np.where(n7 >= 24, np.nansum(h7, 0) / np.maximum(n7, 1), np.nan)
+    E7, _ = spread(K, e7)
+    hh = np.arange(cut - 47, cut + 1)
+    Eh = err[np.clip(hh, 0, None)].copy()
+    Eh[hh < 0] = np.nan
+    B = np.full((24, S), np.nan)
+    for h in range(24):
+        x = Eh[hh % 24 == h]
+        ok = np.isfinite(x).any(0)
+        B[h, ok] = np.nanmean(x[:, ok], 0)
+    n = len(targets)
+    X = np.empty((16, n, len(FEATS)), np.float32)
+    y = np.empty((16, n), np.float32)
+    lc = np.log1p(cams[gs + 9, targets])
+    for k in range(16):
+        t = gs + 10 + k
+        Hk, _ = spread(K, B[t % 24])
+        cols = [np.log1p(net[k]), np.log1p(cams[t, targets]), lc, np.full(n, k + 1), np.full(n, (t + 5) % 24),
+                *[MET[f][t, targets] for f in MET], N, Hk, E7, lvl, W, np.minimum(d, 2000), lat[targets], lon[targets]]
+        X[k] = np.stack(cols, 1)
+        y[k] = lnobs[t, targets] - np.log1p(net[k])
+    return X, y
+
+
+def build(gs_all, net_all, targets, loo, frac=1.0, seed=0):
+    rng = np.random.default_rng(seed)
+    Xs, ys, ix = [], [], []
+    for w, gs in enumerate(gs_all):
+        X, y = window(int(gs), net_all[w][:, targets], targets, loo)
+        X, y = X.reshape(-1, X.shape[-1]), y.ravel()
+        keep = np.isfinite(y) & (rng.random(len(y)) < frac)
+        Xs.append(X[keep]); ys.append(y[keep])
+        ix.append(np.flatnonzero(keep) + w * len(y))
+    return np.concatenate(Xs), np.concatenate(ys), np.concatenate(ix)
+
+
+def met(o, p):
+    e = p - o
+    return dict(n=int(len(o)), rmse=round(float(np.sqrt(np.mean(e * e))), 3), mae=round(float(np.mean(np.abs(e))), 3),
+                bias=round(float(np.mean(e)), 3), r=round(float(np.corrcoef(o, p)[0, 1]), 4))
+
+
+def to_ug(net_flat, yhat):
+    return np.maximum((1 + net_flat) * np.exp(yhat) - 1, 0)
+
+
+def pairs(role, targets, loo):
+    """Rows for scoring: features, obs, network and deployed correction (flattened in window, lead, station order)."""
+    gs, net, corr = E[f'{role}_gs'], E[f'{role}_net'], E[f'{role}_corr']
+    X, y, ix = build(gs, net, targets, loo)
+    nf = net[:, :, targets].reshape(-1)[ix]
+    cf = corr[:, :, targets].reshape(-1)[ix]
+    o = (np.expm1(y + np.log1p(nf))).astype(np.float64)
+    return X, o, nf, cf, ix
+
+
+tA = np.flatnonzero(A)
+Xtr, ytr, _ = build(NT['train_gs'], NT['train_net'], tA, loo=True, frac=0.35)
+otr = np.expm1(ytr + Xtr[:, 0])
+cols = [i for i, f in enumerate(FEATS) if f not in ('lat', 'lon')]
+iW = FEATS.index('W')
+prm = dict(objective='tweedie', tweedie_variance_power=1.5, learning_rate=0.03, num_leaves=63, min_data_in_leaf=500,
+           feature_fraction=0.8, bagging_fraction=0.8, bagging_freq=1, lambda_l2=1.0, verbose=-1, num_threads=8, seed=0)
+bst = lgb.train(prm, lgb.Dataset(Xtr[:, cols], otr), num_boost_round=100)
+BANDS = ((0, 0.2), (0.2, 0.5), (0.5, 0.8), (0.8, 1.01))
+ALPHAS = (0.0, 0.25, 0.5, 0.75, 1.0)
+Xv, ov, nv, cv, _ = pairs('val', np.flatnonzero(V), loo=False)
+pv = bst.predict(Xv[:, cols])
+res = dict(bands={}, test_november_screen_used_before={})
+alpha = {}
+for lo, hi in BANDS:
+    m = (Xv[:, iW] >= lo) & (Xv[:, iW] < hi)
+    sc = {a: met(ov[m], a * pv[m] + (1 - a) * cv[m]) for a in ALPHAS} if m.sum() > 1000 else {}
+    alpha[(lo, hi)] = min(sc, key=lambda a: sc[a]['rmse']) if sc else 0.0
+    res['bands'][f'{lo}-{hi}'] = dict(n_val=int(m.sum()), alpha=alpha[(lo, hi)], val={str(a): v['rmse'] for a, v in sc.items()})
+print(res['bands'], flush=True)
+
+
+def blend(X, p, c):
+    a = np.zeros(len(p))
+    for (lo, hi), v in alpha.items():
+        a[(X[:, iW] >= lo) & (X[:, iW] < hi)] = v
+    return a * p + (1 - a) * c
+
+
+res['val_V'] = dict(deployed_correction=met(ov, cv), blend=met(ov, blend(Xv, pv, cv)))
+print('Sep-Oct V', res['val_V'], flush=True)
+for g, tg in (('T', np.flatnonzero(T)), ('V', np.flatnonzero(V)), ('A', tA)):
+    X, o, nf, cf, ix = pairs('test', tg, loo=False)
+    p = blend(X, bst.predict(X[:, cols]), cf)
+    r = dict(deployed_correction=met(o, cf), blend=met(o, p))
+    r['by_obs_level'] = {f'{lo}-{hi}': dict(deployed_correction=met(o[(o >= lo) & (o < hi)], cf[(o >= lo) & (o < hi)])['rmse'],
+                                            blend=met(o[(o >= lo) & (o < hi)], p[(o >= lo) & (o < hi)])['rmse'])
+                         for lo, hi in ((0, 60), (60, 150), (150, 1000))}
+    res['test_november_screen_used_before'][g] = r
+    print('Nov', g, {k: (v['rmse'], v['mae'], v['bias']) for k, v in r.items() if k != 'by_obs_level'}, r['by_obs_level'], flush=True)
+json.dump(res, open(os.path.join(OUT, 'mos_blend_results.json'), 'w'), indent=1)
